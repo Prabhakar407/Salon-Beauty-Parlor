@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -71,6 +71,13 @@ export function HomePage() {
 
   const nextSlide = () => setSlideIdx((p) => (p + 1) % HERO_SLIDES.length);
   const prevSlide = () => setSlideIdx((p) => (p - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setSlideIdx((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [slideIdx]);
 
   return (
     <PageTransition>

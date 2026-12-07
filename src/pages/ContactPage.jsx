@@ -172,7 +172,7 @@ export function ContactPage() {
 
               {/* Interactive Salon Location Map + Direct Link */}
               <SilkReveal delay={0.08}>
-                <div className="rounded-3xl bg-[#062419] border border-[#CFA75C]/30 overflow-hidden">
+                <div className="rounded-3xl bg-[#062419] border border-[#CFA75C]/60 overflow-hidden">
                   <div className="aspect-[16/9] w-full bg-[#121212] relative">
                     <iframe
                       title="Lumière Atelier Salon Location Map"
@@ -182,7 +182,7 @@ export function ContactPage() {
                       className="w-full h-full border-0 grayscale contrast-125 opacity-85"
                     />
                   </div>
-                  <div className="px-5 py-3.5 flex items-center justify-between gap-3 border-t border-[#173A2A]">
+                  <div className="px-5 py-3.5 flex items-center justify-between gap-3 border-t border-[#CFA75C]/35">
                     <span className="text-xs text-[#EAE3D5]/80">
                       100 Feet Road, Indiranagar, Bengaluru
                     </span>
@@ -226,7 +226,7 @@ export function ContactPage() {
                           setSubmitted(false);
                           setForm({ name: '', email: '', topic: 'General Inquiry', message: '' });
                         }}
-                        className="rounded-full bg-[#CFA75C] text-[#121212] px-6 py-2 text-xs font-semibold hover:bg-[#E8D09B] transition-colors"
+                        className="rounded-lg bg-[#CFA75C] text-[#121212] px-6 py-2 text-xs font-semibold hover:bg-[#E8D09B] transition-colors"
                       >
                         Send Another Note
                       </button>
@@ -253,7 +253,7 @@ export function ContactPage() {
                             value={form.name}
                             onChange={(e) => setForm({ ...form, name: e.target.value })}
                             placeholder="Aarav Sharma"
-                            className="w-full rounded-2xl bg-[#121212] border border-[#173A2A] px-4 py-2.5 text-sm text-[#E8D09B] placeholder:text-[#EAE3D5]/40 focus:outline-none focus:border-[#CFA75C]"
+                            className="w-full rounded-lg bg-[#121212] border border-[#CFA75C]/50 px-4 py-2.5 text-sm text-[#E8D09B] placeholder:text-[#EAE3D5]/40 focus:outline-none focus:border-[#E8D09B]"
                           />
                         </div>
                         <div>
@@ -266,7 +266,7 @@ export function ContactPage() {
                             value={form.email}
                             onChange={(e) => setForm({ ...form, email: e.target.value })}
                             placeholder="you@example.in"
-                            className="w-full rounded-2xl bg-[#121212] border border-[#173A2A] px-4 py-2.5 text-sm text-[#E8D09B] placeholder:text-[#EAE3D5]/40 focus:outline-none focus:border-[#CFA75C]"
+                            className="w-full rounded-lg bg-[#121212] border border-[#CFA75C]/50 px-4 py-2.5 text-sm text-[#E8D09B] placeholder:text-[#EAE3D5]/40 focus:outline-none focus:border-[#E8D09B]"
                           />
                         </div>
                       </div>
@@ -278,7 +278,7 @@ export function ContactPage() {
                         <select
                           value={form.topic}
                           onChange={(e) => setForm({ ...form, topic: e.target.value })}
-                          className="w-full rounded-2xl bg-[#121212] border border-[#173A2A] px-4 py-2.5 text-sm text-[#E8D09B] focus:outline-none focus:border-[#CFA75C]"
+                          className="w-full rounded-lg bg-[#121212] border border-[#CFA75C]/50 px-4 py-2.5 text-sm text-[#E8D09B] focus:outline-none focus:border-[#E8D09B]"
                         >
                           <option>General Inquiry</option>
                           <option>Men’s Grooming & Barber Suite</option>
@@ -298,13 +298,13 @@ export function ContactPage() {
                           value={form.message}
                           onChange={(e) => setForm({ ...form, message: e.target.value })}
                           placeholder="Share how we may welcome you..."
-                          className="w-full rounded-2xl bg-[#121212] border border-[#173A2A] px-4 py-2.5 text-sm text-[#E8D09B] placeholder:text-[#EAE3D5]/40 focus:outline-none focus:border-[#CFA75C]"
+                          className="w-full rounded-lg bg-[#121212] border border-[#CFA75C]/50 px-4 py-2.5 text-sm text-[#E8D09B] placeholder:text-[#EAE3D5]/40 focus:outline-none focus:border-[#E8D09B]"
                         />
                       </div>
 
                       <button
                         type="submit"
-                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-[#CFA75C] text-[#121212] px-7 py-3 text-sm font-semibold hover:bg-[#E8D09B] transition-colors"
+                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg bg-[#CFA75C] text-[#121212] px-7 py-3 text-sm font-semibold hover:bg-[#E8D09B] transition-colors"
                       >
                         <Send className="w-4 h-4" />
                         <span>Send Concierge Message</span>
@@ -325,7 +325,7 @@ export function ContactPage() {
                     return (
                       <div
                         key={item.q}
-                        className="rounded-2xl bg-[#062419] border border-[#173A2A] overflow-hidden"
+                        className="rounded-2xl bg-[#062419] border border-[#CFA75C]/45 hover:border-[#CFA75C]/75 overflow-hidden transition-colors"
                       >
                         <button
                           type="button"
