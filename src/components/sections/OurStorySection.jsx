@@ -1,0 +1,177 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { motion, useInView } from 'framer-motion';
+import { Sparkles, ArrowRight } from 'lucide-react';
+
+const EASE = [0.22, 1, 0.36, 1];
+
+function AnimatedCounter({ target, suffix = '+' }) {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, amount: 0.5 });
+  const [val, setVal] = useState(0);
+
+  useEffect(() => {
+    if (!inView) return;
+    let frame;
+    const duration = 900;
+    const start = performance.now();
+    const step = (now) => {
+      const progress = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setVal(Math.round(eased * target));
+      if (progress < 1) frame = requestAnimationFrame(step);
+    };
+    frame = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frame);
+  }, [inView, target]);
+
+  return (
+    <span ref={ref}>
+      {val}
+      <sup className="text-[#CFA75C] text-xl">{suffix}</sup>
+    </span>
+  );
+}
+
+export function OurStorySection() {
+  return (
+    <section className="relative py-12 sm:py-16 lg:py-10 lg:min-h-[calc(100svh-72px)] flex items-center bg-[#121212] overflow-hidden">
+      {/* Decorative Curved Gold Line */}
+      <svg
+        viewBox="0 0 1200 320"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="pointer-events-none absolute inset-x-0 bottom-0 w-full h-48 opacity-35"
+        aria-hidden="true"
+      >
+        <motion.path
+          d="M -30 210 C 160 210, 260 295, 520 285 C 780 275, 860 110, 1230 95"
+          stroke="#CFA75C"
+          strokeOpacity="0.45"
+          strokeWidth="2"
+          initial={{ pathLength: 0 }}
+          whileInView={{ pathLength: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1.4, ease: EASE }}
+        />
+      </svg>
+
+      <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          {/* Left Arched-Corner Studio Mirror Hall Visual */}
+          <motion.div
+            initial={{ opacity: 0, x: -28, scale: 0.97 }}
+            whileInView={{ opacity: 1, x: 0, scale: 1 }}
+            viewport={{ once: true, amount: 0.05 }}
+            transition={{ duration: 0.8, ease: EASE }}
+            className="lg:col-span-6"
+          >
+            <div className="overflow-hidden rounded-bl-[120px] rounded-tr-[120px] rounded-tl-3xl rounded-br-3xl border border-[#CFA75C]/40 bg-[#062419] shadow-[0_20px_50px_rgba(0,0,0,0.6)] aspect-[4/3.2]">
+              <img
+                src="/images/story-mirrors.jpg"
+                alt="Illuminated arched mirrors and styling chairs at Lumière Atelier"
+                className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+              />
+            </div>
+          </motion.div>
+
+          {/* Right Narrative + About Us Button + Animated Stats & Two Inset Frames */}
+          <motion.div
+            initial={{ opacity: 0, x: 28 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.7, ease: EASE }}
+            className="lg:col-span-6 space-y-5"
+          >
+            <div>
+              <p className="text-xs uppercase tracking-[0.24em] text-[#CFA75C] font-medium mb-1.5">
+                Heritage & Craft
+              </p>
+              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#E8D09B] mb-3">
+                Our Story
+              </h2>
+              <p className="text-sm sm:text-base text-[#EAE3D5]/80 leading-relaxed max-w-xl">
+                At Lumière Atelier, we believe beauty and grooming are more than skin deep—they
+                are an expression of who you are. Our journey began with a simple idea: to create
+                an inviting unisex sanctuary where every woman and man could explore and elevate
+                their signature style.
+              </p>
+            </div>
+
+            <div>
+              <Link
+                to="/about"
+                className="group inline-flex items-center gap-2 rounded-lg border border-[#CFA75C] bg-[#062419] text-[#E8D09B] hover:bg-[#CFA75C] hover:text-[#121212] px-6 py-2.5 text-xs font-semibold tracking-wider uppercase transition-all duration-300 hover:-translate-y-0.5"
+              >
+                <span>About Us</span>
+                <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5" />
+              </Link>
+            </div>
+
+            {/* Stats + Two Framed Editorial Cards */}
+            <div className="pt-2 grid grid-cols-1 sm:grid-cols-12 gap-5 items-end">
+              <div className="sm:col-span-5 flex sm:flex-col gap-8 sm:gap-4">
+                <div>
+                  <p className="font-serif text-3xl sm:text-4xl text-[#E8D09B]">
+                    <AnimatedCounter target={20} suffix="K+" />
+                  </p>
+                  <p className="text-xs text-[#EAE3D5]/70 mt-0.5">Happy Guests</p>
+                </div>
+                <div>
+                  <p className="font-serif text-3xl sm:text-4xl text-[#E8D09B]">
+                    <AnimatedCounter target={12} suffix="+" />
+                  </p>
+                  <p className="text-xs text-[#EAE3D5]/70 mt-0.5">Years Experience</p>
+                </div>
+              </div>
+
+              <div className="sm:col-span-7 grid grid-cols-2 gap-3 items-end">
+                <motion.div
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, delay: 0.15 }}
+                  whileHover={{ y: -4 }}
+                  className="rounded-2xl overflow-hidden border border-[#CFA75C]/40 bg-[#173A2A] aspect-[4/3.6] shadow-lg"
+                >
+                  <img
+                    src="/images/mens-apothecary.jpg"
+                    alt="Grooming apothecary shelf and brass sconce"
+                    className="w-full h-full object-cover"
+                    loading="lazy"
+                  />
+                </motion.div>
+
+                <motion.div
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, delay: 0.28 }}
+                  whileHover={{ y: -4 }}
+                  className="relative overflow-hidden rounded-2xl border border-[#CFA75C]/55 aspect-[4/2.8] flex flex-col justify-center items-center text-center shadow-lg"
+                >
+                  <img
+                    src="/images/hero-lounge.jpg"
+                    alt="Lumière Atelier Unisex Salon Lounge"
+                    className="absolute inset-0 w-full h-full object-cover"
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-0 bg-[#062419]/70 backdrop-blur-[1px]" />
+                  <div className="relative z-10 p-4 flex flex-col items-center">
+                    <Sparkles className="w-4 h-4 text-[#CFA75C] mb-1" />
+                    <p className="font-serif text-base sm:text-lg tracking-widest text-[#E8D09B] font-semibold">
+                      LUMIÈRE
+                    </p>
+                    <p className="text-[9px] uppercase tracking-[0.26em] text-[#CFA75C]">
+                      Unisex Salon
+                    </p>
+                  </div>
+                </motion.div>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}
