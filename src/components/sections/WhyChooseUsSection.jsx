@@ -53,7 +53,7 @@ export function WhyChooseUsSection() {
   const prefersReduced = useReducedMotion();
 
   return (
-    <section className="relative py-12 sm:py-16 lg:py-10 lg:min-h-[calc(100svh-72px)] lg:max-h-[1000px] flex items-center bg-[#062419] border-y border-[#CFA75C]/25 overflow-hidden">
+    <section className="relative py-12 sm:py-16 lg:py-10 lg:min-h-[100svh] min-[2048px]:min-h-[50svh] min-[2048px]:h-[50svh] min-[2048px]:py-6 flex items-center bg-[#062419] border-y border-[#CFA75C]/25 overflow-hidden">
       <div className="atelier-container relative">
         {/* Header */}
         <motion.div
@@ -61,7 +61,7 @@ export function WhyChooseUsSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.65, ease: EASE }}
-          className="text-center max-w-xl mx-auto mb-8 sm:mb-10"
+          className="text-center max-w-xl mx-auto mb-8 sm:mb-10 min-[2048px]:mb-5"
         >
           <p className="text-xs uppercase tracking-[0.26em] text-[#CFA75C] font-medium mb-1.5">
             The Atelier Standard

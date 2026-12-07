@@ -35,7 +35,7 @@ function AnimatedCounter({ target, suffix = '+' }) {
 
 export function OurStorySection() {
   return (
-    <section className="relative py-12 sm:py-16 lg:py-10 lg:min-h-[calc(100svh-72px)] lg:max-h-[1000px] flex items-center bg-[#121212] overflow-hidden">
+    <section className="relative py-12 sm:py-16 lg:py-10 lg:min-h-[100svh] min-[2048px]:min-h-0 min-[2048px]:max-h-none min-[2048px]:py-12 flex items-center bg-[#121212] overflow-hidden">
       {/* Decorative Curved Gold Line */}
       <svg
         viewBox="0 0 1200 320"
@@ -52,7 +52,7 @@ export function OurStorySection() {
           initial={{ pathLength: 0 }}
           whileInView={{ pathLength: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: 1.4, ease: EASE }}
+          transition={{ duration: 1.8, ease: EASE }}
         />
       </svg>
 
@@ -60,10 +60,10 @@ export function OurStorySection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Narrative + About Us + Stats: First on mobile (<lg), Right on lg+ */}
           <motion.div
-            initial={{ opacity: 0, x: 28 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 22 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.7, ease: EASE }}
+            transition={{ duration: 1.0, ease: EASE }}
             className="order-1 lg:order-2 lg:col-span-6 space-y-5"
           >
             <div>
@@ -73,6 +73,16 @@ export function OurStorySection() {
               <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#E8D09B] mb-3">
                 Our Story
               </h2>
+              {/* Mobile / Tablet (< lg): Show left Studio Mirror Hall image just below "Our Story" */}
+              <div className="lg:hidden my-4">
+                <div className="overflow-hidden rounded-bl-[120px] rounded-tr-[120px] rounded-tl-3xl rounded-br-3xl border border-[#CFA75C]/40 bg-[#062419] shadow-[0_20px_50px_rgba(0,0,0,0.6)] aspect-[4/3.2]">
+                  <img
+                    src="/images/story-mirrors.jpg"
+                    alt="Illuminated arched mirrors and styling chairs at Lumière Atelier"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
               <p className="text-sm sm:text-base text-[#EAE3D5]/80 leading-relaxed max-w-xl">
                 At Lumière Atelier, we believe beauty and grooming are more than skin deep—they
                 are an expression of who you are. Our journey began with a simple idea: to create
@@ -113,7 +123,7 @@ export function OurStorySection() {
                   initial={{ opacity: 0, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: 0.15 }}
+                  transition={{ duration: 0.9, delay: 0.15, ease: EASE }}
                   whileHover={{ y: -4 }}
                   className="rounded-2xl overflow-hidden border border-[#CFA75C]/40 bg-[#173A2A] aspect-[4/3.6] shadow-lg"
                 >
@@ -129,7 +139,7 @@ export function OurStorySection() {
                   initial={{ opacity: 0, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: 0.28 }}
+                  transition={{ duration: 0.9, delay: 0.28, ease: EASE }}
                   whileHover={{ y: -4 }}
                   className="rounded-2xl overflow-hidden border border-[#CFA75C]/55 bg-[#062419] flex flex-col justify-between shadow-lg"
                 >
@@ -157,13 +167,13 @@ export function OurStorySection() {
             </div>
           </motion.div>
 
-          {/* Left Arched-Corner Studio Mirror Hall Visual: Below heading on mobile, Left on lg+ */}
+          {/* Left Arched-Corner Studio Mirror Hall Visual (lg+) */}
           <motion.div
-            initial={{ opacity: 0, x: -28, scale: 0.97 }}
-            whileInView={{ opacity: 1, x: 0, scale: 1 }}
+            initial={{ opacity: 0, y: 24, scale: 0.97 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={{ once: true, amount: 0.05 }}
-            transition={{ duration: 0.8, ease: EASE }}
-            className="order-2 lg:order-1 lg:col-span-6"
+            transition={{ duration: 1.05, ease: EASE }}
+            className="hidden lg:block order-2 lg:order-1 lg:col-span-6"
           >
             <div className="overflow-hidden rounded-bl-[120px] rounded-tr-[120px] rounded-tl-3xl rounded-br-3xl border border-[#CFA75C]/40 bg-[#062419] shadow-[0_20px_50px_rgba(0,0,0,0.6)] aspect-[4/3.2]">
               <img

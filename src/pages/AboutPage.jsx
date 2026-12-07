@@ -38,6 +38,16 @@ export function AboutPage() {
               <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#E8D09B] leading-tight">
                 A unisex sanctuary founded on calm craft and botanical radiance.
               </h1>
+              {/* Mobile / Tablet (< lg): Show image just below heading */}
+              <div className="lg:hidden">
+                <div className="rounded-t-[160px] rounded-b-3xl overflow-hidden border border-[#CFA75C]/45 aspect-[5/4.5] max-w-lg mx-auto shadow-2xl bg-[#062419]">
+                  <img
+                    src="/images/story-mirrors.jpg"
+                    alt="Illuminated arched mirrors and styling chairs at Lumière Atelier"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
               <p className="text-sm sm:text-base text-[#EAE3D5]/80 leading-relaxed">
                 Founded in 2014 on Mercer Botanical Row, Lumière Atelier began with a simple
                 intention: to replace rushed salon chairs and harsh chemical fumes with a
@@ -50,7 +60,7 @@ export function AboutPage() {
               </p>
             </SilkReveal>
 
-            <SilkReveal direction="right" className="lg:col-span-6">
+            <SilkReveal direction="right" className="hidden lg:block lg:col-span-6">
               <div className="rounded-t-[160px] rounded-b-3xl overflow-hidden border border-[#CFA75C]/45 aspect-[5/4.5] max-w-lg mx-auto shadow-2xl bg-[#062419]">
                 <img
                   src="/images/story-mirrors.jpg"
@@ -61,17 +71,17 @@ export function AboutPage() {
             </SilkReveal>
           </div>
 
-          {/* 3 Pillars */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+          {/* 3 Pillars — fit text width */}
+          <div className="flex flex-wrap justify-center items-center gap-4 sm:gap-6 mb-10">
             {PILLARS.map((pillar, idx) => {
               const Icon = pillar.icon;
               return (
                 <SilkReveal key={pillar.title} delay={idx * 0.08}>
-                  <div className="h-full rounded-2xl bg-[#062419] border border-[#173A2A] hover:border-[#CFA75C]/45 px-5 py-4 flex items-center gap-3.5 transition-colors">
+                  <div className="w-fit rounded-2xl bg-[#062419] border border-[#173A2A] hover:border-[#CFA75C]/45 px-5 py-4 flex items-center gap-3.5 transition-colors">
                     <div className="w-10 h-10 rounded-xl bg-[#173A2A] border border-[#CFA75C]/35 flex items-center justify-center shrink-0">
                       <Icon className="w-5 h-5 text-[#E8D09B]" strokeWidth={1.6} />
                     </div>
-                    <h2 className="font-serif text-xl sm:text-2xl text-[#E8D09B] leading-snug">
+                    <h2 className="font-serif text-xl sm:text-2xl text-[#E8D09B] leading-snug whitespace-nowrap">
                       {pillar.title}
                     </h2>
                   </div>

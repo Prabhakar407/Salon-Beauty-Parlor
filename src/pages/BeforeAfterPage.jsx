@@ -118,7 +118,7 @@ export function BeforeAfterPage() {
           </div>
 
           {/* Transformations Grid */}
-          <motion.div layout className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <motion.div layout className="grid grid-cols-1 lg:grid-cols-2 min-[2048px]:grid-cols-3 gap-6">
             <AnimatePresence mode="popLayout">
               {items.map((item) => (
                 <motion.article
@@ -130,7 +130,7 @@ export function BeforeAfterPage() {
                   transition={{ duration: 0.35 }}
                   className="rounded-3xl bg-[#062419] border border-[#173A2A] hover:border-[#CFA75C]/50 overflow-hidden shadow-lg transition-all grid grid-cols-1 sm:grid-cols-12"
                 >
-                  <div className="sm:col-span-5 aspect-[4/4.8] sm:aspect-auto sm:h-full overflow-hidden bg-[#062419]">
+                  <div className="sm:col-span-5 min-[2048px]:col-span-6 aspect-[4/4.8] sm:aspect-auto sm:h-full overflow-hidden bg-[#062419]">
                     {item.image ? (
                       <img
                         src={item.image}
@@ -146,7 +146,7 @@ export function BeforeAfterPage() {
                     )}
                   </div>
 
-                  <div className="sm:col-span-7 p-4 sm:p-5 flex flex-col justify-between space-y-3">
+                  <div className="sm:col-span-7 min-[2048px]:col-span-6 p-4 sm:p-5 flex flex-col justify-between space-y-3">
                     <div>
                       <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#EAE3D5]/70 mb-1.5">
                         <span className="rounded-full bg-[#173A2A] border border-[#CFA75C]/35 text-[#E8D09B] px-2.5 py-0.5 font-semibold">

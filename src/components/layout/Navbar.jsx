@@ -94,28 +94,28 @@ export function Navbar() {
       }`}
     >
       <div className="atelier-container">
-        <div className="flex items-center justify-between h-[72px]">
+        <div className="flex items-center justify-between h-[64px] sm:h-[72px] 2xl:h-[80px] min-[2048px]:h-[92px]">
           {/* Brand Logo */}
           <Link
             to="/"
-            className="group flex items-center gap-2.5 focus:outline-none"
+            className="group flex items-center gap-2.5 2xl:gap-3 focus:outline-none"
             aria-label="Lumière Atelier Home"
           >
-            <div className="w-9 h-9 rounded-full bg-[#062419] border border-[#CFA75C]/60 flex items-center justify-center transition-transform duration-500 group-hover:rotate-12">
-              <Sparkles className="w-4 h-4 text-[#E8D09B]" strokeWidth={1.6} />
+            <div className="w-8 h-8 sm:w-9 sm:h-9 2xl:w-10 2xl:h-10 min-[2048px]:w-11 min-[2048px]:h-11 rounded-full bg-[#062419] border border-[#CFA75C]/60 flex items-center justify-center transition-transform duration-500 group-hover:rotate-12">
+              <Sparkles className="w-4 h-4 2xl:w-5 2xl:h-5 text-[#E8D09B]" strokeWidth={1.6} />
             </div>
             <div className="flex flex-col leading-none">
-              <span className="font-serif text-xl sm:text-2xl tracking-wide font-semibold text-[#E8D09B]">
+              <span className="font-serif text-lg sm:text-xl lg:text-2xl 2xl:text-[26px] min-[2048px]:text-3xl tracking-wide font-semibold text-[#E8D09B]">
                 Lumière Atelier
               </span>
-              <span className="text-[10px] uppercase tracking-[0.22em] text-[#CFA75C] mt-0.5">
+              <span className="text-[9px] sm:text-[10px] 2xl:text-[11px] min-[2048px]:text-xs uppercase tracking-[0.22em] text-[#CFA75C] mt-0.5">
                 Unisex Salon & Parlor
               </span>
             </div>
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1" aria-label="Main Navigation">
+          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 2xl:gap-2" aria-label="Main Navigation">
             {NAV_LINKS.map((item) => {
               if (item.path === '/services') {
                 const isServicesRoute = location.pathname === '/services';
@@ -125,7 +125,7 @@ export function Navbar() {
                     type="button"
                     onClick={() => setServicesOpen((prev) => !prev)}
                     aria-expanded={servicesOpen}
-                    className="relative px-2.5 xl:px-3.5 py-2 text-[13px] xl:text-sm font-medium tracking-wide whitespace-nowrap inline-flex items-center gap-1 transition-colors"
+                    className="relative px-2.5 xl:px-3.5 2xl:px-4 min-[2048px]:px-5 py-2 min-[2048px]:py-2.5 text-[13px] xl:text-sm 2xl:text-[15px] min-[2048px]:text-base font-medium tracking-wide whitespace-nowrap inline-flex items-center gap-1 transition-colors"
                   >
                     <span
                       className={`relative z-10 transition-colors duration-300 ${
@@ -157,7 +157,7 @@ export function Navbar() {
                   key={item.path}
                   to={item.path}
                   end={item.path === '/'}
-                  className="relative px-2.5 xl:px-3.5 py-2 text-[13px] xl:text-sm font-medium tracking-wide whitespace-nowrap transition-colors"
+                  className="relative px-2.5 xl:px-3.5 2xl:px-4 min-[2048px]:px-5 py-2 min-[2048px]:py-2.5 text-[13px] xl:text-sm 2xl:text-[15px] min-[2048px]:text-base font-medium tracking-wide whitespace-nowrap transition-colors"
                 >
                   {({ isActive }) => (
                     <>
@@ -188,7 +188,7 @@ export function Navbar() {
           <div className="flex items-center gap-3">
             <Link
               to="/book"
-              className="hidden sm:inline-flex items-center gap-2 rounded-lg bg-[#CFA75C] text-[#121212] px-4 xl:px-5 py-2 text-xs xl:text-sm font-semibold tracking-wide whitespace-nowrap hover:bg-[#E8D09B] transition-colors duration-300 shadow-sm"
+              className="hidden sm:inline-flex items-center gap-2 rounded-lg bg-[#CFA75C] text-[#121212] px-4 xl:px-5 2xl:px-6 min-[2048px]:px-7 py-2 2xl:py-2.5 min-[2048px]:py-3 text-xs xl:text-sm 2xl:text-[15px] min-[2048px]:text-base font-semibold tracking-wide whitespace-nowrap hover:bg-[#E8D09B] transition-colors duration-300 shadow-sm"
             >
               <Calendar className="w-4 h-4 shrink-0" strokeWidth={1.8} />
               <span className="lg:hidden xl:inline">Book Appointment</span>

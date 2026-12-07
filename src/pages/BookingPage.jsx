@@ -71,9 +71,9 @@ export function BookingPage() {
 
   return (
     <PageTransition>
-      <section className="py-8 sm:py-10 lg:py-12 bg-[#121212]">
+      <section className="py-6 sm:py-8 lg:py-8 bg-[#121212]">
         <div className="atelier-container">
-          <SilkReveal className="mb-7">
+          <SilkReveal className="mb-5">
             <p className="text-xs uppercase tracking-[0.22em] text-[#CFA75C] font-medium mb-2">
               Reservations
             </p>
@@ -139,12 +139,12 @@ export function BookingPage() {
               </div>
             </motion.div>
           ) : (
-            <form onSubmit={handleConfirm} className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-              {/* Main Booking Steps */}
-              <div className="lg:col-span-7 space-y-6">
+            <form onSubmit={handleConfirm} className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+              {/* Left Column: Steps 1 & 2 */}
+              <div className="lg:col-span-6 space-y-4">
                 {/* Step 1: Service or Package */}
-                <div className="rounded-3xl bg-[#062419] border border-[#173A2A] p-6 sm:p-8">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                <div className="rounded-3xl bg-[#062419] border border-[#173A2A] p-4 sm:p-5">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                     <h2 className="font-serif text-2xl text-[#E8D09B] flex items-center gap-2">
                       <Sparkles className="w-4 h-4 text-[#CFA75C]" />
                       <span>1. Choose Your Ritual</span>
@@ -176,7 +176,7 @@ export function BookingPage() {
                   </div>
 
                   {bookingType === 'service' && (
-                    <div className="flex flex-wrap gap-2 mb-4">
+                    <div className="flex flex-wrap gap-2 mb-3">
                       {AUDIENCE_FILTERS.map((aud) => (
                         <button
                           key={aud.id}
@@ -202,7 +202,7 @@ export function BookingPage() {
                           key={item.id}
                           type="button"
                           onClick={() => setSelectedItemId(item.id)}
-                          className={`text-left rounded-2xl p-4 border transition-all ${
+                          className={`text-left rounded-2xl p-3 border transition-all ${
                             active
                               ? 'bg-[#173A2A] border-[#CFA75C] shadow-sm'
                               : 'bg-[#121212]/70 border-[#173A2A] hover:border-[#CFA75C]/50'
@@ -224,8 +224,8 @@ export function BookingPage() {
                 </div>
 
                 {/* Step 2: Artisan */}
-                <div className="rounded-3xl bg-[#062419] border border-[#173A2A] p-6 sm:p-8">
-                  <h2 className="font-serif text-2xl text-[#E8D09B] flex items-center gap-2 mb-5">
+                <div className="rounded-3xl bg-[#062419] border border-[#173A2A] p-4 sm:p-5">
+                  <h2 className="font-serif text-2xl text-[#E8D09B] flex items-center gap-2 mb-3.5">
                     <User className="w-4 h-4 text-[#CFA75C]" />
                     <span>2. Select Preferred Artisan</span>
                   </h2>
@@ -263,10 +263,13 @@ export function BookingPage() {
                     })}
                   </div>
                 </div>
+              </div>
 
+              {/* Right Column: Steps 3 & 4 + Reservation Summary below them */}
+              <div className="lg:col-span-6 space-y-4">
                 {/* Step 3: Date & Time */}
-                <div className="rounded-3xl bg-[#062419] border border-[#173A2A] p-6 sm:p-8">
-                  <h2 className="font-serif text-2xl text-[#E8D09B] flex items-center gap-2 mb-5">
+                <div className="rounded-3xl bg-[#062419] border border-[#173A2A] p-4 sm:p-5">
+                  <h2 className="font-serif text-2xl text-[#E8D09B] flex items-center gap-2 mb-3.5">
                     <Calendar className="w-4 h-4 text-[#CFA75C]" />
                     <span>3. Date & Arrival Window</span>
                   </h2>
@@ -308,7 +311,7 @@ export function BookingPage() {
                 </div>
 
                 {/* Step 4: Guest Details */}
-                <div className="rounded-3xl bg-[#062419] border border-[#173A2A] p-6 sm:p-8 space-y-4">
+                <div className="rounded-3xl bg-[#062419] border border-[#173A2A] p-4 sm:p-5 space-y-3">
                   <h2 className="font-serif text-2xl text-[#E8D09B]">4. Guest Details</h2>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <input
@@ -337,63 +340,62 @@ export function BookingPage() {
                     className="w-full rounded-2xl bg-[#121212] border border-[#173A2A] px-4 py-3 text-sm text-[#E8D09B] placeholder:text-[#EAE3D5]/40 focus:outline-none focus:border-[#CFA75C]"
                   />
                   <textarea
-                    rows={3}
+                    rows={2}
                     placeholder="Allergies, hair/beard notes, or tea/espresso preference (optional)"
                     value={guest.notes}
                     onChange={(e) => setGuest({ ...guest, notes: e.target.value })}
-                    className="w-full rounded-2xl bg-[#121212] border border-[#173A2A] px-4 py-3 text-sm text-[#E8D09B] placeholder:text-[#EAE3D5]/40 focus:outline-none focus:border-[#CFA75C]"
+                    className="w-full rounded-2xl bg-[#121212] border border-[#173A2A] px-4 py-2.5 text-sm text-[#E8D09B] placeholder:text-[#EAE3D5]/40 focus:outline-none focus:border-[#CFA75C]"
                   />
                 </div>
-              </div>
+                {/* Reservation Summary */}
+                <div>
+                  <div className="rounded-3xl bg-[#062419] border border-[#CFA75C]/45 text-[#E8D09B] p-4 sm:p-5 shadow-2xl space-y-4">
+                    <div>
+                      <p className="text-[11px] uppercase tracking-[0.22em] text-[#CFA75C] font-semibold">
+                        Reservation Summary
+                      </p>
+                      <h3 className="font-serif text-2xl mt-1">{activeItem.name}</h3>
+                    </div>
 
-              {/* Sticky Reservation Summary */}
-              <div className="lg:col-span-5 lg:sticky lg:top-28">
-                <div className="rounded-3xl bg-[#062419] border border-[#CFA75C]/45 text-[#E8D09B] p-6 sm:p-8 shadow-2xl space-y-6">
-                  <div>
-                    <p className="text-[11px] uppercase tracking-[0.22em] text-[#CFA75C] font-semibold">
-                      Reservation Summary
-                    </p>
-                    <h3 className="font-serif text-2xl mt-1">{activeItem.name}</h3>
-                  </div>
+                    <div className="space-y-2.5 text-sm border-y border-[#173A2A] py-3.5">
+                      <div className="flex items-center justify-between">
+                        <span className="text-[#EAE3D5]/70 inline-flex items-center gap-1.5">
+                          <Clock className="w-3.5 h-3.5 text-[#CFA75C]" /> Duration
+                        </span>
+                        <span>{activeItem.duration}</span>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-[#EAE3D5]/70">Artisan</span>
+                        <span>{activeStylist ? activeStylist.name : 'First Available'}</span>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-[#EAE3D5]/70">Date</span>
+                        <span>{date}</span>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-[#EAE3D5]/70">Arrival</span>
+                        <span>{timeSlot}</span>
+                      </div>
+                    </div>
 
-                  <div className="space-y-3 text-sm border-y border-[#173A2A] py-5">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[#EAE3D5]/70 inline-flex items-center gap-1.5">
-                        <Clock className="w-3.5 h-3.5 text-[#CFA75C]" /> Duration
+                    <div className="flex items-baseline justify-between">
+                      <span className="text-sm text-[#EAE3D5]/70">Estimated Total</span>
+                      <span className="font-serif text-3xl text-[#CFA75C]">
+                        ₹{activeItem.price.toLocaleString('en-IN')}
                       </span>
-                      <span>{activeItem.duration}</span>
                     </div>
-                    <div className="flex items-center justify-between">
-                      <span className="text-[#EAE3D5]/70">Artisan</span>
-                      <span>{activeStylist ? activeStylist.name : 'First Available'}</span>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <span className="text-[#EAE3D5]/70">Date</span>
-                      <span>{date}</span>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <span className="text-[#EAE3D5]/70">Arrival</span>
-                      <span>{timeSlot}</span>
-                    </div>
+
+                    <button
+                      type="submit"
+                      className="w-full rounded-full bg-[#CFA75C] text-[#121212] py-3 text-sm font-semibold hover:bg-[#E8D09B] transition-colors"
+                    >
+                      Confirm Appointment
+                    </button>
+
+                    <p className="text-[11px] text-[#EAE3D5]/60 text-center leading-relaxed">
+                      No deposit charged today. Complimentary cancellation up to 24 hours before arrival.
+                    </p>
                   </div>
-
-                  <div className="flex items-baseline justify-between">
-                    <span className="text-sm text-[#EAE3D5]/70">Estimated Total</span>
-                    <span className="font-serif text-3xl text-[#CFA75C]">
-                      ₹{activeItem.price.toLocaleString('en-IN')}
-                    </span>
-                  </div>
-
-                  <button
-                    type="submit"
-                    className="w-full rounded-full bg-[#CFA75C] text-[#121212] py-3.5 text-sm font-semibold hover:bg-[#E8D09B] transition-colors"
-                  >
-                    Confirm Appointment
-                  </button>
-
-                  <p className="text-[11px] text-[#EAE3D5]/60 text-center leading-relaxed">
-                    No deposit charged today. Complimentary cancellation up to 24 hours before arrival.
-                  </p>
                 </div>
               </div>
             </form>

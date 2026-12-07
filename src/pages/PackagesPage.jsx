@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Check, Sparkles, Gift, Clock, ArrowRight } from 'lucide-react';
+import { Check, Sparkles, Clock, ArrowRight } from 'lucide-react';
 import { PageTransition, SilkReveal } from '../components/common/PageTransition';
 import { SalonArtwork } from '../components/common/SalonArtwork';
 import { PACKAGES } from '../data/salonData';
@@ -20,7 +20,7 @@ export function PackagesPage() {
             </h1>
           </SilkReveal>
 
-          <div className="max-w-5xl 2xl:max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-stretch">
+          <div className="max-w-6xl 2xl:max-w-[1380px] min-[2048px]:max-w-[1560px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-y-8 lg:gap-x-16 xl:gap-x-24 min-[2048px]:gap-x-48 items-stretch">
             {PACKAGES.map((pkg, idx) => (
               <SilkReveal key={pkg.id} delay={idx * 0.1}>
                 <motion.div
@@ -32,7 +32,7 @@ export function PackagesPage() {
                       : 'bg-[#062419]/75 text-[#E8D09B] border-[#173A2A] hover:border-[#CFA75C]/60'
                   }`}
                 >
-                  <div className="sm:col-span-5 aspect-[3/4] sm:h-full w-full bg-[#062419] overflow-hidden">
+                  <div className="sm:col-span-5 min-[2048px]:col-span-6 aspect-[3/4] sm:h-full w-full bg-[#062419] overflow-hidden">
                     {pkg.image ? (
                       <img
                         src={pkg.image}
@@ -44,7 +44,7 @@ export function PackagesPage() {
                     )}
                   </div>
 
-                  <div className="sm:col-span-7 p-4 sm:p-5 flex flex-col justify-between">
+                  <div className="sm:col-span-7 min-[2048px]:col-span-6 p-4 sm:p-5 flex flex-col justify-between">
                     <div>
                       <div className="flex flex-wrap items-center gap-1.5 mb-2">
                         <span className="rounded-full bg-[#121212] border border-[#CFA75C]/40 text-[#E8D09B] px-2.5 py-0.5 text-[10px] font-semibold">
@@ -84,7 +84,7 @@ export function PackagesPage() {
 
                     <Link
                       to={`/book?package=${pkg.id}`}
-                      className="group/btn inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2 text-xs font-semibold bg-[#CFA75C] text-[#121212] hover:bg-[#E8D09B] transition-all duration-300 hover:-translate-y-0.5"
+                      className="group/btn self-start w-fit inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2 text-xs font-semibold bg-[#CFA75C] text-[#121212] hover:bg-[#E8D09B] transition-all duration-300 hover:-translate-y-0.5"
                     >
                       <span>Reserve Package</span>
                       <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover/btn:translate-x-1.5" />
@@ -94,33 +94,6 @@ export function PackagesPage() {
               </SilkReveal>
             ))}
           </div>
-
-          {/* Gift Card Banner */}
-          <SilkReveal className="mt-14">
-            <div className="rounded-3xl bg-[#062419] border border-[#CFA75C]/40 p-6 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-2xl bg-[#173A2A] border border-[#CFA75C]/40 flex items-center justify-center shrink-0">
-                  <Gift className="w-5 h-5 text-[#E8D09B]" />
-                </div>
-                <div>
-                  <h3 className="font-serif text-2xl sm:text-3xl text-[#E8D09B]">
-                    Gift a Botanical Sanctuary Morning
-                  </h3>
-                  <p className="text-sm text-[#EAE3D5]/75 mt-1 max-w-xl">
-                    Available as wax-sealed linen cards in-studio or instant digital invitations
-                    for any ritual or custom value.
-                  </p>
-                </div>
-              </div>
-              <Link
-                to="/contact"
-                className="inline-flex items-center gap-2 rounded-full bg-[#CFA75C] text-[#121212] px-6 py-3 text-sm font-semibold hover:bg-[#E8D09B] transition-colors shrink-0"
-              >
-                <span>Inquire for Gift Cards</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-          </SilkReveal>
         </div>
       </section>
     </PageTransition>

@@ -5,7 +5,6 @@ import {
   Sparkles,
   ArrowRight,
   Clock,
-  Leaf,
   Calendar,
   ChevronLeft,
   ChevronRight,
@@ -76,7 +75,7 @@ export function HomePage() {
     <PageTransition>
       {/* SECTION 1: Hero2.png-Inspired Full-Bleed Split Hero with Ken Burns Zoom */}
       <section className="relative bg-[#121212] border-b border-[#CFA75C]/25 overflow-hidden">
-        <div className="relative min-h-[480px] sm:min-h-[540px] lg:min-h-[calc(100svh-72px)] flex items-center">
+        <div className="relative min-h-[calc(100svh-72px)] lg:min-h-[100svh] min-[2048px]:min-h-[50svh] min-[2048px]:h-[50svh] flex items-center">
           <AnimatePresence mode="wait">
             <motion.div
               key={currentSlide.id}
@@ -113,17 +112,14 @@ export function HomePage() {
             <ChevronRight className="w-4 h-4" />
           </button>
 
-          {/* Right Floating Editorial Panel */}
-          <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-12 flex justify-center lg:justify-end">
+          {/* Right Editorial Panel */}
+          <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-12 min-[2048px]:py-6 flex justify-center lg:justify-end">
             <motion.div
               key={currentSlide.id + '-card'}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: [0, -8, 0] }}
-              transition={{
-                opacity: { duration: 0.6, ease: EASE },
-                y: { duration: 4.8, repeat: Infinity, ease: 'easeInOut' },
-              }}
-              className="w-full max-w-xl lg:max-w-none lg:w-[50%] text-center lg:text-left bg-transparent lg:bg-[#062419]/92 lg:backdrop-blur-md border-0 lg:border lg:border-[#CFA75C]/45 rounded-none lg:rounded-3xl p-2 sm:p-4 lg:p-10 shadow-none lg:shadow-[0_24px_60px_rgba(0,0,0,0.65)] space-y-4 sm:space-y-5"
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: EASE }}
+              className="w-full max-w-xl lg:max-w-none lg:w-[50%] text-center lg:text-left bg-transparent lg:bg-[#062419]/92 lg:backdrop-blur-md border-0 lg:border lg:border-[#CFA75C]/45 rounded-none lg:rounded-3xl p-2 sm:p-4 lg:p-10 min-[2048px]:p-8 shadow-none lg:shadow-[0_24px_60px_rgba(0,0,0,0.65)] space-y-4 sm:space-y-5"
             >
               <div className="inline-flex items-center justify-center lg:justify-start gap-2 text-[11px] sm:text-xs uppercase tracking-[0.28em] text-[#E8D09B] lg:text-[#CFA75C] font-semibold">
                 <Sparkles className="w-3.5 h-3.5 text-[#CFA75C]" />
@@ -188,16 +184,16 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 2: Sanctuary Feature — Text First on Mobile, Clean Arched Photo + Serum Callout Below */}
-      <section className="relative overflow-hidden py-10 sm:py-14 lg:py-10 lg:min-h-[calc(100svh-72px)] lg:max-h-[1000px] flex items-center bg-[#121212]">
+      {/* SECTION 2: Sanctuary Feature — Text First on Mobile, Clean Arched Photo */}
+      <section className="relative overflow-hidden py-10 sm:py-14 lg:py-10 lg:min-h-[100svh] min-[2048px]:min-h-[50svh] min-[2048px]:h-[50svh] min-[2048px]:py-6 flex items-center bg-[#121212]">
         <div className="atelier-container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <motion.div
-              initial={{ opacity: 0, x: -24 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.7, ease: EASE }}
-              className="order-1 lg:col-span-7 space-y-5"
+              transition={{ duration: 1.0, ease: EASE }}
+              className="order-1 lg:col-span-6 space-y-5"
             >
               <div className="inline-flex items-center gap-2 rounded-full bg-[#062419] border border-[#CFA75C]/40 px-4 py-1.5 text-xs uppercase tracking-[0.2em] text-[#CFA75C] font-medium">
                 <Sparkles className="w-3.5 h-3.5" />
@@ -209,6 +205,24 @@ export function HomePage() {
                 <span className="italic text-[#CFA75C]">luminous</span> hair, grooming,
                 and ritual care.
               </h2>
+
+              {/* Mobile / Tablet (< lg): Show Sanctuary Image right below heading */}
+              <div className="lg:hidden space-y-3 py-1">
+                <div className="rounded-t-[170px] rounded-b-3xl overflow-hidden border border-[#CFA75C]/45 shadow-[0_20px_50px_rgba(0,0,0,0.65)] aspect-[5/4.6] max-w-md mx-auto bg-[#062419]">
+                  <img
+                    src="/images/sanctuary-arch.jpg"
+                    alt="Emerald velvet lounge and lush botanical sanctuary"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="max-w-md mx-auto flex items-center gap-3 bg-[#062419] border border-[#CFA75C]/35 rounded-2xl px-4 py-2.5">
+                  <Sparkles className="w-4 h-4 text-[#CFA75C] shrink-0" />
+                  <p className="text-xs text-[#EAE3D5]/90 leading-snug">
+                    <span className="text-[#E8D09B] font-semibold">Botanical Serum Bar:</span>{' '}
+                    Cold-pressed argan, neroli &amp; rosemary oil blends.
+                  </p>
+                </div>
+              </div>
 
               <p className="text-sm sm:text-base text-[#EAE3D5]/80 max-w-xl leading-relaxed">
                 Welcome to Lumière Atelier—a botanical unisex salon and beauty parlor where
@@ -249,14 +263,14 @@ export function HomePage() {
               </div>
             </motion.div>
 
-            {/* Right Arched Image + Clean Callout Below Image */}
-            <div className="order-2 lg:col-span-5 space-y-3">
+            {/* Right Arched Image (lg+) */}
+            <div className="hidden lg:block order-2 lg:col-span-6">
               <motion.div
-                initial={{ opacity: 0, y: 24, scale: 0.96 }}
+                initial={{ opacity: 0, y: 24, scale: 0.97 }}
                 whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 viewport={{ once: true, amount: 0.05 }}
-                transition={{ duration: 0.8, ease: EASE }}
-                className="rounded-t-[170px] rounded-b-3xl overflow-hidden border border-[#CFA75C]/45 shadow-[0_20px_50px_rgba(0,0,0,0.65)] aspect-[5/4.6] max-w-md mx-auto bg-[#062419]"
+                transition={{ duration: 1.05, ease: EASE }}
+                className="rounded-t-[200px] rounded-b-3xl overflow-hidden border border-[#CFA75C]/45 shadow-[0_20px_50px_rgba(0,0,0,0.65)] aspect-[5/4.4] w-full max-w-xl min-[2048px]:max-w-lg min-[2048px]:max-h-[43svh] mx-auto bg-[#062419]"
               >
                 <img
                   src="/images/sanctuary-arch.jpg"
@@ -264,30 +278,20 @@ export function HomePage() {
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
                 />
               </motion.div>
-
-              <div className="max-w-md mx-auto flex items-center gap-3 bg-[#062419] border border-[#CFA75C]/35 rounded-2xl px-4 py-2.5">
-                <div className="w-9 h-9 rounded-full bg-[#173A2A] flex items-center justify-center border border-[#CFA75C]/30 shrink-0">
-                  <Leaf className="w-4 h-4 text-[#E8D09B]" />
-                </div>
-                <div>
-                  <p className="text-xs font-semibold text-[#E8D09B]">Cold-Pressed Serums</p>
-                  <p className="text-[11px] text-[#EAE3D5]/70">Blended fresh before each visit</p>
-                </div>
-              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* SECTION 3: Signature Unisex & Men's Rituals Grid (No text over images) */}
-      <section className="py-10 sm:py-14 lg:py-10 lg:min-h-[calc(100svh-72px)] lg:max-h-[1000px] flex items-center bg-[#121212] border-t border-[#173A2A]">
+      <section className="py-10 sm:py-14 lg:py-10 lg:min-h-[100svh] min-[2048px]:min-h-[50svh] min-[2048px]:h-[50svh] min-[2048px]:py-6 flex items-center bg-[#121212] border-t border-[#173A2A]">
         <div className="atelier-container">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.6, ease: EASE }}
-            className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-7 sm:mb-8"
+            transition={{ duration: 1.1, ease: EASE }}
+            className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-7 sm:mb-8 min-[2048px]:mb-5"
           >
             <div>
               <p className="text-xs uppercase tracking-[0.22em] text-[#CFA75C] font-medium mb-1">
@@ -313,7 +317,7 @@ export function HomePage() {
                 initial={{ opacity: 0, rotateX: 12, y: 24 }}
                 whileInView={{ opacity: 1, rotateX: 0, y: 0 }}
                 viewport={{ once: true, amount: 0.1 }}
-                transition={{ duration: 0.65, delay: idx * 0.08, ease: EASE }}
+                transition={{ duration: 1.15, delay: idx * 0.14, ease: EASE }}
                 whileHover={{ y: -6 }}
                 style={{ transformPerspective: 900 }}
                 className="group h-full flex flex-col rounded-3xl bg-[#062419] border border-[#173A2A] hover:border-[#CFA75C]/65 overflow-hidden hover:shadow-[0_24px_55px_rgba(207,167,92,0.2),0_18px_40px_rgba(0,0,0,0.7)] transition-all duration-300"
