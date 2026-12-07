@@ -55,8 +55,8 @@ const HERO_SLIDES = [
 const FEATURED_RITUALS = [
   { id: 'silk-blowout', image: '/images/why-team.jpg' },
   { id: 'mens-scissor-tailor', image: '/images/ritual-mens-cut.jpg' },
-  { id: 'gua-sha-facial', image: '/images/services/gua-sha-facial.png' },
-  { id: 'mens-beard-ritual', image: '/images/services/mens-beard-ritual.png' },
+  { id: 'gua-sha-facial', image: '/images/services/gua-sha-facial.webp' },
+  { id: 'mens-beard-ritual', image: '/images/services/mens-beard-ritual.webp' },
 ];
 
 export function HomePage() {
