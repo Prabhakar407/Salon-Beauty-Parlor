@@ -35,7 +35,7 @@ function AnimatedCounter({ target, suffix = '+' }) {
 
 export function OurStorySection() {
   return (
-    <section className="relative py-12 sm:py-16 lg:py-10 lg:min-h-[calc(100svh-72px)] flex items-center bg-[#121212] overflow-hidden">
+    <section className="relative py-12 sm:py-16 lg:py-10 lg:min-h-[calc(100svh-72px)] lg:max-h-[1000px] flex items-center bg-[#121212] overflow-hidden">
       {/* Decorative Curved Gold Line */}
       <svg
         viewBox="0 0 1200 320"
@@ -56,36 +56,19 @@ export function OurStorySection() {
         />
       </svg>
 
-      <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="atelier-container relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          {/* Left Arched-Corner Studio Mirror Hall Visual */}
-          <motion.div
-            initial={{ opacity: 0, x: -28, scale: 0.97 }}
-            whileInView={{ opacity: 1, x: 0, scale: 1 }}
-            viewport={{ once: true, amount: 0.05 }}
-            transition={{ duration: 0.8, ease: EASE }}
-            className="lg:col-span-6"
-          >
-            <div className="overflow-hidden rounded-bl-[120px] rounded-tr-[120px] rounded-tl-3xl rounded-br-3xl border border-[#CFA75C]/40 bg-[#062419] shadow-[0_20px_50px_rgba(0,0,0,0.6)] aspect-[4/3.2]">
-              <img
-                src="/images/story-mirrors.jpg"
-                alt="Illuminated arched mirrors and styling chairs at Lumière Atelier"
-                className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-              />
-            </div>
-          </motion.div>
-
-          {/* Right Narrative + About Us Button + Animated Stats & Two Inset Frames */}
+          {/* Narrative + About Us + Stats: First on mobile (<lg), Right on lg+ */}
           <motion.div
             initial={{ opacity: 0, x: 28 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.7, ease: EASE }}
-            className="lg:col-span-6 space-y-5"
+            className="order-1 lg:order-2 lg:col-span-6 space-y-5"
           >
             <div>
               <p className="text-xs uppercase tracking-[0.24em] text-[#CFA75C] font-medium mb-1.5">
-                Heritage & Craft
+                Heritage &amp; Craft
               </p>
               <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#E8D09B] mb-3">
                 Our Story
@@ -108,7 +91,7 @@ export function OurStorySection() {
               </Link>
             </div>
 
-            {/* Stats + Two Framed Editorial Cards */}
+            {/* Stats + Two Clean Editorial Cards (Zero Text Overlaid on Photo) */}
             <div className="pt-2 grid grid-cols-1 sm:grid-cols-12 gap-5 items-end">
               <div className="sm:col-span-5 flex sm:flex-col gap-8 sm:gap-4">
                 <div>
@@ -125,7 +108,7 @@ export function OurStorySection() {
                 </div>
               </div>
 
-              <div className="sm:col-span-7 grid grid-cols-2 gap-3 items-end">
+              <div className="sm:col-span-7 grid grid-cols-2 gap-3 items-stretch">
                 <motion.div
                   initial={{ opacity: 0, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -148,26 +131,46 @@ export function OurStorySection() {
                   viewport={{ once: true }}
                   transition={{ duration: 0.6, delay: 0.28 }}
                   whileHover={{ y: -4 }}
-                  className="relative overflow-hidden rounded-2xl border border-[#CFA75C]/55 aspect-[4/2.8] flex flex-col justify-center items-center text-center shadow-lg"
+                  className="rounded-2xl overflow-hidden border border-[#CFA75C]/55 bg-[#062419] flex flex-col justify-between shadow-lg"
                 >
-                  <img
-                    src="/images/hero-lounge.jpg"
-                    alt="Lumière Atelier Unisex Salon Lounge"
-                    className="absolute inset-0 w-full h-full object-cover"
-                    loading="lazy"
-                  />
-                  <div className="absolute inset-0 bg-[#062419]/70 backdrop-blur-[1px]" />
-                  <div className="relative z-10 p-4 flex flex-col items-center">
-                    <Sparkles className="w-4 h-4 text-[#CFA75C] mb-1" />
-                    <p className="font-serif text-base sm:text-lg tracking-widest text-[#E8D09B] font-semibold">
-                      LUMIÈRE
-                    </p>
-                    <p className="text-[9px] uppercase tracking-[0.26em] text-[#CFA75C]">
-                      Unisex Salon
-                    </p>
+                  <div className="aspect-[16/10] w-full overflow-hidden">
+                    <img
+                      src="/images/hero-lounge.jpg"
+                      alt="Lumière Atelier Unisex Salon Lounge"
+                      className="w-full h-full object-cover"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div className="px-3 py-2 flex items-center justify-center gap-1.5 border-t border-[#CFA75C]/25">
+                    <Sparkles className="w-3.5 h-3.5 text-[#CFA75C] shrink-0" />
+                    <div className="text-left leading-tight">
+                      <p className="font-serif text-xs sm:text-sm tracking-widest text-[#E8D09B] font-semibold">
+                        LUMIÈRE
+                      </p>
+                      <p className="text-[8px] uppercase tracking-[0.2em] text-[#CFA75C]">
+                        Unisex Salon
+                      </p>
+                    </div>
                   </div>
                 </motion.div>
               </div>
+            </div>
+          </motion.div>
+
+          {/* Left Arched-Corner Studio Mirror Hall Visual: Below heading on mobile, Left on lg+ */}
+          <motion.div
+            initial={{ opacity: 0, x: -28, scale: 0.97 }}
+            whileInView={{ opacity: 1, x: 0, scale: 1 }}
+            viewport={{ once: true, amount: 0.05 }}
+            transition={{ duration: 0.8, ease: EASE }}
+            className="order-2 lg:order-1 lg:col-span-6"
+          >
+            <div className="overflow-hidden rounded-bl-[120px] rounded-tr-[120px] rounded-tl-3xl rounded-br-3xl border border-[#CFA75C]/40 bg-[#062419] shadow-[0_20px_50px_rgba(0,0,0,0.6)] aspect-[4/3.2]">
+              <img
+                src="/images/story-mirrors.jpg"
+                alt="Illuminated arched mirrors and styling chairs at Lumière Atelier"
+                className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+              />
             </div>
           </motion.div>
         </div>

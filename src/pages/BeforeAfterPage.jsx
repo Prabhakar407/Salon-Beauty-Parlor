@@ -84,7 +84,7 @@ export function BeforeAfterPage() {
   return (
     <PageTransition>
       <section className="py-8 sm:py-10 lg:py-12 bg-[#121212]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="atelier-container">
           <SilkReveal className="max-w-3xl mb-6">
             <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#E8D09B]">
               Before &amp; After Atelier Studies
@@ -130,7 +130,7 @@ export function BeforeAfterPage() {
                   transition={{ duration: 0.35 }}
                   className="rounded-3xl bg-[#062419] border border-[#173A2A] hover:border-[#CFA75C]/50 overflow-hidden shadow-lg transition-all grid grid-cols-1 sm:grid-cols-12"
                 >
-                  <div className="sm:col-span-5 aspect-[4/4.2] sm:aspect-auto sm:h-full overflow-hidden bg-[#121212]">
+                  <div className="sm:col-span-5 aspect-[4/4.8] sm:aspect-auto sm:h-full overflow-hidden bg-[#062419]">
                     {item.image ? (
                       <img
                         src={item.image}

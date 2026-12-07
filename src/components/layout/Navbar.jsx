@@ -93,7 +93,7 @@ export function Navbar() {
           : 'bg-[#121212]/95 backdrop-blur-md border-b border-[#173A2A]'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="atelier-container">
         <div className="flex items-center justify-between h-[72px]">
           {/* Brand Logo */}
           <Link
@@ -218,7 +218,7 @@ export function Navbar() {
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             className="hidden lg:block overflow-hidden bg-[#062419] border-t border-[#CFA75C]/30"
           >
-            <div className="max-w-7xl mx-auto px-6 lg:px-8 py-4 space-y-3">
+            <div className="atelier-container py-4 space-y-3">
               {/* Row 1: Search + Audience Filter For + View Results + Close */}
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <form

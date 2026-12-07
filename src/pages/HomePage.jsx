@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -56,8 +56,8 @@ const HERO_SLIDES = [
 const FEATURED_RITUALS = [
   { id: 'silk-blowout', image: '/images/why-team.jpg' },
   { id: 'mens-scissor-tailor', image: '/images/ritual-mens-cut.jpg' },
-  { id: 'gua-sha-facial', image: '/images/why-products.jpg' },
-  { id: 'mens-beard-ritual', image: '/images/mens-apothecary.jpg' },
+  { id: 'gua-sha-facial', image: '/images/services/gua-sha-facial.png' },
+  { id: 'mens-beard-ritual', image: '/images/services/mens-beard-ritual.png' },
 ];
 
 export function HomePage() {
@@ -71,13 +71,6 @@ export function HomePage() {
 
   const nextSlide = () => setSlideIdx((p) => (p + 1) % HERO_SLIDES.length);
   const prevSlide = () => setSlideIdx((p) => (p - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setSlideIdx((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 5000);
-    return () => clearInterval(timer);
-  }, [slideIdx]);
 
   return (
     <PageTransition>
@@ -195,23 +188,23 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 2: Shifted Sanctuary Feature with Smooth Scale & Rise Unveil */}
-      <section className="relative overflow-hidden py-12 sm:py-16 lg:py-10 lg:min-h-[calc(100svh-72px)] flex items-center bg-[#121212]">
-        <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8">
+      {/* SECTION 2: Sanctuary Feature — Text First on Mobile, Clean Arched Photo + Serum Callout Below */}
+      <section className="relative overflow-hidden py-10 sm:py-14 lg:py-10 lg:min-h-[calc(100svh-72px)] lg:max-h-[1000px] flex items-center bg-[#121212]">
+        <div className="atelier-container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <motion.div
               initial={{ opacity: 0, x: -24 }}
               whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
+              viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.7, ease: EASE }}
-              className="lg:col-span-7 space-y-5"
+              className="order-1 lg:col-span-7 space-y-5"
             >
               <div className="inline-flex items-center gap-2 rounded-full bg-[#062419] border border-[#CFA75C]/40 px-4 py-1.5 text-xs uppercase tracking-[0.2em] text-[#CFA75C] font-medium">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>Unisex Salon · Men’s Grooming, Hair & Skin</span>
               </div>
 
-              <h2 className="font-serif text-3xl sm:text-5xl lg:text-[54px] font-normal tracking-tight text-[#E8D09B] leading-[1.08]">
+              <h2 className="font-serif text-3xl sm:text-5xl lg:text-[52px] 2xl:text-6xl font-normal tracking-tight text-[#E8D09B] leading-[1.08]">
                 Quiet luxury for{' '}
                 <span className="italic text-[#CFA75C]">luminous</span> hair, grooming,
                 and ritual care.
@@ -226,7 +219,7 @@ export function HomePage() {
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
                 <Link
                   to="/book"
-                  className="inline-flex items-center justify-center gap-2.5 rounded-lg bg-[#CFA75C] text-[#121212] px-6 py-3 text-sm font-semibold hover:bg-[#E8D09B] transition-all duration-300 shadow-md"
+                  className="inline-flex items-center justify-center gap-2.5 rounded-lg bg-[#CFA75C] text-[#121212] px-6 py-3 text-sm font-semibold hover:bg-[#E8D09B] transition-all duration-300 hover:-translate-y-0.5 shadow-md"
                 >
                   <Calendar className="w-4 h-4" />
                   <span>Reserve a Ritual</span>
@@ -256,14 +249,14 @@ export function HomePage() {
               </div>
             </motion.div>
 
-            {/* Right Arched Image */}
-            <div className="lg:col-span-5 relative">
+            {/* Right Arched Image + Clean Callout Below Image */}
+            <div className="order-2 lg:col-span-5 space-y-3">
               <motion.div
-                initial={{ opacity: 0, y: 28, scale: 0.95 }}
+                initial={{ opacity: 0, y: 24, scale: 0.96 }}
                 whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 viewport={{ once: true, amount: 0.05 }}
                 transition={{ duration: 0.8, ease: EASE }}
-                className="relative rounded-t-[170px] rounded-b-3xl overflow-hidden border border-[#CFA75C]/45 shadow-[0_20px_50px_rgba(0,0,0,0.65)] aspect-[5/4.8] max-w-md mx-auto bg-[#062419]"
+                className="rounded-t-[170px] rounded-b-3xl overflow-hidden border border-[#CFA75C]/45 shadow-[0_20px_50px_rgba(0,0,0,0.65)] aspect-[5/4.6] max-w-md mx-auto bg-[#062419]"
               >
                 <img
                   src="/images/sanctuary-arch.jpg"
@@ -272,31 +265,27 @@ export function HomePage() {
                 />
               </motion.div>
 
-              <motion.div
-                animate={{ y: [0, -6, 0] }}
-                transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-                className="hidden sm:flex items-center gap-3 absolute -bottom-3 left-2 lg:-left-6 bg-[#062419]/95 backdrop-blur-md border border-[#CFA75C]/45 rounded-2xl px-4 py-2.5 shadow-xl"
-              >
-                <div className="w-9 h-9 rounded-full bg-[#173A2A] flex items-center justify-center border border-[#CFA75C]/30">
+              <div className="max-w-md mx-auto flex items-center gap-3 bg-[#062419] border border-[#CFA75C]/35 rounded-2xl px-4 py-2.5">
+                <div className="w-9 h-9 rounded-full bg-[#173A2A] flex items-center justify-center border border-[#CFA75C]/30 shrink-0">
                   <Leaf className="w-4 h-4 text-[#E8D09B]" />
                 </div>
                 <div>
                   <p className="text-xs font-semibold text-[#E8D09B]">Cold-Pressed Serums</p>
                   <p className="text-[11px] text-[#EAE3D5]/70">Blended fresh before each visit</p>
                 </div>
-              </motion.div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* SECTION 3: Signature Unisex & Men's Rituals Grid with 3D Perspective Unfold */}
-      <section className="py-12 sm:py-16 lg:py-10 lg:min-h-[calc(100svh-72px)] flex items-center bg-[#121212] border-t border-[#173A2A]">
-        <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8">
+      {/* SECTION 3: Signature Unisex & Men's Rituals Grid (No text over images) */}
+      <section className="py-10 sm:py-14 lg:py-10 lg:min-h-[calc(100svh-72px)] lg:max-h-[1000px] flex items-center bg-[#121212] border-t border-[#173A2A]">
+        <div className="atelier-container">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.6, ease: EASE }}
             className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-7 sm:mb-8"
           >
@@ -305,7 +294,7 @@ export function HomePage() {
                 Curated Menu
               </p>
               <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#E8D09B]">
-                Signature Unisex & Men’s Rituals
+                Signature Unisex &amp; Men’s Rituals
               </h2>
             </div>
             <Link
@@ -323,37 +312,39 @@ export function HomePage() {
                 key={service.id}
                 initial={{ opacity: 0, rotateX: 12, y: 24 }}
                 whileInView={{ opacity: 1, rotateX: 0, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.65, delay: idx * 0.09, ease: EASE }}
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{ duration: 0.65, delay: idx * 0.08, ease: EASE }}
                 whileHover={{ y: -6 }}
                 style={{ transformPerspective: 900 }}
                 className="group h-full flex flex-col rounded-3xl bg-[#062419] border border-[#173A2A] hover:border-[#CFA75C]/65 overflow-hidden hover:shadow-[0_24px_55px_rgba(207,167,92,0.2),0_18px_40px_rgba(0,0,0,0.7)] transition-all duration-300"
               >
-                <div className="aspect-[4/3] overflow-hidden relative">
+                <div className="aspect-[4/3] overflow-hidden bg-[#121212]">
                   <img
                     src={service.cardImage}
                     alt={service.name}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-108"
+                    className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                     loading="lazy"
                   />
-                  <span className="absolute top-3 left-3 rounded-full bg-[#121212]/90 backdrop-blur-sm px-3 py-1 text-[11px] font-medium text-[#E8D09B] border border-[#CFA75C]/40">
-                    {service.badge}
-                  </span>
                 </div>
                 <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
                   <div>
-                    <div className="flex items-center justify-between text-xs text-[#EAE3D5]/70 mb-1.5">
+                    <div className="flex items-center justify-between gap-2 text-xs text-[#EAE3D5]/70 mb-2">
+                      <span className="rounded-full bg-[#121212] px-2.5 py-0.5 text-[10px] font-medium text-[#CFA75C] border border-[#CFA75C]/35">
+                        {service.badge}
+                      </span>
                       <span className="inline-flex items-center gap-1">
-                        <Clock className="w-3.5 h-3.5 text-[#CFA75C]" />
+                        <Clock className="w-3 h-3 text-[#CFA75C]" />
                         {service.duration}
                       </span>
-                      <span className="font-semibold text-[#E8D09B]">
+                    </div>
+                    <div className="flex items-baseline justify-between gap-2 mb-1.5">
+                      <h3 className="font-serif text-xl text-[#E8D09B] group-hover:text-[#CFA75C] transition-colors">
+                        {service.name}
+                      </h3>
+                      <span className="font-semibold text-sm text-[#CFA75C] shrink-0">
                         ₹{service.price.toLocaleString('en-IN')}
                       </span>
                     </div>
-                    <h3 className="font-serif text-xl text-[#E8D09B] mb-1.5 group-hover:text-[#CFA75C] transition-colors">
-                      {service.name}
-                    </h3>
                     <p className="text-xs text-[#EAE3D5]/75 leading-relaxed">
                       {service.description}
                     </p>
@@ -372,10 +363,10 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 4: Why Choose Us (Synchronized S-Curve Ribbon & Opposing Stagger) */}
+      {/* SECTION 4: Why Choose Us */}
       <WhyChooseUsSection />
 
-      {/* SECTION 5: Our Story (Horizontal Mirror-Hall Wipe & Animated Counters) */}
+      {/* SECTION 5: Our Story */}
       <OurStorySection />
     </PageTransition>
   );

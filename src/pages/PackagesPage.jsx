@@ -10,7 +10,7 @@ export function PackagesPage() {
   return (
     <PageTransition>
       <section className="pt-5 pb-10 sm:pt-6 sm:pb-12 bg-[#121212]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="atelier-container">
           <SilkReveal className="text-center mx-auto mb-6">
             <p className="text-xs uppercase tracking-[0.22em] text-[#CFA75C] font-medium mb-1">
               Curated Journeys
@@ -20,7 +20,7 @@ export function PackagesPage() {
             </h1>
           </SilkReveal>
 
-          <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-stretch">
+          <div className="max-w-5xl 2xl:max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-stretch">
             {PACKAGES.map((pkg, idx) => (
               <SilkReveal key={pkg.id} delay={idx * 0.1}>
                 <motion.div
@@ -32,30 +32,30 @@ export function PackagesPage() {
                       : 'bg-[#062419]/75 text-[#E8D09B] border-[#173A2A] hover:border-[#CFA75C]/60'
                   }`}
                 >
-                  <div className="sm:col-span-5 aspect-[3/4] sm:aspect-auto sm:h-full w-full bg-[#062419] relative overflow-hidden">
+                  <div className="sm:col-span-5 aspect-[3/4] sm:h-full w-full bg-[#062419] overflow-hidden">
                     {pkg.image ? (
                       <img
                         src={pkg.image}
                         alt={pkg.name}
-                        className="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105"
+                        className="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-105"
                       />
                     ) : (
                       <SalonArtwork variant={pkg.artwork} className="w-full h-full" />
                     )}
-                    <div className="absolute top-2.5 left-2.5 flex flex-wrap items-center gap-1.5">
-                      <span className="rounded-full bg-[#121212]/90 backdrop-blur-sm border border-[#CFA75C]/40 text-[#E8D09B] px-2.5 py-0.5 text-[10px] font-semibold">
-                        {pkg.savings}
-                      </span>
-                      {pkg.featured && (
-                        <span className="rounded-full bg-[#CFA75C] text-[#121212] px-2.5 py-0.5 text-[10px] font-semibold inline-flex items-center gap-1">
-                          <Sparkles className="w-2.5 h-2.5" /> Most Requested
-                        </span>
-                      )}
-                    </div>
                   </div>
 
                   <div className="sm:col-span-7 p-4 sm:p-5 flex flex-col justify-between">
                     <div>
+                      <div className="flex flex-wrap items-center gap-1.5 mb-2">
+                        <span className="rounded-full bg-[#121212] border border-[#CFA75C]/40 text-[#E8D09B] px-2.5 py-0.5 text-[10px] font-semibold">
+                          {pkg.savings}
+                        </span>
+                        {pkg.featured && (
+                          <span className="rounded-full bg-[#CFA75C] text-[#121212] px-2.5 py-0.5 text-[10px] font-semibold inline-flex items-center gap-1">
+                            <Sparkles className="w-2.5 h-2.5" /> Most Requested
+                          </span>
+                        )}
+                      </div>
                       <div className="flex items-center justify-between gap-2 mb-1">
                         <span className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-widest text-[#CFA75C]">
                           <Clock className="w-3 h-3" />

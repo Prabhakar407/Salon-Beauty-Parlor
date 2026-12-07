@@ -31,7 +31,7 @@ export function GalleryPage() {
   return (
     <PageTransition>
       <section className="pt-7 pb-10 sm:pt-9 sm:pb-12 bg-[#121212]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="atelier-container">
           <SilkReveal className="mb-5">
             <p className="text-xs uppercase tracking-[0.22em] text-[#CFA75C] font-medium mb-1">
               Visual Lookbook
@@ -71,7 +71,7 @@ export function GalleryPage() {
           </div>
 
           {/* Responsive Lookbook Grid */}
-          <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-6">
             <AnimatePresence mode="popLayout">
               {items.map((item, idx) => (
                 <motion.button
@@ -83,14 +83,14 @@ export function GalleryPage() {
                   exit={{ opacity: 0, scale: 0.95 }}
                   transition={{ duration: 0.35 }}
                   onClick={() => setSelectedIndex(idx)}
-                  className="group text-left rounded-3xl overflow-hidden bg-[#062419] border border-[#173A2A] hover:border-[#CFA75C]/50 hover:shadow-xl transition-all focus:outline-none"
+                  className="group text-left rounded-3xl overflow-hidden bg-[#062419] border border-[#173A2A] hover:border-[#CFA75C]/50 hover:shadow-xl transition-all focus:outline-none flex flex-col"
                 >
-                  <div className="relative aspect-[4/3.4] overflow-hidden">
+                  <div className="aspect-[4/3.4] w-full overflow-hidden bg-[#121212]">
                     {item.image ? (
                       <img
                         src={item.image}
                         alt={item.title}
-                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                       />
                     ) : (
                       <SalonArtwork
@@ -98,18 +98,18 @@ export function GalleryPage() {
                         className="w-full h-full transition-transform duration-700 group-hover:scale-105"
                       />
                     )}
-                    <div className="absolute inset-0 bg-[#121212]/0 group-hover:bg-[#121212]/30 transition-colors flex items-center justify-center">
-                      <span className="opacity-0 group-hover:opacity-100 transition-opacity w-11 h-11 rounded-full bg-[#062419]/95 border border-[#CFA75C] flex items-center justify-center text-[#E8D09B] shadow-md">
-                        <Maximize2 className="w-4 h-4" />
-                      </span>
-                    </div>
-                    <span className="absolute top-3 left-3 rounded-full bg-[#121212]/90 backdrop-blur-sm border border-[#CFA75C]/40 px-3 py-1 text-[11px] font-medium text-[#E8D09B]">
-                      {item.category}
-                    </span>
                   </div>
-                  <div className="p-4">
-                    <h2 className="font-serif text-lg sm:text-xl text-[#E8D09B] mb-0.5">{item.title}</h2>
-                    <p className="text-xs text-[#EAE3D5]/70 leading-relaxed">{item.caption}</p>
+                  <div className="p-4 flex-1 flex flex-col justify-between w-full">
+                    <div>
+                      <div className="flex items-center justify-between gap-2 mb-1.5">
+                        <span className="rounded-full bg-[#121212] border border-[#CFA75C]/40 px-2.5 py-0.5 text-[10px] font-medium text-[#CFA75C]">
+                          {item.category}
+                        </span>
+                        <Maximize2 className="w-3.5 h-3.5 text-[#CFA75C] opacity-70 group-hover:opacity-100 transition-opacity" />
+                      </div>
+                      <h2 className="font-serif text-lg sm:text-xl text-[#E8D09B] mb-0.5">{item.title}</h2>
+                      <p className="text-xs text-[#EAE3D5]/70 leading-relaxed">{item.caption}</p>
+                    </div>
                   </div>
                 </motion.button>
               ))}

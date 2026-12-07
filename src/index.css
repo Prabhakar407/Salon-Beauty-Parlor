@@ -15,6 +15,13 @@
   }
 }
 
+@layer components {
+  /* Scales cleanly across mobile, tablet, laptop, 2K, and 3K screens */
+  .atelier-container {
+    @apply w-full max-w-[1440px] 2xl:max-w-[1680px] min-[2200px]:max-w-[2080px] mx-auto px-4 sm:px-6 lg:px-10 2xl:px-14;
+  }
+}
+
 /* Custom dark gold scrollbar */
 ::-webkit-scrollbar {
   width: 8px;

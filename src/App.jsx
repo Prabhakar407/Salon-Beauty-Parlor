@@ -45,7 +45,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
-      <div className="min-h-screen flex flex-col bg-[#121212] text-[#E8D09B]">
+      <div className="min-h-screen flex flex-col bg-[#121212] text-[#E8D09B] overflow-x-hidden">
         <Navbar />
         <main className="flex-1">
           <AnimatedRoutes />

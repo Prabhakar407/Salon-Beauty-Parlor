@@ -72,7 +72,7 @@ export function BookingPage() {
   return (
     <PageTransition>
       <section className="py-8 sm:py-10 lg:py-12 bg-[#121212]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="atelier-container">
           <SilkReveal className="mb-7">
             <p className="text-xs uppercase tracking-[0.22em] text-[#CFA75C] font-medium mb-2">
               Reservations

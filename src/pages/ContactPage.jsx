@@ -31,9 +31,9 @@ function PinLetterO({ imageSrc, imageAlt, delay = 0 }) {
       aria-label="o"
     >
       <motion.span
-        animate={{ y: [0, -7, 0] }}
+        animate={{ y: [0, -6, 0] }}
         transition={{ duration: 3.4, delay, repeat: Infinity, ease: 'easeInOut' }}
-        className="relative w-12 h-12 sm:w-16 sm:h-16 lg:w-20 lg:h-20 inline-flex items-center justify-center"
+        className="relative w-[clamp(1.75rem,5.2vw,4.75rem)] h-[clamp(1.75rem,5.2vw,4.75rem)] inline-flex items-center justify-center"
       >
         <span className="relative w-full h-full rounded-full overflow-hidden border-2 border-[#CFA75C] shadow-[0_12px_28px_rgba(0,0,0,0.65)] bg-[#062419] z-10 flex items-center justify-center">
           <img
@@ -41,12 +41,12 @@ function PinLetterO({ imageSrc, imageAlt, delay = 0 }) {
             alt={imageAlt}
             className="w-full h-full object-cover scale-110 brightness-95"
           />
-          <span className="absolute inset-[18%] rounded-full border-[3.5px] sm:border-[5px] lg:border-[6px] border-[#E8D09B] shadow-[0_0_12px_rgba(0,0,0,0.65)] pointer-events-none" />
+          <span className="absolute inset-[18%] rounded-full border-[2.5px] sm:border-[4px] lg:border-[5px] border-[#E8D09B] shadow-[0_0_12px_rgba(0,0,0,0.65)] pointer-events-none" />
         </span>
 
         <span
           aria-hidden="true"
-          className="absolute -bottom-1.5 sm:-bottom-2 left-1/2 -translate-x-1/2 w-4 h-4 sm:w-5 sm:h-5 rotate-45 bg-[#CFA75C] z-0 rounded-br-sm"
+          className="absolute -bottom-1 sm:-bottom-1.5 left-1/2 -translate-x-1/2 w-2.5 h-2.5 sm:w-4 sm:h-4 rotate-45 bg-[#CFA75C] z-0 rounded-br-sm"
         />
       </motion.span>
 
@@ -54,7 +54,7 @@ function PinLetterO({ imageSrc, imageAlt, delay = 0 }) {
         aria-hidden="true"
         animate={{ scaleX: [1, 0.82, 1], opacity: [0.7, 0.4, 0.7] }}
         transition={{ duration: 3.4, delay, repeat: Infinity, ease: 'easeInOut' }}
-        className="mt-2.5 sm:mt-3 w-8 sm:w-11 h-1.5 rounded-full bg-black/70 blur-[3px]"
+        className="mt-1.5 sm:mt-2.5 w-6 sm:w-10 h-1 sm:h-1.5 rounded-full bg-black/70 blur-[3px]"
       />
     </motion.span>
   );
@@ -93,8 +93,8 @@ export function ContactPage() {
         </svg>
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#121212]/40 via-transparent to-[#121212]" />
 
-        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="flex flex-wrap items-center justify-center gap-x-2 sm:gap-x-4 gap-y-2 text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-[#E8D09B]">
+        <div className="atelier-container relative z-10 text-center">
+          <h1 className="inline-flex flex-nowrap whitespace-nowrap items-center justify-center gap-x-1.5 sm:gap-x-3 text-[clamp(1.4rem,5.2vw,4.5rem)] font-bold tracking-tight text-[#E8D09B]">
             <span className="inline-flex items-center">
               <span>L</span>
               <PinLetterO
@@ -105,7 +105,7 @@ export function ContactPage() {
               <span>cation</span>
             </span>
 
-            <span className="font-serif italic font-normal text-[#CFA75C] px-1">&amp;</span>
+            <span className="font-serif italic font-normal text-[#CFA75C] px-0.5 sm:px-1">&amp;</span>
 
             <span className="inline-flex items-center">
               <span>C</span>
@@ -122,7 +122,7 @@ export function ContactPage() {
 
       {/* Main Contact Grid */}
       <section className="pb-12 pt-0 sm:pt-1 bg-[#121212]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="atelier-container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Left Info & Map */}
             <div className="lg:col-span-5 space-y-6">

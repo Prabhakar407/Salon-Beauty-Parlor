@@ -53,8 +53,8 @@ export function WhyChooseUsSection() {
   const prefersReduced = useReducedMotion();
 
   return (
-    <section className="relative py-12 sm:py-16 lg:py-10 lg:min-h-[calc(100svh-72px)] flex items-center bg-[#062419] border-y border-[#CFA75C]/25 overflow-hidden">
-      <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 relative">
+    <section className="relative py-12 sm:py-16 lg:py-10 lg:min-h-[calc(100svh-72px)] lg:max-h-[1000px] flex items-center bg-[#062419] border-y border-[#CFA75C]/25 overflow-hidden">
+      <div className="atelier-container relative">
         {/* Header */}
         <motion.div
           initial={prefersReduced ? false : { opacity: 0, y: 18 }}
@@ -77,7 +77,6 @@ export function WhyChooseUsSection() {
 
         {/* Staggered 4-Column Mosaic Synchronized with Traveling Wave Line */}
         <div className="relative">
-          {/* Flowing S-Curve Wave Ribbon (Soft Gold Halo + Crisp Metallic Stroke) */}
           <svg
             viewBox="0 0 1200 280"
             fill="none"
@@ -85,7 +84,6 @@ export function WhyChooseUsSection() {
             className="hidden lg:block pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 w-full h-64 z-0"
             aria-hidden="true"
           >
-            {/* Soft champagne ambient glow */}
             <motion.path
               d={WAVE_PATH}
               stroke="#E8D09B"
@@ -97,7 +95,6 @@ export function WhyChooseUsSection() {
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 1.2, ease: 'easeInOut' }}
             />
-            {/* Crisp metallic gold wave */}
             <motion.path
               d={WAVE_PATH}
               stroke="#CFA75C"
@@ -114,37 +111,6 @@ export function WhyChooseUsSection() {
           <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6 items-stretch">
             {REASONS.map((item, idx) => {
               const isImageTop = item.layout === 'image-top';
-
-              const imageBlock = (
-                <motion.div
-                  animate={prefersReduced ? undefined : { y: [0, -7, 0] }}
-                  transition={{
-                    duration: 4.4 + idx * 0.35,
-                    delay: idx * 0.3,
-                    repeat: Infinity,
-                    ease: 'easeInOut',
-                  }}
-                  whileHover={prefersReduced ? undefined : { scale: 1.03 }}
-                  className={`overflow-hidden border border-[#CFA75C]/40 bg-[#121212] shadow-[0_14px_32px_rgba(0,0,0,0.45)] aspect-[4/3] ${item.radiusClass}`}
-                >
-                  <img
-                    src={item.image}
-                    alt={item.alt}
-                    className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
-                  />
-                </motion.div>
-              );
-
-              const textBlock = (
-                <div className="rounded-2xl bg-[#173A2A]/65 backdrop-blur-sm border border-[#CFA75C]/25 p-4 sm:p-5 hover:border-[#CFA75C]/60 transition-colors">
-                  <h3 className="font-serif text-xl sm:text-2xl text-[#E8D09B] mb-1.5">
-                    {item.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-[#EAE3D5]/80 leading-relaxed">
-                    {item.text}
-                  </p>
-                </div>
-              );
 
               return (
                 <motion.div
@@ -178,17 +144,40 @@ export function WhyChooseUsSection() {
                     item.layout === 'text-top' ? 'lg:pt-5' : ''
                   }`}
                 >
-                  {isImageTop ? (
-                    <>
-                      {imageBlock}
-                      {textBlock}
-                    </>
-                  ) : (
-                    <>
-                      {textBlock}
-                      {imageBlock}
-                    </>
-                  )}
+                  {/* Text card always renders FIRST on mobile (<lg); alternates on lg+ */}
+                  <div
+                    className={`order-1 ${
+                      isImageTop ? 'lg:order-2' : 'lg:order-1'
+                    } rounded-2xl bg-[#173A2A]/65 backdrop-blur-sm border border-[#CFA75C]/25 p-4 sm:p-5 hover:border-[#CFA75C]/60 transition-colors`}
+                  >
+                    <h3 className="font-serif text-xl sm:text-2xl text-[#E8D09B] mb-1.5">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-[#EAE3D5]/80 leading-relaxed">
+                      {item.text}
+                    </p>
+                  </div>
+
+                  {/* Image card renders SECOND on mobile (<lg); alternates on lg+ */}
+                  <motion.div
+                    animate={prefersReduced ? undefined : { y: [0, -7, 0] }}
+                    transition={{
+                      duration: 4.4 + idx * 0.35,
+                      delay: idx * 0.3,
+                      repeat: Infinity,
+                      ease: 'easeInOut',
+                    }}
+                    whileHover={prefersReduced ? undefined : { scale: 1.03 }}
+                    className={`order-2 ${
+                      isImageTop ? 'lg:order-1' : 'lg:order-2'
+                    } overflow-hidden border border-[#CFA75C]/40 bg-[#121212] shadow-[0_14px_32px_rgba(0,0,0,0.45)] aspect-[4/3] ${item.radiusClass}`}
+                  >
+                    <img
+                      src={item.image}
+                      alt={item.alt}
+                      className="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-105"
+                    />
+                  </motion.div>
                 </motion.div>
               );
             })}

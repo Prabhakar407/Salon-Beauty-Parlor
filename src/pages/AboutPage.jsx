@@ -28,7 +28,7 @@ export function AboutPage() {
   return (
     <PageTransition>
       <section className="pt-5 pb-10 sm:pt-6 sm:pb-12 bg-[#121212]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="atelier-container">
           {/* Brand Story */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center mb-10">
             <SilkReveal direction="left" className="lg:col-span-6 space-y-6">

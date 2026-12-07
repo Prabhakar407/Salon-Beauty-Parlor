@@ -53,7 +53,7 @@ export function ServicesPage() {
   return (
     <PageTransition>
       <section className="py-8 sm:py-10 lg:py-12 bg-[#121212]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="atelier-container">
           {/* Header */}
           <SilkReveal className="mb-6">
             <p className="text-xs uppercase tracking-[0.22em] text-[#CFA75C] font-medium mb-2">
@@ -152,12 +152,12 @@ export function ServicesPage() {
                   transition={{ duration: 0.35 }}
                   className="group grid grid-cols-1 sm:grid-cols-12 rounded-3xl bg-[#062419] border border-[#173A2A] hover:border-[#CFA75C]/50 overflow-hidden hover:shadow-[0_18px_40px_rgba(0,0,0,0.5)] transition-all"
                 >
-                  <div className="sm:col-span-5 aspect-[4/3] sm:aspect-auto relative overflow-hidden">
+                  <div className="sm:col-span-5 aspect-[4/3.6] sm:aspect-[3/4] sm:h-full bg-[#121212] overflow-hidden">
                     {service.image ? (
                       <img
                         src={service.image}
                         alt={service.name}
-                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                       />
                     ) : (
                       <SalonArtwork
@@ -165,31 +165,33 @@ export function ServicesPage() {
                         className="w-full h-full transition-transform duration-700 group-hover:scale-105"
                       />
                     )}
-                    <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
-                      <span className="rounded-full bg-[#121212]/90 backdrop-blur-sm border border-[#CFA75C]/40 px-3 py-1 text-[11px] font-medium text-[#E8D09B]">
-                        {service.badge}
-                      </span>
-                      <span className="rounded-full bg-[#173A2A]/95 backdrop-blur-sm px-2.5 py-1 text-[10px] font-medium text-[#CFA75C] border border-[#CFA75C]/30">
-                        {AUDIENCE_LABEL[service.audience]}
-                      </span>
-                    </div>
                   </div>
 
-                  <div className="sm:col-span-7 p-6 flex flex-col justify-between">
+                  <div className="sm:col-span-7 p-5 sm:p-6 flex flex-col justify-between">
                     <div>
-                      <div className="flex items-center justify-between text-xs text-[#EAE3D5]/70 mb-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#EAE3D5]/70 mb-2">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="rounded-full bg-[#121212] border border-[#CFA75C]/40 px-2.5 py-0.5 text-[10px] font-medium text-[#E8D09B]">
+                            {service.badge}
+                          </span>
+                          <span className="rounded-full bg-[#173A2A] px-2.5 py-0.5 text-[10px] font-medium text-[#CFA75C] border border-[#CFA75C]/30">
+                            {AUDIENCE_LABEL[service.audience]}
+                          </span>
+                        </div>
                         <span className="inline-flex items-center gap-1.5">
                           <Clock className="w-3.5 h-3.5 text-[#CFA75C]" />
                           {service.duration}
                         </span>
-                        <span className="font-serif text-xl font-semibold text-[#CFA75C]">
+                      </div>
+
+                      <div className="flex items-baseline justify-between gap-3 mb-2">
+                        <h2 className="font-serif text-2xl text-[#E8D09B]">
+                          {service.name}
+                        </h2>
+                        <span className="font-serif text-xl font-semibold text-[#CFA75C] shrink-0">
                           ₹{service.price.toLocaleString('en-IN')}
                         </span>
                       </div>
-
-                      <h2 className="font-serif text-2xl text-[#E8D09B] mb-2">
-                        {service.name}
-                      </h2>
                       <p className="text-xs sm:text-sm text-[#EAE3D5]/75 leading-relaxed mb-4">
                         {service.description}
                       </p>
