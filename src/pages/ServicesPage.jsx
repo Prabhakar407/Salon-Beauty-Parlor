@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Clock, Search, Check, ArrowRight, Sparkles } from 'lucide-react';
-import { PageTransition, SilkReveal } from '../components/common/PageTransition';
+import { PageTransition, SilkReveal, useIsDesktop } from '../components/common/PageTransition';
 import { SalonArtwork } from '../components/common/SalonArtwork';
 import { AUDIENCE_FILTERS, SERVICE_CATEGORIES, SERVICES } from '../data/salonData';
 
@@ -13,6 +13,7 @@ const AUDIENCE_LABEL = {
 };
 
 export function ServicesPage() {
+  const isDesktop = useIsDesktop();
   const [searchParams, setSearchParams] = useSearchParams();
   const [activeCategory, setActiveCategory] = useState(
     searchParams.get('category') || 'all'
@@ -147,10 +148,12 @@ export function ServicesPage() {
                 <motion.article
                   key={service.id}
                   layout
-                  initial={{ opacity: 0, scale: 0.96 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.35 }}
+                  initial={isDesktop ? { opacity: 0, scale: 0.96 } : { opacity: 1, y: 10, scale: 0.985 }}
+                  animate={isDesktop ? { opacity: 1, scale: 1 } : undefined}
+                  whileInView={isDesktop ? undefined : { opacity: 1, y: 0, scale: 1 }}
+                  viewport={isDesktop ? undefined : { once: true, amount: 0.01, margin: '80px 0px' }}
+                  exit={isDesktop ? { opacity: 0, scale: 0.96 } : undefined}
+                  transition={{ duration: isDesktop ? 0.35 : 0.26, ease: [0.22, 1, 0.36, 1] }}
                   className="group grid grid-cols-1 sm:grid-cols-12 rounded-3xl bg-[#062419] border border-[#173A2A] hover:border-[#CFA75C]/50 overflow-hidden hover:shadow-[0_18px_40px_rgba(0,0,0,0.5)] transition-all"
                 >
                   <div className="sm:col-span-5 min-[2048px]:col-span-6 aspect-[4/3.6] sm:aspect-[3/4] sm:h-full bg-[#121212] overflow-hidden">
@@ -209,7 +212,7 @@ export function ServicesPage() {
 
                     <Link
                       to={`/book?service=${service.id}`}
-                      className="group/btn self-start w-fit inline-flex items-center justify-center gap-2 rounded-lg bg-[#173A2A] border border-[#CFA75C]/40 hover:bg-[#CFA75C] text-[#E8D09B] hover:text-[#121212] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(207,167,92,0.25)]"
+                      className="group/btn self-center lg:self-start w-fit inline-flex items-center justify-center gap-2 rounded-lg bg-[#173A2A] border border-[#CFA75C]/40 hover:bg-[#CFA75C] text-[#E8D09B] hover:text-[#121212] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(207,167,92,0.25)]"
                     >
                       <Sparkles className="w-3.5 h-3.5 transition-transform duration-300 group-hover/btn:rotate-12" />
                       <span>Reserve This Ritual</span>

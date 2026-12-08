@@ -2,7 +2,7 @@ import React, { useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MoveHorizontal, Clock, Sparkles, ArrowRight, User } from 'lucide-react';
-import { PageTransition, SilkReveal } from '../components/common/PageTransition';
+import { PageTransition, SilkReveal, useIsDesktop } from '../components/common/PageTransition';
 import { SalonArtwork } from '../components/common/SalonArtwork';
 import { BEFORE_AFTER_TRANSFORMATIONS } from '../data/salonData';
 
@@ -74,6 +74,7 @@ function ComparisonSlider({ beforeArt, afterArt, title }) {
 }
 
 export function BeforeAfterPage() {
+  const isDesktop = useIsDesktop();
   const [activeCat, setActiveCat] = useState('All');
 
   const items =
@@ -124,10 +125,12 @@ export function BeforeAfterPage() {
                 <motion.article
                   key={item.id}
                   layout
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.35 }}
+                  initial={isDesktop ? { opacity: 0, y: 16 } : { opacity: 1, y: 10, scale: 0.985 }}
+                  animate={isDesktop ? { opacity: 1, y: 0 } : undefined}
+                  whileInView={isDesktop ? undefined : { opacity: 1, y: 0, scale: 1 }}
+                  viewport={isDesktop ? undefined : { once: true, amount: 0.01, margin: '80px 0px' }}
+                  exit={isDesktop ? { opacity: 0, scale: 0.96 } : undefined}
+                  transition={{ duration: isDesktop ? 0.35 : 0.26, ease: [0.22, 1, 0.36, 1] }}
                   className="rounded-3xl bg-[#062419] border border-[#173A2A] hover:border-[#CFA75C]/50 overflow-hidden shadow-lg transition-all grid grid-cols-1 sm:grid-cols-12"
                 >
                   <div className="sm:col-span-5 min-[2048px]:col-span-6 aspect-[4/4.8] sm:aspect-auto sm:h-full overflow-hidden bg-[#062419]">

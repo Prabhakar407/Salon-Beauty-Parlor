@@ -60,10 +60,16 @@ export function WhyChooseUsSection() {
       <div className="atelier-container relative">
         {/* Header */}
         <motion.div
-          initial={skipMotion ? false : { opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: skipMotion ? 0 : 0.65, ease: EASE }}
+          initial={
+            prefersReduced
+              ? false
+              : isDesktop
+              ? { opacity: 0, y: 18 }
+              : { opacity: 1, y: 10, scale: 0.985 }
+          }
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true, amount: isDesktop ? 0.2 : 0.01, margin: isDesktop ? '0px' : '80px 0px' }}
+          transition={{ duration: prefersReduced ? 0 : isDesktop ? 0.65 : 0.26, ease: EASE }}
           className="text-center max-w-xl mx-auto mb-8 sm:mb-10 min-[2048px]:mb-5"
         >
           <p className="text-xs uppercase tracking-[0.26em] text-[#CFA75C] font-medium mb-1.5">
@@ -119,28 +125,40 @@ export function WhyChooseUsSection() {
                 <motion.div
                   key={item.id}
                   initial={
-                    skipMotion
+                    prefersReduced
                       ? false
-                      : {
+                      : isDesktop
+                      ? {
                           opacity: 0,
                           y: isImageTop ? 34 : -34,
                           scale: 0.94,
                         }
+                      : {
+                          opacity: 1,
+                          y: 10,
+                          scale: 0.985,
+                        }
                   }
                   whileInView={
-                    skipMotion
+                    prefersReduced
                       ? { opacity: 1 }
-                      : {
+                      : isDesktop
+                      ? {
                           opacity: [0, 0.85, 1],
                           y: isImageTop ? [34, -8, 0] : [-34, 8, 0],
                           scale: [0.94, 1.02, 1],
                         }
+                      : {
+                          opacity: 1,
+                          y: 0,
+                          scale: 1,
+                        }
                   }
-                  viewport={{ once: true, amount: 0.15 }}
+                  viewport={{ once: true, amount: isDesktop ? 0.15 : 0.01, margin: isDesktop ? '0px' : '80px 0px' }}
                   transition={{
-                    duration: skipMotion ? 0 : 0.9,
+                    duration: prefersReduced ? 0 : isDesktop ? 0.9 : 0.26,
                     delay: skipMotion ? 0 : item.waveDelay,
-                    times: [0, 0.65, 1],
+                    times: isDesktop && !prefersReduced ? [0, 0.65, 1] : undefined,
                     ease: EASE,
                   }}
                   className={`h-full flex flex-col justify-between gap-4 ${

@@ -31,8 +31,21 @@ export function PageTransition({ children }) {
   const prefersReduced = useReducedMotion();
   const isDesktop = useIsDesktop();
 
-  if (prefersReduced || !isDesktop) {
+  if (prefersReduced) {
     return <div>{children}</div>;
+  }
+
+  if (!isDesktop) {
+    return (
+      <motion.div
+        initial={{ opacity: 0.85, y: 6 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.16, ease: SILK_EASE }}
+        className="relative"
+      >
+        {children}
+      </motion.div>
+    );
   }
 
   return (
@@ -70,8 +83,22 @@ export function SilkReveal({
   const prefersReduced = useReducedMotion();
   const isDesktop = useIsDesktop();
 
-  if (prefersReduced || !isDesktop) {
+  if (prefersReduced) {
     return <div className={className}>{children}</div>;
+  }
+
+  if (!isDesktop) {
+    return (
+      <motion.div
+        initial={{ opacity: 1, y: 10, scale: 0.985 }}
+        whileInView={{ opacity: 1, y: 0, scale: 1 }}
+        viewport={{ once: true, amount: 0.01, margin: '80px 0px' }}
+        transition={{ duration: 0.26, ease: SILK_EASE }}
+        className={className}
+      >
+        {children}
+      </motion.div>
+    );
   }
 
   const offset =

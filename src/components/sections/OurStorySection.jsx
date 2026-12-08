@@ -62,10 +62,10 @@ export function OurStorySection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Narrative + About Us + Stats: First on mobile (<lg), Right on lg+ */}
           <motion.div
-            initial={isDesktop ? { opacity: 0, y: 22 } : false}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: isDesktop ? 1.0 : 0, ease: EASE }}
+            initial={isDesktop ? { opacity: 0, y: 22 } : { opacity: 1, y: 10, scale: 0.985 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, amount: isDesktop ? 0.15 : 0.01, margin: isDesktop ? '0px' : '80px 0px' }}
+            transition={{ duration: isDesktop ? 1.0 : 0.26, ease: EASE }}
             className="order-1 lg:order-2 lg:col-span-6 space-y-5"
           >
             <div>
@@ -122,10 +122,10 @@ export function OurStorySection() {
 
               <div className="sm:col-span-7 grid grid-cols-2 gap-3 items-stretch">
                 <motion.div
-                  initial={isDesktop ? { opacity: 0, y: 18 } : false}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: isDesktop ? 0.9 : 0, delay: isDesktop ? 0.15 : 0, ease: EASE }}
+                  initial={isDesktop ? { opacity: 0, y: 18 } : { opacity: 1, y: 10, scale: 0.985 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true, amount: isDesktop ? 0.1 : 0.01, margin: isDesktop ? '0px' : '80px 0px' }}
+                  transition={{ duration: isDesktop ? 0.9 : 0.26, delay: isDesktop ? 0.15 : 0, ease: EASE }}
                   whileHover={isDesktop ? { y: -4 } : undefined}
                   className="rounded-2xl overflow-hidden border border-[#CFA75C]/40 bg-[#173A2A] aspect-[4/3.6] shadow-lg"
                 >
@@ -138,10 +138,10 @@ export function OurStorySection() {
                 </motion.div>
 
                 <motion.div
-                  initial={isDesktop ? { opacity: 0, y: 18 } : false}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: isDesktop ? 0.9 : 0, delay: isDesktop ? 0.28 : 0, ease: EASE }}
+                  initial={isDesktop ? { opacity: 0, y: 18 } : { opacity: 1, y: 10, scale: 0.985 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true, amount: isDesktop ? 0.1 : 0.01, margin: isDesktop ? '0px' : '80px 0px' }}
+                  transition={{ duration: isDesktop ? 0.9 : 0.26, delay: isDesktop ? 0.28 : 0, ease: EASE }}
                   whileHover={isDesktop ? { y: -4 } : undefined}
                   className="rounded-2xl overflow-hidden border border-[#CFA75C]/55 bg-[#062419] flex flex-col justify-between shadow-lg"
                 >

@@ -84,7 +84,7 @@ export function PackagesPage() {
 
                     <Link
                       to={`/book?package=${pkg.id}`}
-                      className="group/btn self-start w-fit inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2 text-xs font-semibold bg-[#CFA75C] text-[#121212] hover:bg-[#E8D09B] transition-all duration-300 hover:-translate-y-0.5"
+                      className="group/btn self-center lg:self-start w-fit inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2 text-xs font-semibold bg-[#CFA75C] text-[#121212] hover:bg-[#E8D09B] transition-all duration-300 hover:-translate-y-0.5"
                     >
                       <span>Reserve Package</span>
                       <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover/btn:translate-x-1.5" />

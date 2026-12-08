@@ -9,10 +9,11 @@ import {
   CheckCircle2,
   ArrowRight,
 } from 'lucide-react';
-import { PageTransition, SilkReveal } from '../components/common/PageTransition';
+import { PageTransition, SilkReveal, useIsDesktop } from '../components/common/PageTransition';
 import { AUDIENCE_FILTERS, SERVICES, PACKAGES, STYLISTS, TIME_SLOTS } from '../data/salonData';
 
 export function BookingPage() {
+  const isDesktop = useIsDesktop();
   const [searchParams] = useSearchParams();
   const initialServiceId = searchParams.get('service');
   const initialPackageId = searchParams.get('package');
@@ -143,7 +144,13 @@ export function BookingPage() {
               {/* Left Column: Steps 1 & 2 */}
               <div className="lg:col-span-6 space-y-4">
                 {/* Step 1: Service or Package */}
-                <div className="rounded-3xl bg-[#062419] border border-[#173A2A] p-4 sm:p-5">
+                <motion.div
+                  initial={isDesktop ? false : { opacity: 1, y: 10, scale: 0.985 }}
+                  whileInView={isDesktop ? undefined : { opacity: 1, y: 0, scale: 1 }}
+                  viewport={isDesktop ? undefined : { once: true, amount: 0.01, margin: '80px 0px' }}
+                  transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+                  className="rounded-3xl bg-[#062419] border border-[#173A2A] p-4 sm:p-5"
+                >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                     <h2 className="font-serif text-2xl text-[#E8D09B] flex items-center gap-2">
                       <Sparkles className="w-4 h-4 text-[#CFA75C]" />
@@ -221,10 +228,16 @@ export function BookingPage() {
                       );
                     })}
                   </div>
-                </div>
+                </motion.div>
 
                 {/* Step 2: Artisan */}
-                <div className="rounded-3xl bg-[#062419] border border-[#173A2A] p-4 sm:p-5">
+                <motion.div
+                  initial={isDesktop ? false : { opacity: 1, y: 10, scale: 0.985 }}
+                  whileInView={isDesktop ? undefined : { opacity: 1, y: 0, scale: 1 }}
+                  viewport={isDesktop ? undefined : { once: true, amount: 0.01, margin: '80px 0px' }}
+                  transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+                  className="rounded-3xl bg-[#062419] border border-[#173A2A] p-4 sm:p-5"
+                >
                   <h2 className="font-serif text-2xl text-[#E8D09B] flex items-center gap-2 mb-3.5">
                     <User className="w-4 h-4 text-[#CFA75C]" />
                     <span>2. Select Preferred Artisan</span>
@@ -262,13 +275,19 @@ export function BookingPage() {
                       );
                     })}
                   </div>
-                </div>
+                </motion.div>
               </div>
 
               {/* Right Column: Steps 3 & 4 + Reservation Summary below them */}
               <div className="lg:col-span-6 space-y-4">
                 {/* Step 3: Date & Time */}
-                <div className="rounded-3xl bg-[#062419] border border-[#173A2A] p-4 sm:p-5">
+                <motion.div
+                  initial={isDesktop ? false : { opacity: 1, y: 10, scale: 0.985 }}
+                  whileInView={isDesktop ? undefined : { opacity: 1, y: 0, scale: 1 }}
+                  viewport={isDesktop ? undefined : { once: true, amount: 0.01, margin: '80px 0px' }}
+                  transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+                  className="rounded-3xl bg-[#062419] border border-[#173A2A] p-4 sm:p-5"
+                >
                   <h2 className="font-serif text-2xl text-[#E8D09B] flex items-center gap-2 mb-3.5">
                     <Calendar className="w-4 h-4 text-[#CFA75C]" />
                     <span>3. Date & Arrival Window</span>
@@ -308,10 +327,16 @@ export function BookingPage() {
                       </div>
                     </div>
                   </div>
-                </div>
+                </motion.div>
 
                 {/* Step 4: Guest Details */}
-                <div className="rounded-3xl bg-[#062419] border border-[#173A2A] p-4 sm:p-5 space-y-3">
+                <motion.div
+                  initial={isDesktop ? false : { opacity: 1, y: 10, scale: 0.985 }}
+                  whileInView={isDesktop ? undefined : { opacity: 1, y: 0, scale: 1 }}
+                  viewport={isDesktop ? undefined : { once: true, amount: 0.01, margin: '80px 0px' }}
+                  transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+                  className="rounded-3xl bg-[#062419] border border-[#173A2A] p-4 sm:p-5 space-y-3"
+                >
                   <h2 className="font-serif text-2xl text-[#E8D09B]">4. Guest Details</h2>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <input
@@ -346,9 +371,14 @@ export function BookingPage() {
                     onChange={(e) => setGuest({ ...guest, notes: e.target.value })}
                     className="w-full rounded-2xl bg-[#121212] border border-[#173A2A] px-4 py-2.5 text-sm text-[#E8D09B] placeholder:text-[#EAE3D5]/40 focus:outline-none focus:border-[#CFA75C]"
                   />
-                </div>
+                </motion.div>
                 {/* Reservation Summary */}
-                <div>
+                <motion.div
+                  initial={isDesktop ? false : { opacity: 1, y: 10, scale: 0.985 }}
+                  whileInView={isDesktop ? undefined : { opacity: 1, y: 0, scale: 1 }}
+                  viewport={isDesktop ? undefined : { once: true, amount: 0.01, margin: '80px 0px' }}
+                  transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+                >
                   <div className="rounded-3xl bg-[#062419] border border-[#CFA75C]/45 text-[#E8D09B] p-4 sm:p-5 shadow-2xl space-y-4">
                     <div>
                       <p className="text-[11px] uppercase tracking-[0.22em] text-[#CFA75C] font-semibold">
@@ -396,7 +426,7 @@ export function BookingPage() {
                       No deposit charged today. Complimentary cancellation up to 24 hours before arrival.
                     </p>
                   </div>
-                </div>
+                </motion.div>
               </div>
             </form>
           )}

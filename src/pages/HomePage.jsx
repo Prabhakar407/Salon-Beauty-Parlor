@@ -192,10 +192,10 @@ export function HomePage() {
         <div className="atelier-container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <motion.div
-              initial={isDesktop ? { opacity: 0, y: 20 } : false}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: isDesktop ? 1.0 : 0, ease: EASE }}
+              initial={isDesktop ? { opacity: 0, y: 20 } : { opacity: 1, y: 10, scale: 0.985 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: isDesktop ? 0.15 : 0.01, margin: isDesktop ? '0px' : '80px 0px' }}
+              transition={{ duration: isDesktop ? 1.0 : 0.26, ease: EASE }}
               className="order-1 lg:col-span-6 space-y-5"
             >
               <div className="inline-flex items-center gap-2 rounded-full bg-[#062419] border border-[#CFA75C]/40 px-4 py-1.5 text-xs uppercase tracking-[0.2em] text-[#CFA75C] font-medium">
@@ -233,7 +233,7 @@ export function HomePage() {
                 Gua Sha facials, and bridal artistry unfold at an unhurried pace.
               </p>
 
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+              <div className="grid grid-cols-1 sm:grid-cols-2 w-fit mx-auto lg:mx-0 lg:flex lg:flex-row lg:items-center lg:w-auto gap-3 pt-1">
                 <Link
                   to="/book"
                   className="inline-flex items-center justify-center gap-2.5 rounded-lg bg-[#CFA75C] text-[#121212] px-6 py-3 text-sm font-semibold hover:bg-[#E8D09B] transition-all duration-300 hover:-translate-y-0.5 shadow-md"
@@ -290,10 +290,10 @@ export function HomePage() {
       <section className="py-10 sm:py-14 lg:py-10 lg:min-h-[100svh] min-[2048px]:min-h-[50svh] min-[2048px]:h-[50svh] min-[2048px]:py-6 flex items-center bg-[#121212] border-t border-[#173A2A]">
         <div className="atelier-container">
           <motion.div
-            initial={isDesktop ? { opacity: 0, y: 16 } : false}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: isDesktop ? 1.1 : 0, ease: EASE }}
+            initial={isDesktop ? { opacity: 0, y: 16 } : { opacity: 1, y: 10, scale: 0.985 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, amount: isDesktop ? 0.15 : 0.01, margin: isDesktop ? '0px' : '80px 0px' }}
+            transition={{ duration: isDesktop ? 1.1 : 0.26, ease: EASE }}
             className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-7 sm:mb-8 min-[2048px]:mb-5"
           >
             <div>
@@ -317,10 +317,10 @@ export function HomePage() {
             {featuredServices.map((service, idx) => (
               <motion.div
                 key={service.id}
-                initial={isDesktop ? { opacity: 0, rotateX: 12, y: 24 } : false}
-                whileInView={{ opacity: 1, rotateX: 0, y: 0 }}
-                viewport={{ once: true, amount: 0.1 }}
-                transition={{ duration: isDesktop ? 1.15 : 0, delay: isDesktop ? idx * 0.14 : 0, ease: EASE }}
+                initial={isDesktop ? { opacity: 0, rotateX: 12, y: 24 } : { opacity: 1, y: 10, scale: 0.985 }}
+                whileInView={{ opacity: 1, rotateX: 0, y: 0, scale: 1 }}
+                viewport={{ once: true, amount: isDesktop ? 0.1 : 0.01, margin: isDesktop ? '0px' : '80px 0px' }}
+                transition={{ duration: isDesktop ? 1.15 : 0.26, delay: isDesktop ? idx * 0.14 : 0, ease: EASE }}
                 whileHover={isDesktop ? { y: -6 } : undefined}
                 style={isDesktop ? { transformPerspective: 900 } : undefined}
                 className="group h-full flex flex-col rounded-3xl bg-[#062419] border border-[#173A2A] hover:border-[#CFA75C]/65 overflow-hidden hover:shadow-[0_24px_55px_rgba(207,167,92,0.2),0_18px_40px_rgba(0,0,0,0.7)] transition-all duration-300"

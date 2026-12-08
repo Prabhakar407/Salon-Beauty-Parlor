@@ -1,13 +1,14 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react';
-import { PageTransition, SilkReveal } from '../components/common/PageTransition';
+import { PageTransition, SilkReveal, useIsDesktop } from '../components/common/PageTransition';
 import { SalonArtwork } from '../components/common/SalonArtwork';
 import { GALLERY_ITEMS } from '../data/salonData';
 
 const GALLERY_CATS = ['All', 'Hair', "Men's", 'Bridal', 'Skin', 'Nails', 'Space'];
 
 export function GalleryPage() {
+  const isDesktop = useIsDesktop();
   const [filter, setFilter] = useState('All');
   const [selectedIndex, setSelectedIndex] = useState(null);
 
@@ -78,10 +79,12 @@ export function GalleryPage() {
                   key={item.id}
                   type="button"
                   layout
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.35 }}
+                  initial={isDesktop ? { opacity: 0, scale: 0.95 } : { opacity: 1, y: 10, scale: 0.985 }}
+                  animate={isDesktop ? { opacity: 1, scale: 1 } : undefined}
+                  whileInView={isDesktop ? undefined : { opacity: 1, y: 0, scale: 1 }}
+                  viewport={isDesktop ? undefined : { once: true, amount: 0.01, margin: '80px 0px' }}
+                  exit={isDesktop ? { opacity: 0, scale: 0.95 } : undefined}
+                  transition={{ duration: isDesktop ? 0.35 : 0.26, ease: [0.22, 1, 0.36, 1] }}
                   onClick={() => setSelectedIndex(idx)}
                   className="group text-left rounded-3xl overflow-hidden bg-[#062419] border border-[#173A2A] hover:border-[#CFA75C]/50 hover:shadow-xl transition-all focus:outline-none flex flex-col"
                 >
