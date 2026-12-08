@@ -53,14 +53,14 @@ export function ServicesPage() {
 
   return (
     <PageTransition>
-      <section className="py-8 sm:py-10 lg:py-8 bg-[#121212]">
+      <section className="py-8 sm:py-10 lg:py-8 bg-[#E8E7E2]">
         <div className="atelier-container">
           {/* Header */}
           <SilkReveal className="mb-6 lg:mb-3">
-            <p className="text-xs uppercase tracking-[0.22em] text-[#CFA75C] font-medium mb-2 lg:mb-1">
+            <p className="text-xs uppercase tracking-[0.22em] text-[#264233] font-semibold mb-2 lg:mb-1">
               Unisex Service Menu
             </p>
-            <h1 className="font-serif text-3xl sm:text-4xl lg:text-[42px] xl:text-5xl lg:whitespace-nowrap text-[#E8D09B]">
+            <h1 className="font-serif text-3xl sm:text-4xl lg:text-[42px] xl:text-5xl lg:whitespace-nowrap text-[#2B362E]">
               Hair, Men’s Grooming, Skin &amp; Parlor Rituals
             </h1>
           </SilkReveal>
@@ -68,7 +68,7 @@ export function ServicesPage() {
           {/* Audience Switcher + Category Filter Bar (Laptop+ only; mobile uses Navbar drawer) */}
           <div className="hidden lg:block">
             <div className="flex flex-wrap items-center gap-2 mb-5 lg:mb-3">
-              <span className="text-xs uppercase tracking-widest text-[#CFA75C] mr-2">
+              <span className="text-xs uppercase tracking-widest text-[#264233] font-semibold mr-2">
                 Filter For:
               </span>
               {AUDIENCE_FILTERS.map((aud) => {
@@ -83,8 +83,8 @@ export function ServicesPage() {
                     }}
                     className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors ${
                       isActive
-                        ? 'bg-[#CFA75C] text-[#121212] border-[#CFA75C]'
-                        : 'bg-[#062419] text-[#E8D09B] border-[#173A2A] hover:border-[#CFA75C]/60'
+                        ? 'bg-[#264233] text-[#E8E7E2] border-[#264233]'
+                        : 'bg-[#E8E7E2] text-[#2B362E] border-[#B5A486] hover:bg-[#BCC2A8]/35'
                     }`}
                   >
                     {aud.label}
@@ -93,7 +93,7 @@ export function ServicesPage() {
               })}
             </div>
 
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-7 lg:mb-5 pb-4 lg:pb-3 border-b border-[#173A2A]">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-7 lg:mb-5 pb-4 lg:pb-3 border-b border-[#B5A486]/45">
               <div className="flex flex-wrap gap-2">
                 {SERVICE_CATEGORIES.map((cat) => {
                   const isActive = activeCategory === cat.id;
@@ -105,17 +105,17 @@ export function ServicesPage() {
                         setActiveCategory(cat.id);
                         updateParams(audience, cat.id, query);
                       }}
-                      className={`relative px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors ${
+                      className={`relative px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors border ${
                         isActive
-                          ? 'text-[#E8D09B]'
-                          : 'text-[#EAE3D5]/75 hover:text-[#E8D09B] bg-[#062419]/70'
+                          ? 'text-[#E8E7E2] border-transparent'
+                          : 'text-[#1A1C17] hover:text-[#264233] bg-[#E8E7E2] border-[#B5A486]/50'
                       }`}
                     >
                       {isActive && (
                         <motion.span
                           layoutId="service-tab-pill"
                           transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                          className="absolute inset-0 rounded-full bg-[#173A2A] border border-[#CFA75C]/55"
+                          className="absolute inset-0 rounded-full bg-[#264233] border border-[#B5A486]"
                         />
                       )}
                       <span className="relative z-10">{cat.label}</span>
@@ -125,7 +125,7 @@ export function ServicesPage() {
               </div>
 
               <div className="relative w-full lg:w-72">
-                <Search className="w-4 h-4 text-[#CFA75C] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Search className="w-4 h-4 text-[#264233] absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={query}
@@ -135,7 +135,7 @@ export function ServicesPage() {
                     updateParams(audience, activeCategory, next);
                   }}
                   placeholder="Search fade, beard, facial, blowout..."
-                  className="w-full rounded-full bg-[#062419] border border-[#CFA75C]/35 pl-10 pr-4 py-2 text-sm text-[#E8D09B] placeholder:text-[#EAE3D5]/45 focus:outline-none focus:border-[#CFA75C]"
+                  className="w-full rounded-full bg-[#E8E7E2] border border-[#B5A486] pl-10 pr-4 py-2 text-sm text-[#1A1C17] placeholder:text-[#2F3C35]/60 focus:outline-none focus:border-[#264233]"
                 />
               </div>
             </div>
@@ -154,9 +154,9 @@ export function ServicesPage() {
                   viewport={isDesktop ? undefined : { once: true, amount: 0.01, margin: '80px 0px' }}
                   exit={isDesktop ? { opacity: 0, scale: 0.96 } : undefined}
                   transition={{ duration: isDesktop ? 0.35 : 0.26, ease: [0.22, 1, 0.36, 1] }}
-                  className="group grid grid-cols-1 sm:grid-cols-12 rounded-3xl bg-[#062419] border border-[#173A2A] hover:border-[#CFA75C]/50 overflow-hidden hover:shadow-[0_18px_40px_rgba(0,0,0,0.5)] transition-all"
+                  className="group grid grid-cols-1 sm:grid-cols-12 rounded-3xl bg-[#264233] border border-[#B5A486]/70 hover:border-[#B5A486] overflow-hidden shadow-[0_14px_34px_rgba(26,28,23,0.14)] transition-all"
                 >
-                  <div className="sm:col-span-5 min-[2048px]:col-span-6 aspect-[4/3.6] sm:aspect-[3/4] sm:h-full bg-[#121212] overflow-hidden">
+                  <div className="sm:col-span-5 min-[2048px]:col-span-6 aspect-[4/3.6] sm:aspect-[3/4] sm:h-full bg-[#2F3C35] overflow-hidden">
                     {service.image ? (
                       <img
                         src={service.image}
@@ -173,37 +173,37 @@ export function ServicesPage() {
 
                   <div className="sm:col-span-7 min-[2048px]:col-span-6 p-5 sm:p-6 flex flex-col justify-between">
                     <div>
-                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#EAE3D5]/70 mb-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#BCC2A8] mb-2">
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="rounded-full bg-[#121212] border border-[#CFA75C]/40 px-2.5 py-0.5 text-[10px] font-medium text-[#E8D09B]">
+                          <span className="rounded-full bg-[#2F3C35] border border-[#B5A486]/60 px-2.5 py-0.5 text-xs font-medium text-[#E8E7E2]">
                             {service.badge}
                           </span>
-                          <span className="rounded-full bg-[#173A2A] px-2.5 py-0.5 text-[10px] font-medium text-[#CFA75C] border border-[#CFA75C]/30">
+                          <span className="rounded-full bg-[#2B362E] px-2.5 py-0.5 text-xs font-medium text-[#BCC2A8] border border-[#B5A486]/45">
                             {AUDIENCE_LABEL[service.audience]}
                           </span>
                         </div>
                         <span className="inline-flex items-center gap-1.5">
-                          <Clock className="w-3.5 h-3.5 text-[#CFA75C]" />
+                          <Clock className="w-3.5 h-3.5 text-[#B5A486]" />
                           {service.duration}
                         </span>
                       </div>
 
                       <div className="flex items-baseline justify-between gap-3 mb-2">
-                        <h2 className="font-serif text-2xl text-[#E8D09B]">
+                        <h2 className="font-serif text-2xl text-[#E8E7E2]">
                           {service.name}
                         </h2>
-                        <span className="font-serif text-xl font-semibold text-[#CFA75C] shrink-0">
+                        <span className="font-serif text-xl font-semibold text-[#BCC2A8] shrink-0">
                           ₹{service.price.toLocaleString('en-IN')}
                         </span>
                       </div>
-                      <p className="text-xs sm:text-sm text-[#EAE3D5]/75 leading-relaxed mb-4">
+                      <p className="text-xs sm:text-sm text-[#BCC2A8] leading-relaxed mb-4">
                         {service.description}
                       </p>
 
                       <ul className="space-y-1.5 mb-5">
                         {service.highlights.map((h) => (
-                          <li key={h} className="flex items-center gap-2 text-xs text-[#EAE3D5]/90">
-                            <Check className="w-3.5 h-3.5 text-[#CFA75C] shrink-0" />
+                          <li key={h} className="flex items-center gap-2 text-xs sm:text-sm text-[#BCC2A8]">
+                            <Check className="w-3.5 h-3.5 text-[#B5A486] shrink-0" />
                             <span>{h}</span>
                           </li>
                         ))}
@@ -212,7 +212,7 @@ export function ServicesPage() {
 
                     <Link
                       to={`/book?service=${service.id}`}
-                      className="group/btn self-center lg:self-start w-fit inline-flex items-center justify-center gap-2 rounded-lg bg-[#173A2A] border border-[#CFA75C]/40 hover:bg-[#CFA75C] text-[#E8D09B] hover:text-[#121212] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(207,167,92,0.25)]"
+                      className="group/btn self-center lg:self-start w-fit inline-flex items-center justify-center gap-2 rounded-lg bg-[#E8E7E2] border border-[#B5A486] hover:bg-[#BCC2A8] text-[#264233] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider transition-all duration-300 hover:-translate-y-0.5"
                     >
                       <Sparkles className="w-3.5 h-3.5 transition-transform duration-300 group-hover/btn:rotate-12" />
                       <span>Reserve This Ritual</span>
@@ -225,9 +225,9 @@ export function ServicesPage() {
           </motion.div>
 
           {filteredServices.length === 0 && (
-            <div className="text-center py-16 rounded-3xl bg-[#062419] border border-[#173A2A]">
-              <p className="font-serif text-2xl text-[#E8D09B] mb-2">No matching rituals found</p>
-              <p className="text-sm text-[#EAE3D5]/70 mb-4">
+            <div className="text-center py-16 rounded-3xl bg-[#264233] border border-[#B5A486]">
+              <p className="font-serif text-2xl text-[#E8E7E2] mb-2">No matching rituals found</p>
+              <p className="text-sm text-[#BCC2A8] mb-4">
                 Try clearing your search or switching ritual categories.
               </p>
               <button
@@ -238,7 +238,7 @@ export function ServicesPage() {
                   setQuery('');
                   setSearchParams({}, { replace: true });
                 }}
-                className="rounded-full bg-[#CFA75C] text-[#121212] px-5 py-2 text-xs font-semibold"
+                className="rounded-full bg-[#E8E7E2] text-[#264233] px-5 py-2 text-xs font-semibold hover:bg-[#BCC2A8] transition-colors"
               >
                 Reset Filters
               </button>

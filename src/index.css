@@ -6,8 +6,8 @@
   html {
     scroll-behavior: smooth;
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    background-color: #121212;
-    color: #E8D09B;
+    background-color: #E8E7E2;
+    color: #1A1C17;
   }
 
   h1, h2, h3, h4, .font-serif {
@@ -22,18 +22,18 @@
   }
 }
 
-/* Custom dark gold scrollbar */
+/* Custom botanical scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #121212;
+  background: #E8E7E2;
 }
 ::-webkit-scrollbar-thumb {
-  background: #173A2A;
+  background: #264233;
   border-radius: 9999px;
-  border: 1px solid #CFA75C44;
+  border: 1px solid #B5A486;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #CFA75C;
+  background: #2F3C35;
 }

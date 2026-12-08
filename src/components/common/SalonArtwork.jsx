@@ -1,29 +1,29 @@
 import React from 'react';
 
 const DARK_PALETTES = {
-  'hero-sanctuary': { bgFrom: '#062419', bgTo: '#121212', accent: '#CFA75C', secondary: '#E8D09B', ink: '#E8D09B', glow: '#173A2A' },
-  'hair-artistry': { bgFrom: '#0A291D', bgTo: '#121212', accent: '#CFA75C', secondary: '#E8D09B', ink: '#E8D09B', glow: '#173A2A' },
-  'facial-ritual': { bgFrom: '#173A2A', bgTo: '#062419', accent: '#E8D09B', secondary: '#CFA75C', ink: '#E8D09B', glow: '#234F3A' },
-  'bridal-atelier': { bgFrom: '#0B281D', bgTo: '#121212', accent: '#E8D09B', secondary: '#CFA75C', ink: '#E8D09B', glow: '#173A2A' },
-  'nail-spa': { bgFrom: '#122E22', bgTo: '#062419', accent: '#CFA75C', secondary: '#E8D09B', ink: '#E8D09B', glow: '#173A2A' },
-  'body-holistic': { bgFrom: '#062419', bgTo: '#121212', accent: '#CFA75C', secondary: '#E8D09B', ink: '#E8D09B', glow: '#173A2A' },
-  'mens-grooming': { bgFrom: '#121212', bgTo: '#062419', accent: '#CFA75C', secondary: '#E8D09B', ink: '#E8D09B', glow: '#173A2A' },
-  'mens-facial': { bgFrom: '#062419', bgTo: '#173A2A', accent: '#E8D09B', secondary: '#CFA75C', ink: '#E8D09B', glow: '#1D4734' },
-  'stylist-1': { bgFrom: '#062419', bgTo: '#121212', accent: '#CFA75C', secondary: '#E8D09B', ink: '#E8D09B', glow: '#173A2A' },
-  'stylist-2': { bgFrom: '#173A2A', bgTo: '#062419', accent: '#E8D09B', secondary: '#CFA75C', ink: '#E8D09B', glow: '#214E3A' },
-  'stylist-3': { bgFrom: '#0A281D', bgTo: '#121212', accent: '#CFA75C', secondary: '#E8D09B', ink: '#E8D09B', glow: '#173A2A' },
-  'stylist-4': { bgFrom: '#121212', bgTo: '#173A2A', accent: '#E8D09B', secondary: '#CFA75C', ink: '#E8D09B', glow: '#062419' },
-  'stylist-5': { bgFrom: '#062419', bgTo: '#121212', accent: '#CFA75C', secondary: '#E8D09B', ink: '#E8D09B', glow: '#173A2A' },
+  'hero-sanctuary': { bgFrom: '#264233', bgTo: '#2F3C35', accent: '#B5A486', secondary: '#BCC2A8', ink: '#E8E7E2', glow: '#2B362E' },
+  'hair-artistry': { bgFrom: '#264233', bgTo: '#2F3C35', accent: '#B5A486', secondary: '#BCC2A8', ink: '#E8E7E2', glow: '#2B362E' },
+  'facial-ritual': { bgFrom: '#2F3C35', bgTo: '#264233', accent: '#BCC2A8', secondary: '#B5A486', ink: '#E8E7E2', glow: '#2B362E' },
+  'bridal-atelier': { bgFrom: '#264233', bgTo: '#2B362E', accent: '#BCC2A8', secondary: '#B5A486', ink: '#E8E7E2', glow: '#2F3C35' },
+  'nail-spa': { bgFrom: '#2F3C35', bgTo: '#264233', accent: '#B5A486', secondary: '#BCC2A8', ink: '#E8E7E2', glow: '#2B362E' },
+  'body-holistic': { bgFrom: '#264233', bgTo: '#2F3C35', accent: '#B5A486', secondary: '#BCC2A8', ink: '#E8E7E2', glow: '#2B362E' },
+  'mens-grooming': { bgFrom: '#2B362E', bgTo: '#264233', accent: '#B5A486', secondary: '#BCC2A8', ink: '#E8E7E2', glow: '#2F3C35' },
+  'mens-facial': { bgFrom: '#264233', bgTo: '#2F3C35', accent: '#BCC2A8', secondary: '#B5A486', ink: '#E8E7E2', glow: '#2B362E' },
+  'stylist-1': { bgFrom: '#264233', bgTo: '#2F3C35', accent: '#B5A486', secondary: '#BCC2A8', ink: '#E8E7E2', glow: '#2B362E' },
+  'stylist-2': { bgFrom: '#2F3C35', bgTo: '#264233', accent: '#BCC2A8', secondary: '#B5A486', ink: '#E8E7E2', glow: '#2B362E' },
+  'stylist-3': { bgFrom: '#264233', bgTo: '#2B362E', accent: '#B5A486', secondary: '#BCC2A8', ink: '#E8E7E2', glow: '#2F3C35' },
+  'stylist-4': { bgFrom: '#2B362E', bgTo: '#2F3C35', accent: '#B5A486', secondary: '#BCC2A8', ink: '#E8E7E2', glow: '#264233' },
+  'stylist-5': { bgFrom: '#264233', bgTo: '#2F3C35', accent: '#B5A486', secondary: '#BCC2A8', ink: '#E8E7E2', glow: '#2B362E' },
 };
 
 function renderBeforeAfterScene(variant) {
   const isBefore = variant.endsWith('-before');
   const base = variant.replace(/-(before|after)$/, '');
 
-  const bg = isBefore ? '#1A1A1A' : '#062419';
-  const bg2 = isBefore ? '#121212' : '#173A2A';
-  const line = isBefore ? '#8E887B' : '#E8D09B';
-  const accent = isBefore ? '#7A7265' : '#CFA75C';
+  const bg = isBefore ? '#2B362E' : '#264233';
+  const bg2 = isBefore ? '#1A1C17' : '#2F3C35';
+  const line = isBefore ? '#989F8F' : '#BCC2A8';
+  const accent = isBefore ? '#989F8F' : '#B5A486';
   const glowOpacity = isBefore ? 0.14 : 0.45;
 
   return (
@@ -35,7 +35,7 @@ function renderBeforeAfterScene(variant) {
         </linearGradient>
       </defs>
       <rect width="600" height="720" fill={`url(#ba-bg-${variant})`} />
-      <circle cx="300" cy="270" r="190" fill="#CFA75C" fillOpacity={glowOpacity * 0.35} />
+      <circle cx="300" cy="270" r="190" fill="#B5A486" fillOpacity={glowOpacity * 0.35} />
       <path
         d="M120 640V270C120 170.589 200.589 90 300 90C399.411 90 480 170.589 480 270V640"
         stroke={accent}
@@ -45,8 +45,8 @@ function renderBeforeAfterScene(variant) {
 
       {base === 'ba-hair' && (
         <g>
-          <circle cx="300" cy="240" r="46" fill="#173A2A" fillOpacity={isBefore ? 0.3 : 0.7} stroke={line} strokeWidth="1.5" />
-          <path d="M220 560C225 460 250 420 300 420C350 420 375 460 380 560" stroke={line} strokeWidth="1.5" fill="#062419" fillOpacity="0.45" />
+          <circle cx="300" cy="240" r="46" fill="#2F3C35" fillOpacity={isBefore ? 0.3 : 0.7} stroke={line} strokeWidth="1.5" />
+          <path d="M220 560C225 460 250 420 300 420C350 420 375 460 380 560" stroke={line} strokeWidth="1.5" fill="#264233" fillOpacity="0.45" />
           {isBefore ? (
             <g>
               {[-60, -35, -10, 15, 40, 65].map((dx, i) => (
@@ -57,10 +57,10 @@ function renderBeforeAfterScene(variant) {
           ) : (
             <g>
               {[-65, -42, -20, 0, 22, 44, 66].map((dx, i) => (
-                <path key={i} d={`M${300 + dx * 0.45} 190 C ${270 + dx * 1.15} 300, ${325 + dx * 1.1} 395, ${295 + dx * 1.15} 495`} stroke={i % 2 === 0 ? '#E8D09B' : '#CFA75C'} strokeWidth="3.6" strokeLinecap="round" />
+                <path key={i} d={`M${300 + dx * 0.45} 190 C ${270 + dx * 1.15} 300, ${325 + dx * 1.1} 395, ${295 + dx * 1.15} 495`} stroke={i % 2 === 0 ? '#BCC2A8' : '#B5A486'} strokeWidth="3.6" strokeLinecap="round" />
               ))}
-              <circle cx="365" cy="215" r="5" fill="#E8D09B" />
-              <circle cx="382" cy="235" r="3" fill="#CFA75C" />
+              <circle cx="365" cy="215" r="5" fill="#BCC2A8" />
+              <circle cx="382" cy="235" r="3" fill="#B5A486" />
             </g>
           )}
         </g>
@@ -68,8 +68,8 @@ function renderBeforeAfterScene(variant) {
 
       {(base === 'ba-mens' || base === 'ba-grey') && (
         <g>
-          <path d="M240 285C240 220 266 190 300 190C334 190 360 220 360 285C360 335 335 375 300 375C265 375 240 335 240 285Z" fill="#173A2A" fillOpacity={isBefore ? 0.25 : 0.65} stroke={line} strokeWidth="1.6" />
-          <path d="M210 555C218 465 250 420 300 420C350 420 382 465 390 555" stroke={line} strokeWidth="1.6" fill="#173A2A" fillOpacity="0.35" />
+          <path d="M240 285C240 220 266 190 300 190C334 190 360 220 360 285C360 335 335 375 300 375C265 375 240 335 240 285Z" fill="#2F3C35" fillOpacity={isBefore ? 0.25 : 0.65} stroke={line} strokeWidth="1.6" />
+          <path d="M210 555C218 465 250 420 300 420C350 420 382 465 390 555" stroke={line} strokeWidth="1.6" fill="#2F3C35" fillOpacity="0.35" />
           {isBefore ? (
             <g>
               <path d="M230 250C222 185 260 155 305 155C350 155 384 185 372 252" stroke="#6E6A63" strokeWidth="10" strokeDasharray="6 5" strokeLinecap="round" />
@@ -77,11 +77,11 @@ function renderBeforeAfterScene(variant) {
             </g>
           ) : (
             <g>
-              <path d="M242 238C244 188 270 172 300 172C330 172 356 188 358 238" stroke="#CFA75C" strokeWidth="8" strokeLinecap="round" />
-              {base === 'ba-grey' && <path d="M254 205C276 188 324 188 346 205" stroke="#E8D09B" strokeWidth="2.5" strokeLinecap="round" />}
-              <path d="M248 310C250 352 272 376 300 376C328 376 350 352 352 310" stroke="#E8D09B" strokeWidth="5.5" strokeLinecap="round" />
-              <line x1="252" y1="304" x2="268" y2="332" stroke="#CFA75C" strokeWidth="1.8" />
-              <line x1="348" y1="304" x2="332" y2="332" stroke="#CFA75C" strokeWidth="1.8" />
+              <path d="M242 238C244 188 270 172 300 172C330 172 356 188 358 238" stroke="#B5A486" strokeWidth="8" strokeLinecap="round" />
+              {base === 'ba-grey' && <path d="M254 205C276 188 324 188 346 205" stroke="#BCC2A8" strokeWidth="2.5" strokeLinecap="round" />}
+              <path d="M248 310C250 352 272 376 300 376C328 376 350 352 352 310" stroke="#BCC2A8" strokeWidth="5.5" strokeLinecap="round" />
+              <line x1="252" y1="304" x2="268" y2="332" stroke="#B5A486" strokeWidth="1.8" />
+              <line x1="348" y1="304" x2="332" y2="332" stroke="#B5A486" strokeWidth="1.8" />
             </g>
           )}
         </g>
@@ -89,7 +89,7 @@ function renderBeforeAfterScene(variant) {
 
       {base === 'ba-skin' && (
         <g>
-          <path d="M245 280C245 215 268 185 300 185C332 185 355 215 355 280C355 335 330 370 300 370C270 370 245 335 245 280Z" fill="#173A2A" fillOpacity={isBefore ? 0.25 : 0.72} stroke={line} strokeWidth="1.6" />
+          <path d="M245 280C245 215 268 185 300 185C332 185 355 215 355 280C355 335 330 370 300 370C270 370 245 335 245 280Z" fill="#2F3C35" fillOpacity={isBefore ? 0.25 : 0.72} stroke={line} strokeWidth="1.6" />
           {isBefore ? (
             <g>
               <circle cx="278" cy="272" r="4" fill="#8C8375" fillOpacity="0.6" />
@@ -99,10 +99,10 @@ function renderBeforeAfterScene(variant) {
             </g>
           ) : (
             <g>
-              <path d="M256 318C276 344 324 344 344 318" stroke="#CFA75C" strokeWidth="2.2" strokeLinecap="round" />
-              <path d="M366 300C398 288 420 314 408 348C398 376 372 386 358 368C346 352 350 314 366 300Z" fill="#CFA75C" fillOpacity="0.35" stroke="#E8D09B" strokeWidth="1.5" />
-              <circle cx="282" cy="252" r="4" fill="#E8D09B" fillOpacity="0.8" />
-              <circle cx="318" cy="252" r="4" fill="#E8D09B" fillOpacity="0.8" />
+              <path d="M256 318C276 344 324 344 344 318" stroke="#B5A486" strokeWidth="2.2" strokeLinecap="round" />
+              <path d="M366 300C398 288 420 314 408 348C398 376 372 386 358 368C346 352 350 314 366 300Z" fill="#B5A486" fillOpacity="0.35" stroke="#BCC2A8" strokeWidth="1.5" />
+              <circle cx="282" cy="252" r="4" fill="#BCC2A8" fillOpacity="0.8" />
+              <circle cx="318" cy="252" r="4" fill="#BCC2A8" fillOpacity="0.8" />
             </g>
           )}
         </g>
@@ -110,8 +110,8 @@ function renderBeforeAfterScene(variant) {
 
       {base === 'ba-bridal' && (
         <g>
-          <circle cx="300" cy="255" r="56" fill="#173A2A" fillOpacity={isBefore ? 0.3 : 0.75} stroke={line} strokeWidth="1.5" />
-          <path d="M225 540C235 455 260 420 300 420C340 420 365 455 375 540" stroke={line} strokeWidth="1.5" fill="#062419" fillOpacity="0.45" />
+          <circle cx="300" cy="255" r="56" fill="#2F3C35" fillOpacity={isBefore ? 0.3 : 0.75} stroke={line} strokeWidth="1.5" />
+          <path d="M225 540C235 455 260 420 300 420C340 420 365 455 375 540" stroke={line} strokeWidth="1.5" fill="#264233" fillOpacity="0.45" />
           {isBefore ? (
             <g>
               <path d="M245 245C242 290 238 350 245 405" stroke="#7D756A" strokeWidth="2.5" strokeDasharray="7 5" />
@@ -119,13 +119,13 @@ function renderBeforeAfterScene(variant) {
             </g>
           ) : (
             <g>
-              <circle cx="300" cy="340" r="34" fill="#CFA75C" fillOpacity="0.28" stroke="#E8D09B" strokeWidth="1.4" />
+              <circle cx="300" cy="340" r="34" fill="#B5A486" fillOpacity="0.28" stroke="#BCC2A8" strokeWidth="1.4" />
               {[0, 1, 2, 3, 4].map((i) => {
                 const a = (-50 + i * 25) * (Math.PI / 180);
-                return <circle key={i} cx={300 + Math.cos(a) * 44} cy={340 + Math.sin(a) * 44} r={i === 2 ? 6.5 : 4.5} fill="#E8D09B" stroke="#CFA75C" strokeWidth="1.2" />;
+                return <circle key={i} cx={300 + Math.cos(a) * 44} cy={340 + Math.sin(a) * 44} r={i === 2 ? 6.5 : 4.5} fill="#BCC2A8" stroke="#B5A486" strokeWidth="1.2" />;
               })}
-              <path d="M250 360C220 435 230 505 260 560" stroke="#E8D09B" strokeWidth="1.3" strokeOpacity="0.65" />
-              <path d="M350 360C380 435 370 505 340 560" stroke="#E8D09B" strokeWidth="1.3" strokeOpacity="0.65" />
+              <path d="M250 360C220 435 230 505 260 560" stroke="#BCC2A8" strokeWidth="1.3" strokeOpacity="0.65" />
+              <path d="M350 360C380 435 370 505 340 560" stroke="#BCC2A8" strokeWidth="1.3" strokeOpacity="0.65" />
             </g>
           )}
         </g>
@@ -140,8 +140,8 @@ function renderServicePersonScene(variant, p) {
       return (
         <g>
           {/* Person with layered sculpted bob & stylist shears trimming face-frame */}
-          <path d="M225 565C232 475 256 430 300 430C344 430 368 475 375 565" fill="#173A2A" fillOpacity="0.5" stroke={p.secondary} strokeWidth="1.5" />
-          <ellipse cx="300" cy="275" rx="46" ry="58" fill="#173A2A" fillOpacity="0.65" stroke={p.secondary} strokeWidth="1.6" />
+          <path d="M225 565C232 475 256 430 300 430C344 430 368 475 375 565" fill="#2F3C35" fillOpacity="0.5" stroke={p.secondary} strokeWidth="1.5" />
+          <ellipse cx="300" cy="275" rx="46" ry="58" fill="#2F3C35" fillOpacity="0.65" stroke={p.secondary} strokeWidth="1.6" />
           {/* Layered sculpted hair */}
           <path d="M242 295C238 205 268 182 300 182C332 182 362 205 358 295C362 340 348 365 335 378" stroke={p.accent} strokeWidth="4.5" strokeLinecap="round" />
           <path d="M242 295C238 340 252 365 265 378" stroke={p.accent} strokeWidth="4.5" strokeLinecap="round" />
@@ -157,16 +157,16 @@ function renderServicePersonScene(variant, p) {
       return (
         <g>
           {/* Bearded man reclined with warm steam towel & straight razor */}
-          <path d="M210 565C220 475 252 430 300 430C348 430 380 475 390 565" fill="#121212" stroke={p.accent} strokeWidth="1.6" />
-          <path d="M248 275C248 215 270 190 300 190C330 190 352 215 352 275C352 330 330 368 300 368C270 368 248 330 248 275Z" fill="#173A2A" fillOpacity="0.65" stroke={p.secondary} strokeWidth="1.6" />
+          <path d="M210 565C220 475 252 430 300 430C348 430 380 475 390 565" fill="#2B362E" stroke={p.accent} strokeWidth="1.6" />
+          <path d="M248 275C248 215 270 190 300 190C330 190 352 215 352 275C352 330 330 368 300 368C270 368 248 330 248 275Z" fill="#2F3C35" fillOpacity="0.65" stroke={p.secondary} strokeWidth="1.6" />
           {/* Sculpted hair & full beard */}
           <path d="M248 240C250 192 272 175 300 175C328 175 350 192 352 240" stroke={p.accent} strokeWidth="7" strokeLinecap="round" />
-          <path d="M250 305C252 355 274 382 300 382C326 382 348 355 350 305" fill="#121212" fillOpacity="0.55" stroke={p.secondary} strokeWidth="4" strokeLinecap="round" />
+          <path d="M250 305C252 355 274 382 300 382C326 382 348 355 350 305" fill="#2B362E" fillOpacity="0.55" stroke={p.secondary} strokeWidth="4" strokeLinecap="round" />
           {/* Warm Steam Towel Wrap */}
-          <path d="M242 355C265 385 335 385 358 355L348 415C325 432 275 432 252 415Z" fill="#E8D09B" fillOpacity="0.22" stroke={p.secondary} strokeWidth="1.5" />
+          <path d="M242 355C265 385 335 385 358 355L348 415C325 432 275 432 252 415Z" fill="#BCC2A8" fillOpacity="0.22" stroke={p.secondary} strokeWidth="1.5" />
           {/* Straight Razor */}
           <line x1="365" y1="305" x2="425" y2="250" stroke={p.accent} strokeWidth="2.5" strokeLinecap="round" />
-          <path d="M365 305L338 332" stroke="#E8D09B" strokeWidth="3.5" strokeLinecap="round" />
+          <path d="M365 305L338 332" stroke="#BCC2A8" strokeWidth="3.5" strokeLinecap="round" />
           {/* Rising steam wisps */}
           <path d="M210 340C200 320 216 300 205 280" stroke={p.secondary} strokeWidth="1.2" strokeOpacity="0.6" strokeLinecap="round" />
           <path d="M395 360C385 340 400 320 390 300" stroke={p.secondary} strokeWidth="1.2" strokeOpacity="0.6" strokeLinecap="round" />
@@ -177,12 +177,12 @@ function renderServicePersonScene(variant, p) {
       return (
         <g>
           {/* Man portrait with silver-blended hair & botanical tint brush */}
-          <path d="M215 565C225 475 255 430 300 430C345 430 375 475 385 565" fill="#173A2A" fillOpacity="0.55" stroke={p.accent} strokeWidth="1.6" />
-          <ellipse cx="300" cy="278" rx="48" ry="62" fill="#173A2A" fillOpacity="0.65" stroke={p.secondary} strokeWidth="1.6" />
+          <path d="M215 565C225 475 255 430 300 430C345 430 375 475 385 565" fill="#2F3C35" fillOpacity="0.55" stroke={p.accent} strokeWidth="1.6" />
+          <ellipse cx="300" cy="278" rx="48" ry="62" fill="#2F3C35" fillOpacity="0.65" stroke={p.secondary} strokeWidth="1.6" />
           {/* Blended dimensional salt-and-pepper strands */}
-          <path d="M250 248C252 195 274 176 300 176C326 176 348 195 350 248" stroke="#CFA75C" strokeWidth="8" strokeLinecap="round" />
-          <path d="M262 212C284 195 316 195 338 212" stroke="#E8D09B" strokeWidth="2.5" strokeLinecap="round" />
-          <path d="M270 226C288 214 312 214 330 226" stroke="#E8D09B" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M250 248C252 195 274 176 300 176C326 176 348 195 350 248" stroke="#B5A486" strokeWidth="8" strokeLinecap="round" />
+          <path d="M262 212C284 195 316 195 338 212" stroke="#BCC2A8" strokeWidth="2.5" strokeLinecap="round" />
+          <path d="M270 226C288 214 312 214 330 226" stroke="#BCC2A8" strokeWidth="1.8" strokeLinecap="round" />
           {/* Tint Applicator Brush */}
           <path d="M362 225L415 170" stroke={p.accent} strokeWidth="3" strokeLinecap="round" />
           <path d="M342 238L364 216L372 224L350 246Z" fill={p.secondary} />
@@ -193,20 +193,20 @@ function renderServicePersonScene(variant, p) {
       return (
         <g>
           {/* Woman 3/4 back profile with flowing champagne balayage ribbons & tint brush */}
-          <path d="M215 570C222 475 252 435 300 435C348 435 378 475 385 570" fill="#121212" stroke={p.accent} strokeWidth="1.5" />
-          <circle cx="300" cy="235" r="46" fill="#173A2A" fillOpacity="0.7" stroke={p.secondary} strokeWidth="1.5" />
+          <path d="M215 570C222 475 252 435 300 435C348 435 378 475 385 570" fill="#2B362E" stroke={p.accent} strokeWidth="1.5" />
+          <circle cx="300" cy="235" r="46" fill="#2F3C35" fillOpacity="0.7" stroke={p.secondary} strokeWidth="1.5" />
           {[-56, -34, -12, 10, 32, 54].map((dx, i) => (
             <path
               key={i}
               d={`M${300 + dx * 0.4} 190 C ${268 + dx * 1.15} 295, ${325 + dx * 1.1} 395, ${295 + dx * 1.15} 510`}
-              stroke={i % 2 === 0 ? '#E8D09B' : '#CFA75C'}
+              stroke={i % 2 === 0 ? '#BCC2A8' : '#B5A486'}
               strokeWidth="4"
               strokeLinecap="round"
             />
           ))}
           {/* Stylist balayage brush */}
-          <path d="M358 335L428 280" stroke="#E8D09B" strokeWidth="2.5" strokeLinecap="round" />
-          <path d="M336 346L358 326L366 338L344 356Z" fill="#CFA75C" />
+          <path d="M358 335L428 280" stroke="#BCC2A8" strokeWidth="2.5" strokeLinecap="round" />
+          <path d="M336 346L358 326L366 338L344 356Z" fill="#B5A486" />
         </g>
       );
 
@@ -214,8 +214,8 @@ function renderServicePersonScene(variant, p) {
       return (
         <g>
           {/* Woman resting serenely with Gua Sha stone sculpting jawline */}
-          <path d="M225 565C232 475 256 430 300 430C344 430 368 475 375 565" fill="#173A2A" fillOpacity="0.5" stroke={p.secondary} strokeWidth="1.5" />
-          <ellipse cx="295" cy="280" rx="50" ry="64" fill="#173A2A" fillOpacity="0.72" stroke={p.secondary} strokeWidth="1.6" />
+          <path d="M225 565C232 475 256 430 300 430C344 430 368 475 375 565" fill="#2F3C35" fillOpacity="0.5" stroke={p.secondary} strokeWidth="1.5" />
+          <ellipse cx="295" cy="280" rx="50" ry="64" fill="#2F3C35" fillOpacity="0.72" stroke={p.secondary} strokeWidth="1.6" />
           {/* Closed serene eyes */}
           <path d="M268 270Q278 278 288 270" stroke={p.secondary} strokeWidth="1.6" strokeLinecap="round" />
           <path d="M306 270Q316 278 326 270" stroke={p.secondary} strokeWidth="1.6" strokeLinecap="round" />
@@ -223,9 +223,9 @@ function renderServicePersonScene(variant, p) {
           {/* Gua Sha Stone gliding along cheekbone */}
           <path
             d="M342 292C378 278 406 305 394 344C384 374 355 384 338 364C326 346 328 306 342 292Z"
-            fill="#CFA75C"
+            fill="#B5A486"
             fillOpacity="0.4"
-            stroke="#E8D09B"
+            stroke="#BCC2A8"
             strokeWidth="1.6"
           />
         </g>
@@ -235,12 +235,12 @@ function renderServicePersonScene(variant, p) {
       return (
         <g>
           {/* Man in spa wrap with purifying charcoal mask & bamboo mist */}
-          <path d="M210 565C220 475 252 430 300 430C348 430 380 475 390 565" fill="#121212" stroke={p.accent} strokeWidth="1.6" />
-          <path d="M248 275C248 215 270 190 300 190C330 190 352 215 352 275C352 330 330 368 300 368C270 368 248 330 248 275Z" fill="#173A2A" fillOpacity="0.7" stroke={p.secondary} strokeWidth="1.6" />
+          <path d="M210 565C220 475 252 430 300 430C348 430 380 475 390 565" fill="#2B362E" stroke={p.accent} strokeWidth="1.6" />
+          <path d="M248 275C248 215 270 190 300 190C330 190 352 215 352 275C352 330 330 368 300 368C270 368 248 330 248 275Z" fill="#2F3C35" fillOpacity="0.7" stroke={p.secondary} strokeWidth="1.6" />
           {/* Detox charcoal zone across forehead & cheeks */}
-          <path d="M262 248C275 232 325 232 338 248L332 320C315 335 285 335 268 320Z" fill="#121212" fillOpacity="0.72" stroke={p.accent} strokeWidth="1.2" />
-          <path d="M272 270Q282 276 292 270" stroke="#E8D09B" strokeWidth="1.5" strokeLinecap="round" />
-          <path d="M308 270Q318 276 328 270" stroke="#E8D09B" strokeWidth="1.5" strokeLinecap="round" />
+          <path d="M262 248C275 232 325 232 338 248L332 320C315 335 285 335 268 320Z" fill="#2B362E" fillOpacity="0.72" stroke={p.accent} strokeWidth="1.2" />
+          <path d="M272 270Q282 276 292 270" stroke="#BCC2A8" strokeWidth="1.5" strokeLinecap="round" />
+          <path d="M308 270Q318 276 328 270" stroke="#BCC2A8" strokeWidth="1.5" strokeLinecap="round" />
           {/* Bamboo stalks */}
           <line x1="185" y1="530" x2="185" y2="230" stroke={p.accent} strokeWidth="4" strokeOpacity="0.6" />
           <line x1="205" y1="530" x2="205" y2="290" stroke={p.secondary} strokeWidth="3.5" strokeOpacity="0.45" />
@@ -251,16 +251,16 @@ function renderServicePersonScene(variant, p) {
       return (
         <g>
           {/* Person receiving ultrasonic hydro-mist dew infusion */}
-          <path d="M225 565C232 475 256 430 300 430C344 430 368 475 375 565" fill="#173A2A" fillOpacity="0.5" stroke={p.secondary} strokeWidth="1.5" />
-          <ellipse cx="295" cy="280" rx="50" ry="64" fill="#173A2A" fillOpacity="0.72" stroke={p.secondary} strokeWidth="1.6" />
+          <path d="M225 565C232 475 256 430 300 430C344 430 368 475 375 565" fill="#2F3C35" fillOpacity="0.5" stroke={p.secondary} strokeWidth="1.5" />
+          <ellipse cx="295" cy="280" rx="50" ry="64" fill="#2F3C35" fillOpacity="0.72" stroke={p.secondary} strokeWidth="1.6" />
           <path d="M270 272Q280 278 290 272" stroke={p.secondary} strokeWidth="1.5" strokeLinecap="round" />
           <path d="M304 272Q314 278 324 272" stroke={p.secondary} strokeWidth="1.5" strokeLinecap="round" />
           {/* Hydro-Mist Wand & Glowing Dew Drops */}
           <path d="M415 215L358 262" stroke={p.accent} strokeWidth="4" strokeLinecap="round" />
-          <circle cx="342" cy="276" r="4" fill="#E8D09B" />
-          <circle cx="328" cy="292" r="3" fill="#CFA75C" />
-          <circle cx="348" cy="298" r="2.5" fill="#E8D09B" />
-          <circle cx="270" cy="310" r="3.5" fill="#CFA75C" fillOpacity="0.8" />
+          <circle cx="342" cy="276" r="4" fill="#BCC2A8" />
+          <circle cx="328" cy="292" r="3" fill="#B5A486" />
+          <circle cx="348" cy="298" r="2.5" fill="#BCC2A8" />
+          <circle cx="270" cy="310" r="3.5" fill="#B5A486" fillOpacity="0.8" />
         </g>
       );
 
@@ -268,17 +268,17 @@ function renderServicePersonScene(variant, p) {
       return (
         <g>
           {/* Bride portrait with pearl-pinned low chignon & airbrush veil */}
-          <path d="M220 565C230 475 255 430 300 430C345 430 370 475 380 565" fill="#173A2A" fillOpacity="0.45" stroke={p.secondary} strokeWidth="1.5" />
-          <circle cx="295" cy="255" r="50" fill="#173A2A" fillOpacity="0.7" stroke={p.secondary} strokeWidth="1.6" />
+          <path d="M220 565C230 475 255 430 300 430C345 430 370 475 380 565" fill="#2F3C35" fillOpacity="0.45" stroke={p.secondary} strokeWidth="1.5" />
+          <circle cx="295" cy="255" r="50" fill="#2F3C35" fillOpacity="0.7" stroke={p.secondary} strokeWidth="1.6" />
           {/* Low textured chignon & pearls */}
-          <circle cx="332" cy="308" r="26" fill="#CFA75C" fillOpacity="0.32" stroke={p.secondary} strokeWidth="1.4" />
+          <circle cx="332" cy="308" r="26" fill="#B5A486" fillOpacity="0.32" stroke={p.secondary} strokeWidth="1.4" />
           {[0, 1, 2, 3, 4].map((i) => {
             const a = (-45 + i * 24) * (Math.PI / 180);
-            return <circle key={i} cx={332 + Math.cos(a) * 32} cy={308 + Math.sin(a) * 32} r="4.5" fill="#E8D09B" stroke="#CFA75C" strokeWidth="1" />;
+            return <circle key={i} cx={332 + Math.cos(a) * 32} cy={308 + Math.sin(a) * 32} r="4.5" fill="#BCC2A8" stroke="#B5A486" strokeWidth="1" />;
           })}
           {/* Sheer bridal veil drape */}
-          <path d="M332 332C368 400 375 480 355 565" stroke="#E8D09B" strokeWidth="1.5" strokeOpacity="0.65" />
-          <path d="M312 334C330 410 335 485 315 565" stroke="#CFA75C" strokeWidth="1.2" strokeOpacity="0.5" />
+          <path d="M332 332C368 400 375 480 355 565" stroke="#BCC2A8" strokeWidth="1.5" strokeOpacity="0.65" />
+          <path d="M312 334C330 410 335 485 315 565" stroke="#B5A486" strokeWidth="1.2" strokeOpacity="0.5" />
         </g>
       );
 
@@ -286,15 +286,15 @@ function renderServicePersonScene(variant, p) {
       return (
         <g>
           {/* Person under editorial spotlight halo with fan makeup brush */}
-          <circle cx="300" cy="265" r="88" stroke="#CFA75C" strokeWidth="1.2" strokeDasharray="4 6" strokeOpacity="0.6" />
-          <path d="M225 565C232 475 256 430 300 430C344 430 368 475 375 565" fill="#121212" stroke={p.accent} strokeWidth="1.5" />
-          <ellipse cx="300" cy="272" rx="48" ry="60" fill="#173A2A" fillOpacity="0.7" stroke={p.secondary} strokeWidth="1.6" />
-          <path d="M270 258Q282 252 292 258" stroke="#E8D09B" strokeWidth="1.6" />
-          <path d="M308 258Q318 252 330 258" stroke="#E8D09B" strokeWidth="1.6" />
-          <path d="M286 308Q300 316 314 308" stroke="#CFA75C" strokeWidth="2" strokeLinecap="round" />
+          <circle cx="300" cy="265" r="88" stroke="#B5A486" strokeWidth="1.2" strokeDasharray="4 6" strokeOpacity="0.6" />
+          <path d="M225 565C232 475 256 430 300 430C344 430 368 475 375 565" fill="#2B362E" stroke={p.accent} strokeWidth="1.5" />
+          <ellipse cx="300" cy="272" rx="48" ry="60" fill="#2F3C35" fillOpacity="0.7" stroke={p.secondary} strokeWidth="1.6" />
+          <path d="M270 258Q282 252 292 258" stroke="#BCC2A8" strokeWidth="1.6" />
+          <path d="M308 258Q318 252 330 258" stroke="#BCC2A8" strokeWidth="1.6" />
+          <path d="M286 308Q300 316 314 308" stroke="#B5A486" strokeWidth="2" strokeLinecap="round" />
           {/* Fan Makeup Brush */}
           <path d="M372 340L435 405" stroke={p.accent} strokeWidth="3" strokeLinecap="round" />
-          <path d="M342 325L380 315L372 348Z" fill="#E8D09B" fillOpacity="0.65" stroke="#CFA75C" strokeWidth="1.2" />
+          <path d="M342 325L380 315L372 348Z" fill="#BCC2A8" fillOpacity="0.65" stroke="#B5A486" strokeWidth="1.2" />
         </g>
       );
 
@@ -303,18 +303,18 @@ function renderServicePersonScene(variant, p) {
         <g>
           {/* Graceful person's hands resting beside ceramic chamomile soak bowl */}
           {/* Left & Right Elegant Hands */}
-          <path d="M185 310C192 248 212 215 224 215C235 215 234 252 232 276C236 232 250 198 262 198C272 198 270 245 266 274C274 235 288 210 298 212C308 214 302 258 295 286L282 370H195Z" fill="#173A2A" fillOpacity="0.75" stroke={p.secondary} strokeWidth="1.5" />
+          <path d="M185 310C192 248 212 215 224 215C235 215 234 252 232 276C236 232 250 198 262 198C272 198 270 245 266 274C274 235 288 210 298 212C308 214 302 258 295 286L282 370H195Z" fill="#2F3C35" fillOpacity="0.75" stroke={p.secondary} strokeWidth="1.5" />
           {/* Glossy almond nails */}
-          <ellipse cx="224" cy="216" rx="5" ry="7" fill="#E8D09B" />
-          <ellipse cx="262" cy="199" rx="5" ry="7" fill="#E8D09B" />
-          <ellipse cx="297" cy="213" rx="5" ry="7" fill="#E8D09B" />
+          <ellipse cx="224" cy="216" rx="5" ry="7" fill="#BCC2A8" />
+          <ellipse cx="262" cy="199" rx="5" ry="7" fill="#BCC2A8" />
+          <ellipse cx="297" cy="213" rx="5" ry="7" fill="#BCC2A8" />
           {/* Ceramic Chamomile Soak Bowl */}
           <path d="M210 415H410C410 478 368 525 310 525C252 525 210 478 210 415Z" fill={p.glow} stroke={p.secondary} strokeWidth="1.5" />
-          <ellipse cx="310" cy="415" rx="100" ry="16" fill="#121212" stroke={p.accent} strokeWidth="1.2" />
+          <ellipse cx="310" cy="415" rx="100" ry="16" fill="#2B362E" stroke={p.accent} strokeWidth="1.2" />
           <g transform="translate(278, 412)">
-            <circle cx="0" cy="0" r="5" fill="#CFA75C" />
+            <circle cx="0" cy="0" r="5" fill="#B5A486" />
             {[0, 60, 120, 180, 240, 300].map((deg) => (
-              <ellipse key={deg} cx="0" cy="-10" rx="3.5" ry="7" transform={`rotate(${deg})`} fill="#E8D09B" />
+              <ellipse key={deg} cx="0" cy="-10" rx="3.5" ry="7" transform={`rotate(${deg})`} fill="#BCC2A8" />
             ))}
           </g>
         </g>
@@ -324,12 +324,12 @@ function renderServicePersonScene(variant, p) {
       return (
         <g>
           {/* Person's feet relaxing above mineral salt & basalt stone spa basin */}
-          <path d="M225 220C222 285 215 335 232 372C242 392 268 392 272 365C275 332 268 280 268 220" fill="#173A2A" fillOpacity="0.72" stroke={p.secondary} strokeWidth="1.5" />
-          <path d="M320 220C320 280 315 332 318 365C322 392 348 392 358 372C375 335 368 285 365 220" fill="#173A2A" fillOpacity="0.72" stroke={p.secondary} strokeWidth="1.5" />
+          <path d="M225 220C222 285 215 335 232 372C242 392 268 392 272 365C275 332 268 280 268 220" fill="#2F3C35" fillOpacity="0.72" stroke={p.secondary} strokeWidth="1.5" />
+          <path d="M320 220C320 280 315 332 318 365C322 392 348 392 358 372C375 335 368 285 365 220" fill="#2F3C35" fillOpacity="0.72" stroke={p.secondary} strokeWidth="1.5" />
           {/* Warm Travertine Mineral Basin & Basalt Stones */}
-          <path d="M185 415H415C415 485 368 530 300 530C232 530 185 485 185 415Z" fill="#121212" stroke={p.accent} strokeWidth="1.6" />
-          <ellipse cx="260" cy="448" rx="22" ry="12" fill="#173A2A" stroke="#CFA75C" strokeWidth="1.2" />
-          <ellipse cx="338" cy="452" rx="24" ry="13" fill="#173A2A" stroke="#CFA75C" strokeWidth="1.2" />
+          <path d="M185 415H415C415 485 368 530 300 530C232 530 185 485 185 415Z" fill="#2B362E" stroke={p.accent} strokeWidth="1.6" />
+          <ellipse cx="260" cy="448" rx="22" ry="12" fill="#2F3C35" stroke="#B5A486" strokeWidth="1.2" />
+          <ellipse cx="338" cy="452" rx="24" ry="13" fill="#2F3C35" stroke="#B5A486" strokeWidth="1.2" />
         </g>
       );
 
@@ -337,13 +337,13 @@ function renderServicePersonScene(variant, p) {
       return (
         <g>
           {/* Person reclining peacefully on spa massage bed with warm amber candle & botanical oil */}
-          <path d="M170 435H430V470H170Z" fill="#121212" stroke={p.accent} strokeWidth="1.5" />
+          <path d="M170 435H430V470H170Z" fill="#2B362E" stroke={p.accent} strokeWidth="1.5" />
           {/* Reclining guest silhouette under linen drape */}
-          <circle cx="215" cy="395" r="24" fill="#173A2A" stroke={p.secondary} strokeWidth="1.5" />
-          <path d="M242 405C285 380 355 385 415 415V435H242Z" fill="#173A2A" fillOpacity="0.8" stroke={p.secondary} strokeWidth="1.5" />
+          <circle cx="215" cy="395" r="24" fill="#2F3C35" stroke={p.secondary} strokeWidth="1.5" />
+          <path d="M242 405C285 380 355 385 415 415V435H242Z" fill="#2F3C35" fillOpacity="0.8" stroke={p.secondary} strokeWidth="1.5" />
           {/* Candlelight & Amber Oil Dropper */}
-          <rect x="275" y="255" width="38" height="62" rx="8" fill="#CFA75C" fillOpacity="0.25" stroke={p.secondary} strokeWidth="1.4" />
-          <path d="M294 235C299 245 299 252 294 255C289 252 289 245 294 235Z" fill="#E8D09B" />
+          <rect x="275" y="255" width="38" height="62" rx="8" fill="#B5A486" fillOpacity="0.25" stroke={p.secondary} strokeWidth="1.4" />
+          <path d="M294 235C299 245 299 252 294 255C289 252 289 245 294 235Z" fill="#BCC2A8" />
         </g>
       );
 
@@ -353,8 +353,8 @@ function renderServicePersonScene(variant, p) {
 }
 
 /**
- * Dark-luxury SVG editorial artwork tailored to Obsidian (#121212), Deep Forest Green (#062419),
- * Sage (#173A2A), Metallic Gold (#CFA75C), and Champagne Gold (#E8D09B).
+ * Dark-luxury SVG editorial artwork tailored to Obsidian (#2B362E), Deep Forest Green (#264233),
+ * Sage (#2F3C35), Metallic Gold (#B5A486), and Champagne Gold (#BCC2A8).
  */
 export function SalonArtwork({ variant = 'hero-sanctuary', className = '' }) {
   const isBeforeAfter = variant.startsWith('ba-');

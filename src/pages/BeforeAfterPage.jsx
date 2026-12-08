@@ -31,7 +31,7 @@ function ComparisonSlider({ beforeArt, afterArt, title }) {
           updateFromClientX(e.clientX);
         }
       }}
-      className="relative aspect-[4/4.2] w-full overflow-hidden select-none cursor-ew-resize touch-pan-y bg-[#121212]"
+      className="relative aspect-[4/4.2] w-full overflow-hidden select-none cursor-ew-resize touch-pan-y bg-[#2F3C35]"
     >
       <div className="absolute inset-0">
         <SalonArtwork variant={afterArt} className="w-full h-full" />
@@ -44,18 +44,18 @@ function ComparisonSlider({ beforeArt, afterArt, title }) {
         <SalonArtwork variant={beforeArt} className="w-full h-full" />
       </div>
 
-      <span className="pointer-events-none absolute top-3 left-3 rounded-full bg-[#121212]/85 backdrop-blur-sm text-[#EAE3D5] border border-[#CFA75C]/35 px-3 py-1 text-[11px] font-medium tracking-wide">
+      <span className="pointer-events-none absolute top-3 left-3 rounded-full bg-[#2F3C35]/90 backdrop-blur-sm text-[#E8E7E2] border border-[#B5A486]/60 px-3 py-1 text-[11px] font-medium tracking-wide">
         Before
       </span>
-      <span className="pointer-events-none absolute top-3 right-3 rounded-full bg-[#062419]/90 backdrop-blur-sm text-[#E8D09B] border border-[#CFA75C]/60 px-3 py-1 text-[11px] font-semibold tracking-wide">
+      <span className="pointer-events-none absolute top-3 right-3 rounded-full bg-[#264233]/95 backdrop-blur-sm text-[#E8E7E2] border border-[#B5A486] px-3 py-1 text-[11px] font-semibold tracking-wide">
         After
       </span>
 
       <div
-        className="pointer-events-none absolute inset-y-0 w-0.5 bg-[#CFA75C] shadow-[0_0_14px_rgba(207,167,92,0.5)]"
+        className="pointer-events-none absolute inset-y-0 w-0.5 bg-[#B5A486] shadow-[0_0_14px_rgba(181,164,134,0.6)]"
         style={{ left: `${position}%` }}
       >
-        <div className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#062419] border-2 border-[#CFA75C] shadow-lg flex items-center justify-center text-[#E8D09B]">
+        <div className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#264233] border-2 border-[#B5A486] shadow-lg flex items-center justify-center text-[#E8E7E2]">
           <MoveHorizontal className="w-4 h-4" />
         </div>
       </div>
@@ -84,16 +84,16 @@ export function BeforeAfterPage() {
 
   return (
     <PageTransition>
-      <section className="py-8 sm:py-10 lg:py-12 bg-[#121212]">
+      <section className="py-8 sm:py-10 lg:pt-5 lg:pb-10 bg-[#E8E7E2]">
         <div className="atelier-container">
-          <SilkReveal className="max-w-3xl mb-6">
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#E8D09B]">
+          <SilkReveal className="max-w-3xl mb-6 lg:mb-3">
+            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#2B362E]">
               Before &amp; After Atelier Studies
             </h1>
           </SilkReveal>
 
           {/* Filter Pills */}
-          <div className="flex flex-wrap gap-2 mb-7 pb-4 border-b border-[#173A2A]">
+          <div className="flex flex-wrap gap-2 mb-7 lg:mb-4 pb-4 lg:pb-2.5 border-b border-[#B5A486]/45">
             {BA_CATEGORIES.map((cat) => {
               const active = activeCat === cat;
               return (
@@ -101,15 +101,15 @@ export function BeforeAfterPage() {
                   key={cat}
                   type="button"
                   onClick={() => setActiveCat(cat)}
-                  className={`relative px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors ${
-                    active ? 'text-[#E8D09B]' : 'text-[#EAE3D5]/75 bg-[#062419]/70 hover:text-[#E8D09B]'
+                  className={`relative px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors border ${
+                    active ? 'text-[#E8E7E2] border-transparent' : 'text-[#1A1C17] bg-[#E8E7E2] border-[#B5A486]/60 hover:text-[#264233]'
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="ba-filter-pill"
                       transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                      className="absolute inset-0 rounded-full bg-[#173A2A] border border-[#CFA75C]/55"
+                      className="absolute inset-0 rounded-full bg-[#264233] border border-[#B5A486]"
                     />
                   )}
                   <span className="relative z-10">{cat}</span>
@@ -121,19 +121,23 @@ export function BeforeAfterPage() {
           {/* Transformations Grid */}
           <motion.div layout className="grid grid-cols-1 lg:grid-cols-2 min-[2048px]:grid-cols-3 gap-6">
             <AnimatePresence mode="popLayout">
-              {items.map((item) => (
+              {items.map((item, idx) => (
                 <motion.article
                   key={item.id}
                   layout
-                  initial={isDesktop ? { opacity: 0, y: 16 } : { opacity: 1, y: 10, scale: 0.985 }}
-                  animate={isDesktop ? { opacity: 1, y: 0 } : undefined}
-                  whileInView={isDesktop ? undefined : { opacity: 1, y: 0, scale: 1 }}
-                  viewport={isDesktop ? undefined : { once: true, amount: 0.01, margin: '80px 0px' }}
+                  initial={isDesktop ? { opacity: 0, y: 26 } : { opacity: 1, y: 10, scale: 0.985 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true, amount: isDesktop ? 0.12 : 0.01, margin: isDesktop ? '0px' : '80px 0px' }}
+                  whileHover={isDesktop ? { y: -4 } : undefined}
                   exit={isDesktop ? { opacity: 0, scale: 0.96 } : undefined}
-                  transition={{ duration: isDesktop ? 0.35 : 0.26, ease: [0.22, 1, 0.36, 1] }}
-                  className="rounded-3xl bg-[#062419] border border-[#173A2A] hover:border-[#CFA75C]/50 overflow-hidden shadow-lg transition-all grid grid-cols-1 sm:grid-cols-12"
+                  transition={{
+                    duration: isDesktop ? 0.7 : 0.26,
+                    delay: isDesktop ? idx * 0.1 : 0,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="rounded-3xl bg-[#264233] border border-[#B5A486]/75 hover:border-[#B5A486] overflow-hidden shadow-[0_14px_34px_rgba(26,28,23,0.14)] transition-colors grid grid-cols-1 sm:grid-cols-12"
                 >
-                  <div className="sm:col-span-5 min-[2048px]:col-span-6 aspect-[4/4.8] sm:aspect-auto sm:h-full overflow-hidden bg-[#062419]">
+                  <div className="sm:col-span-5 min-[2048px]:col-span-6 aspect-[4/4.8] sm:aspect-auto sm:h-full overflow-hidden bg-[#2F3C35]">
                     {item.image ? (
                       <img
                         src={item.image}
@@ -151,38 +155,38 @@ export function BeforeAfterPage() {
 
                   <div className="sm:col-span-7 min-[2048px]:col-span-6 p-4 sm:p-5 flex flex-col justify-between space-y-3">
                     <div>
-                      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#EAE3D5]/70 mb-1.5">
-                        <span className="rounded-full bg-[#173A2A] border border-[#CFA75C]/35 text-[#E8D09B] px-2.5 py-0.5 font-semibold">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#BCC2A8] mb-1.5">
+                        <span className="rounded-full bg-[#2F3C35] border border-[#B5A486]/60 text-[#E8E7E2] px-2.5 py-0.5 font-semibold">
                           {item.category}
                         </span>
                         <div className="flex items-center gap-2.5">
                           <span className="inline-flex items-center gap-1">
-                            <Clock className="w-3 h-3 text-[#CFA75C]" />
+                            <Clock className="w-3.5 h-3.5 text-[#B5A486]" />
                             {item.duration}
                           </span>
                           <span className="inline-flex items-center gap-1">
-                            <User className="w-3 h-3 text-[#CFA75C]" />
+                            <User className="w-3.5 h-3.5 text-[#B5A486]" />
                             {item.stylistName}
                           </span>
                         </div>
                       </div>
 
-                      <h2 className="font-serif text-xl sm:text-2xl text-[#E8D09B] mb-2.5 leading-snug">
+                      <h2 className="font-serif text-xl sm:text-2xl text-[#E8E7E2] mb-2.5 leading-snug">
                         {item.title}
                       </h2>
 
-                      <div className="grid grid-cols-1 gap-2 text-xs">
-                        <div className="rounded-xl bg-[#121212]/80 border border-[#173A2A] px-3 py-2">
-                          <span className="uppercase tracking-wider text-[10px] font-semibold text-[#CFA75C] mr-1.5">
+                      <div className="grid grid-cols-1 gap-2 text-xs sm:text-sm">
+                        <div className="rounded-xl bg-[#2F3C35] border border-[#989F8F]/35 px-3 py-2">
+                          <span className="uppercase tracking-wider text-xs font-semibold text-[#B5A486] mr-1.5">
                             Before:
                           </span>
-                          <span className="text-[#EAE3D5]/80 leading-snug">{item.beforeNote}</span>
+                          <span className="text-[#BCC2A8] leading-snug">{item.beforeNote}</span>
                         </div>
-                        <div className="rounded-xl bg-[#173A2A]/75 border border-[#CFA75C]/35 px-3 py-2">
-                          <span className="uppercase tracking-wider text-[10px] font-semibold text-[#E8D09B] mr-1.5">
+                        <div className="rounded-xl bg-[#2B362E] border border-[#B5A486]/55 px-3 py-2">
+                          <span className="uppercase tracking-wider text-xs font-semibold text-[#E8E7E2] mr-1.5">
                             After:
                           </span>
-                          <span className="text-[#EAE3D5]/95 leading-snug">{item.afterNote}</span>
+                          <span className="text-[#E8E7E2] leading-snug">{item.afterNote}</span>
                         </div>
                       </div>
 
@@ -190,9 +194,9 @@ export function BeforeAfterPage() {
                         {item.techniques.map((tech) => (
                           <span
                             key={tech}
-                            className="inline-flex items-center gap-1 rounded-full border border-[#CFA75C]/25 bg-[#121212]/50 px-2.5 py-0.5 text-[10px] text-[#E8D09B]"
+                            className="inline-flex items-center gap-1 rounded-full border border-[#B5A486]/45 bg-[#2F3C35] px-2.5 py-0.5 text-xs text-[#BCC2A8]"
                           >
-                            <Sparkles className="w-2.5 h-2.5 text-[#CFA75C]" />
+                            <Sparkles className="w-3 h-3 text-[#B5A486]" />
                             {tech}
                           </span>
                         ))}
@@ -201,7 +205,7 @@ export function BeforeAfterPage() {
 
                     <Link
                       to={`/book?service=${item.serviceId}&stylist=${item.stylistId}`}
-                      className="group self-start w-fit inline-flex items-center justify-center gap-2 rounded-lg bg-[#CFA75C] text-[#121212] px-4 py-2 text-xs font-semibold uppercase tracking-wider hover:bg-[#E8D09B] transition-all duration-300 hover:-translate-y-0.5"
+                      className="group self-start w-fit inline-flex items-center justify-center gap-2 rounded-lg bg-[#E8E7E2] border border-[#B5A486] text-[#264233] px-4 py-2 text-xs font-semibold uppercase tracking-wider hover:bg-[#BCC2A8] transition-all duration-300 hover:-translate-y-0.5"
                     >
                       <span>Book This Transformation</span>
                       <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1.5" />

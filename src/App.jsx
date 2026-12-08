@@ -1,7 +1,6 @@
 import React, { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
-import { useIsDesktop } from './components/common/PageTransition';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { HomePage } from './pages/HomePage';
@@ -24,9 +23,8 @@ function ScrollToTop() {
 
 function AnimatedRoutes() {
   const location = useLocation();
-  const isDesktop = useIsDesktop();
   return (
-    <AnimatePresence mode={isDesktop ? 'wait' : undefined}>
+    <AnimatePresence initial={false}>
       <Routes location={location} key={location.pathname}>
         <Route path="/" element={<HomePage />} />
         <Route path="/services" element={<ServicesPage />} />
@@ -47,7 +45,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
-      <div className="min-h-screen flex flex-col bg-[#121212] text-[#E8D09B] overflow-x-hidden">
+      <div className="min-h-screen flex flex-col bg-[#E8E7E2] text-[#1A1C17] overflow-x-hidden">
         <Navbar />
         <main className="flex-1">
           <AnimatedRoutes />

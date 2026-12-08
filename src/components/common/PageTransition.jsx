@@ -50,22 +50,11 @@ export function PageTransition({ children }) {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 18 }}
+      initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -14 }}
-      transition={{ duration: 0.55, ease: SILK_EASE }}
+      transition={{ duration: 0.32, ease: SILK_EASE }}
       className="relative"
     >
-      {/* Velvet Curtain Sweep Overlay */}
-      <motion.div
-        aria-hidden="true"
-        initial={{ scaleY: 1 }}
-        animate={{ scaleY: 0 }}
-        exit={{ scaleY: 1 }}
-        transition={{ duration: 0.65, ease: SILK_EASE }}
-        style={{ transformOrigin: 'top' }}
-        className="pointer-events-none fixed inset-0 z-40 bg-gradient-to-b from-[#062419] via-[#121212] to-[#173A2A] border-b border-[#CFA75C]/40"
-      />
       {children}
     </motion.div>
   );
@@ -133,9 +122,9 @@ export function ShimmerDivider({ className = '' }) {
   if (prefersReduced || !isDesktop) {
     return (
       <div className={`flex items-center justify-center gap-4 my-3 ${className}`}>
-        <div className="h-px w-20 sm:w-32 bg-gradient-to-l from-[#CFA75C] to-transparent" />
-        <Sparkles className="w-4 h-4 text-[#E8D09B]" strokeWidth={1.5} />
-        <div className="h-px w-20 sm:w-32 bg-gradient-to-r from-[#CFA75C] to-transparent" />
+        <div className="h-px w-20 sm:w-32 bg-gradient-to-l from-[#B5A486] to-transparent" />
+        <Sparkles className="w-4 h-4 text-[#B5A486]" strokeWidth={1.5} />
+        <div className="h-px w-20 sm:w-32 bg-gradient-to-r from-[#B5A486] to-transparent" />
       </div>
     );
   }
@@ -147,15 +136,15 @@ export function ShimmerDivider({ className = '' }) {
         whileInView={{ scaleX: 1 }}
         viewport={{ once: true }}
         transition={{ duration: 0.8, ease: SILK_EASE }}
-        className="h-px w-20 sm:w-32 origin-right bg-gradient-to-l from-[#CFA75C] to-transparent"
+        className="h-px w-20 sm:w-32 origin-right bg-gradient-to-l from-[#B5A486] to-transparent"
       />
-      <Sparkles className="w-4 h-4 text-[#E8D09B]" strokeWidth={1.5} />
+      <Sparkles className="w-4 h-4 text-[#B5A486]" strokeWidth={1.5} />
       <motion.div
         initial={{ scaleX: 0 }}
         whileInView={{ scaleX: 1 }}
         viewport={{ once: true }}
         transition={{ duration: 0.8, ease: SILK_EASE }}
-        className="h-px w-20 sm:w-32 origin-left bg-gradient-to-r from-[#CFA75C] to-transparent"
+        className="h-px w-20 sm:w-32 origin-left bg-gradient-to-r from-[#B5A486] to-transparent"
       />
     </div>
   );

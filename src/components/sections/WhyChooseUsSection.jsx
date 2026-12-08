@@ -1,209 +1,173 @@
-import React from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import React, { useEffect, useState } from 'react';
+import { LayoutGroup, motion, useReducedMotion } from 'framer-motion';
+import { ShieldCheck, Leaf, Award } from 'lucide-react';
 import { useIsDesktop } from '../common/PageTransition';
 
-const EASE = [0.22, 1, 0.36, 1];
+const EASE = 'easeInOut';
 
 const REASONS = [
   {
     id: 'team',
+    num: '01',
     title: 'Professional Team',
-    text: 'Our skilled unisex stylists, master barbers, and estheticians are passionate about precision craft.',
+    text: 'Skilled unisex stylists, master barbers, and estheticians dedicated to architectural precision.',
     image: '/images/why-team.webp',
     alt: 'Stylist finishing glossy waves in front of backlit gold arch mirrors',
-    layout: 'image-top',
-    radiusClass: 'rounded-tl-[64px] rounded-tr-2xl rounded-b-2xl',
-    waveDelay: 1.25,
   },
   {
     id: 'hygiene',
-    title: 'Hygienic Place',
-    text: 'Cleanliness and hygiene are non-negotiable—medical-grade tool sterilization and fresh linens for every guest.',
+    num: '02',
+    title: 'Hygienic Sanctuary',
+    text: 'Medical-grade tool sterilization, single-use prep, and fresh linens for every guest.',
     image: '/images/why-hygiene.webp',
     alt: 'Spotless deep forest green and fluted brass luxury salon studio',
-    layout: 'text-top',
-    radiusClass: 'rounded-2xl',
-    waveDelay: 1.45,
   },
   {
     id: 'products',
-    title: 'Premium Products',
-    text: 'We exclusively use clean, botanical, ammonia-free, and dermatologist-tested formulations.',
+    num: '03',
+    title: 'Botanical Formulas',
+    text: 'Clean, ammonia-free, sulfate-free, and dermatologist-tested botanical treatments.',
     image: '/images/why-products.webp',
     alt: 'Luxury botanical salon bottles on dark marble vanity beside gold arch mirror',
-    layout: 'image-top',
-    radiusClass: 'rounded-2xl',
-    waveDelay: 1.65,
   },
   {
     id: 'satisfaction',
-    title: 'Customer Satisfaction',
-    text: 'Our goal is to exceed your expectations—whether for a razor-sharp fade, silk blowout, or facial glow.',
+    num: '04',
+    title: 'Bespoke Satisfaction',
+    text: 'Tailored consultations for razor-sharp fades, silk blowouts, and luminous skin.',
     image: '/images/why-satisfaction.webp',
     alt: 'Happy salon guest enjoying finished glossy styling',
-    layout: 'text-top',
-    radiusClass: 'rounded-br-[64px] rounded-tl-2xl rounded-tr-2xl rounded-bl-2xl',
-    waveDelay: 1.85,
   },
 ];
 
-const WAVE_PATH =
-  'M -40 150 C 140 150, 210 75, 340 105 C 470 135, 510 240, 645 205 C 780 170, 770 30, 880 55 C 990 80, 1045 205, 1240 155';
+const STANDARDS = [
+  { icon: ShieldCheck, label: 'Autoclave Sterilized Tools' },
+  { icon: Leaf, label: '100% Clean Botanicals' },
+  { icon: Award, label: '4.9★ · 640+ Guest Reviews' },
+];
 
 export function WhyChooseUsSection() {
   const prefersReduced = useReducedMotion();
   const isDesktop = useIsDesktop();
-  const skipMotion = prefersReduced || !isDesktop;
+  const [order, setOrder] = useState([0, 1, 2, 3]);
+
+  // Rotate the 2x2 cards clockwise every 7 seconds on laptop and larger screens
+  useEffect(() => {
+    if (!isDesktop || prefersReduced) {
+      setOrder([0, 1, 2, 3]);
+      return;
+    }
+    const timer = setInterval(() => {
+      setOrder(([tl, tr, bl, br]) => [bl, tl, br, tr]);
+    }, 7000);
+    return () => clearInterval(timer);
+  }, [isDesktop, prefersReduced]);
+
+  const orderedReasons = order.map((idx) => REASONS[idx]);
 
   return (
-    <section className="relative py-12 sm:py-16 lg:py-10 lg:min-h-[100svh] min-[2048px]:min-h-[50svh] min-[2048px]:h-[50svh] min-[2048px]:py-6 flex items-center bg-[#062419] border-y border-[#CFA75C]/25 overflow-hidden">
-      <div className="atelier-container relative">
-        {/* Header */}
-        <motion.div
-          initial={
-            prefersReduced
-              ? false
-              : isDesktop
-              ? { opacity: 0, y: 18 }
-              : { opacity: 1, y: 10, scale: 0.985 }
-          }
-          whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true, amount: isDesktop ? 0.2 : 0.01, margin: isDesktop ? '0px' : '80px 0px' }}
-          transition={{ duration: prefersReduced ? 0 : isDesktop ? 0.65 : 0.26, ease: EASE }}
-          className="text-center max-w-xl mx-auto mb-8 sm:mb-10 min-[2048px]:mb-5"
-        >
-          <p className="text-xs uppercase tracking-[0.26em] text-[#CFA75C] font-medium mb-1.5">
-            The Atelier Standard
-          </p>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#E8D09B] mb-2">
-            Why Choose Us
-          </h2>
-          <p className="text-sm text-[#EAE3D5]/75 leading-relaxed">
-            We offer a complete unisex experience designed around your comfort,
-            care, and satisfaction.
-          </p>
-        </motion.div>
-
-        {/* Staggered 4-Column Mosaic Synchronized with Traveling Wave Line */}
-        <div className="relative">
-          <svg
-            viewBox="0 0 1200 280"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            className="hidden lg:block pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 w-full h-64 z-0"
-            aria-hidden="true"
+    <section className="relative py-8 sm:py-10 lg:py-8 min-[2048px]:min-h-[50svh] min-[2048px]:py-6 flex items-center bg-[#2F3C35] border-y border-[#B5A486]/45 overflow-hidden">
+      <div className="atelier-container">
+        <div className="max-w-5xl xl:max-w-[1120px] min-[2048px]:max-w-[1680px] min-[2400px]:max-w-[1880px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 min-[2048px]:gap-16 min-[2400px]:gap-24 items-center">
+          {/* Left Editorial Manifesto Column */}
+          <motion.div
+            initial={
+              prefersReduced
+                ? false
+                : isDesktop
+                ? { opacity: 0, x: -20 }
+                : { opacity: 1, y: 10, scale: 0.985 }
+            }
+            whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+            viewport={{ once: true, amount: isDesktop ? 0.2 : 0.01, margin: isDesktop ? '0px' : '80px 0px' }}
+            transition={{ duration: prefersReduced ? 0 : isDesktop ? 0.65 : 0.26, ease: EASE }}
+            className="lg:col-span-4 space-y-4 min-[2048px]:space-y-6"
           >
-            <motion.path
-              d={WAVE_PATH}
-              stroke="#E8D09B"
-              strokeOpacity="0.16"
-              strokeWidth="8"
-              strokeLinecap="round"
-              initial={skipMotion ? { pathLength: 1 } : { pathLength: 0, opacity: 0.2 }}
-              whileInView={{ pathLength: 1, opacity: 1 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 1.2, ease: 'easeInOut' }}
-            />
-            <motion.path
-              d={WAVE_PATH}
-              stroke="#CFA75C"
-              strokeOpacity="0.55"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              initial={skipMotion ? { pathLength: 1 } : { pathLength: 0 }}
-              whileInView={{ pathLength: 1 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 1.2, ease: 'easeInOut' }}
-            />
-          </svg>
+            <div>
+              <p className="text-xs min-[2048px]:text-sm uppercase tracking-[0.26em] text-[#BCC2A8] font-medium mb-1.5">
+                The Atelier Standard
+              </p>
+              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl min-[2048px]:text-6xl text-[#E8E7E2] leading-tight">
+                Why Choose Us
+              </h2>
+            </div>
 
-          <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6 items-stretch">
-            {REASONS.map((item, idx) => {
-              const isImageTop = item.layout === 'image-top';
+            <p className="text-sm sm:text-[15px] min-[2048px]:text-base text-[#BCC2A8] leading-relaxed">
+              Every detail of Lumière Atelier is calibrated for unhurried calm—combining
+              surgical hygiene, pure botanicals, and master unisex craft.
+            </p>
 
-              return (
-                <motion.div
+            {/* Equal-width text-hugging standard pills */}
+            <div className="pt-2 border-t border-[#989F8F]/30">
+              <div className="inline-flex flex-col gap-2.5 w-fit">
+                {STANDARDS.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <div
+                      key={item.label}
+                      className="w-full flex items-center gap-3 rounded-xl bg-[#264233] border border-[#B5A486]/55 px-4 py-2.5"
+                    >
+                      <Icon className="w-4 h-4 min-[2048px]:w-5 min-[2048px]:h-5 text-[#B5A486] shrink-0" />
+                      <span className="text-xs sm:text-sm min-[2048px]:text-base font-medium text-[#E8E7E2] whitespace-nowrap">
+                        {item.label}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Right 2x2 Architectural Pillar Cards (Clockwise 7s rotation on lg+) */}
+          <LayoutGroup id="why-choose-us-grid">
+            <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 min-[2048px]:gap-5">
+              {orderedReasons.map((item, idx) => (
+                <motion.article
                   key={item.id}
+                  layout={isDesktop && !prefersReduced ? 'position' : false}
                   initial={
                     prefersReduced
                       ? false
                       : isDesktop
-                      ? {
-                          opacity: 0,
-                          y: isImageTop ? 34 : -34,
-                          scale: 0.94,
-                        }
-                      : {
-                          opacity: 1,
-                          y: 10,
-                          scale: 0.985,
-                        }
+                      ? { opacity: 0, y: 18 }
+                      : { opacity: 1, y: 10, scale: 0.985 }
                   }
-                  whileInView={
-                    prefersReduced
-                      ? { opacity: 1 }
-                      : isDesktop
-                      ? {
-                          opacity: [0, 0.85, 1],
-                          y: isImageTop ? [34, -8, 0] : [-34, 8, 0],
-                          scale: [0.94, 1.02, 1],
-                        }
-                      : {
-                          opacity: 1,
-                          y: 0,
-                          scale: 1,
-                        }
-                  }
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
                   viewport={{ once: true, amount: isDesktop ? 0.15 : 0.01, margin: isDesktop ? '0px' : '80px 0px' }}
                   transition={{
-                    duration: prefersReduced ? 0 : isDesktop ? 0.9 : 0.26,
-                    delay: skipMotion ? 0 : item.waveDelay,
-                    times: isDesktop && !prefersReduced ? [0, 0.65, 1] : undefined,
+                    duration: prefersReduced ? 0 : isDesktop ? 0.55 : 0.26,
+                    delay: prefersReduced || !isDesktop ? 0 : idx * 0.06,
                     ease: EASE,
+                    layout: { duration: 0.75, ease: EASE },
                   }}
-                  className={`h-full flex flex-col justify-between gap-4 ${
-                    item.layout === 'text-top' ? 'lg:pt-5' : ''
-                  }`}
+                  whileHover={isDesktop && !prefersReduced ? { y: -4 } : undefined}
+                  className="group rounded-2xl bg-[#264233] border border-[#B5A486]/60 hover:border-[#B5A486] overflow-hidden shadow-lg transition-colors duration-300 flex flex-col"
                 >
-                  {/* Text card always renders FIRST on mobile (<lg); alternates on lg+ */}
-                  <div
-                    className={`order-1 ${
-                      isImageTop ? 'lg:order-2' : 'lg:order-1'
-                    } rounded-2xl bg-[#173A2A]/65 backdrop-blur-sm border border-[#CFA75C]/25 p-4 sm:p-5 hover:border-[#CFA75C]/60 transition-colors`}
-                  >
-                    <h3 className="font-serif text-xl sm:text-2xl text-[#E8D09B] mb-1.5">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-[#EAE3D5]/80 leading-relaxed">
-                      {item.text}
-                    </p>
-                  </div>
-
-                  {/* Image card renders SECOND on mobile (<lg); alternates on lg+ */}
-                  <motion.div
-                    animate={prefersReduced ? undefined : { y: [0, -7, 0] }}
-                    transition={{
-                      duration: 4.4 + idx * 0.35,
-                      delay: idx * 0.3,
-                      repeat: Infinity,
-                      ease: 'easeInOut',
-                    }}
-                    whileHover={prefersReduced ? undefined : { scale: 1.03 }}
-                    className={`order-2 ${
-                      isImageTop ? 'lg:order-1' : 'lg:order-2'
-                    } overflow-hidden border border-[#CFA75C]/40 bg-[#121212] shadow-[0_14px_32px_rgba(0,0,0,0.45)] aspect-[4/3] ${item.radiusClass}`}
-                  >
+                  <div className="aspect-[16/8.5] w-full overflow-hidden bg-[#2B362E]">
                     <img
                       src={item.image}
                       alt={item.alt}
                       decoding="async"
-                      className="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-105"
+                      className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                     />
-                  </motion.div>
-                </motion.div>
-              );
-            })}
-          </div>
+                  </div>
+                  <div className="p-3.5 sm:p-4 space-y-1 flex-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="font-serif text-xl min-[2048px]:text-2xl text-[#E8E7E2] group-hover:text-[#BCC2A8] transition-colors">
+                        {item.title}
+                      </h3>
+                      <span className="font-serif text-sm font-semibold text-[#B5A486]">
+                        {item.num}
+                      </span>
+                    </div>
+                    <p className="text-xs sm:text-[13px] min-[2048px]:text-sm text-[#BCC2A8] leading-snug">
+                      {item.text}
+                    </p>
+                  </div>
+                </motion.article>
+              ))}
+            </div>
+          </LayoutGroup>
         </div>
       </div>
     </section>

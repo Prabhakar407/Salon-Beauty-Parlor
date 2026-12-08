@@ -89,8 +89,8 @@ export function Navbar() {
       ref={headerRef}
       className={`sticky top-0 z-50 transition-all duration-500 ${
         scrolled
-          ? 'bg-[#062419]/95 backdrop-blur-md shadow-[0_10px_35px_rgba(0,0,0,0.45)] border-b border-[#CFA75C]/30'
-          : 'bg-[#121212]/95 backdrop-blur-md border-b border-[#173A2A]'
+          ? 'bg-[#E8E7E2]/98 backdrop-blur-md shadow-[0_8px_28px_rgba(26,28,23,0.1)] border-b border-[#B5A486]/65'
+          : 'bg-[#E8E7E2]/95 backdrop-blur-md border-b border-[#B5A486]/45'
       }`}
     >
       <div className="atelier-container">
@@ -101,14 +101,14 @@ export function Navbar() {
             className="group flex items-center gap-2.5 2xl:gap-3 focus:outline-none"
             aria-label="Lumière Atelier Home"
           >
-            <div className="w-8 h-8 sm:w-9 sm:h-9 2xl:w-10 2xl:h-10 min-[2048px]:w-11 min-[2048px]:h-11 rounded-full bg-[#062419] border border-[#CFA75C]/60 flex items-center justify-center transition-transform duration-500 group-hover:rotate-12">
-              <Sparkles className="w-4 h-4 2xl:w-5 2xl:h-5 text-[#E8D09B]" strokeWidth={1.6} />
+            <div className="w-8 h-8 sm:w-9 sm:h-9 2xl:w-10 2xl:h-10 min-[2048px]:w-11 min-[2048px]:h-11 rounded-full bg-[#264233] border border-[#B5A486] flex items-center justify-center transition-transform duration-500 group-hover:rotate-12">
+              <Sparkles className="w-4 h-4 2xl:w-5 2xl:h-5 text-[#BCC2A8]" strokeWidth={1.6} />
             </div>
             <div className="flex flex-col leading-none">
-              <span className="font-serif text-lg sm:text-xl lg:text-2xl 2xl:text-[26px] min-[2048px]:text-3xl tracking-wide font-semibold text-[#E8D09B]">
+              <span className="font-serif text-lg sm:text-xl lg:text-2xl 2xl:text-[26px] min-[2048px]:text-3xl tracking-wide font-semibold text-[#2B362E]">
                 Lumière Atelier
               </span>
-              <span className="text-[9px] sm:text-[10px] 2xl:text-[11px] min-[2048px]:text-xs uppercase tracking-[0.22em] text-[#CFA75C] mt-0.5">
+              <span className="text-xs sm:text-xs 2xl:text-xs min-[2048px]:text-sm uppercase tracking-[0.22em] text-[#264233]/80 mt-0.5">
                 Unisex Salon & Parlor
               </span>
             </div>
@@ -130,22 +130,26 @@ export function Navbar() {
                     <span
                       className={`relative z-10 transition-colors duration-300 ${
                         isServicesRoute || servicesOpen
-                          ? 'text-[#E8D09B]'
-                          : 'text-[#EAE3D5]/75 hover:text-[#E8D09B]'
+                          ? 'text-[#E8E7E2]'
+                          : 'text-[#1A1C17] hover:text-[#264233]'
                       }`}
                     >
                       {item.label}
                     </span>
                     <ChevronDown
                       className={`relative z-10 w-3.5 h-3.5 transition-transform duration-300 ${
-                        servicesOpen ? 'rotate-180 text-[#CFA75C]' : 'text-[#CFA75C]'
+                        servicesOpen
+                          ? 'rotate-180 text-[#BCC2A8]'
+                          : isServicesRoute
+                          ? 'text-[#BCC2A8]'
+                          : 'text-[#264233]'
                       }`}
                     />
                     {(isServicesRoute || servicesOpen) && (
                       <motion.span
                         layoutId="nav-silk-pill"
                         transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                        className="absolute inset-0 rounded-full bg-[#173A2A] border border-[#CFA75C]/45"
+                        className="absolute inset-0 rounded-full bg-[#264233] border border-[#B5A486]"
                       />
                     )}
                   </button>
@@ -164,8 +168,8 @@ export function Navbar() {
                       <span
                         className={`relative z-10 transition-colors duration-300 ${
                           isActive
-                            ? 'text-[#E8D09B]'
-                            : 'text-[#EAE3D5]/75 hover:text-[#E8D09B]'
+                            ? 'text-[#E8E7E2]'
+                            : 'text-[#1A1C17] hover:text-[#264233]'
                         }`}
                       >
                         {item.label}
@@ -174,7 +178,7 @@ export function Navbar() {
                         <motion.span
                           layoutId="nav-silk-pill"
                           transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                          className="absolute inset-0 rounded-full bg-[#173A2A] border border-[#CFA75C]/45"
+                          className="absolute inset-0 rounded-full bg-[#264233] border border-[#B5A486]"
                         />
                       )}
                     </>
@@ -188,9 +192,9 @@ export function Navbar() {
           <div className="flex items-center gap-3">
             <Link
               to="/book"
-              className="hidden sm:inline-flex items-center gap-2 rounded-lg bg-[#CFA75C] text-[#121212] px-4 xl:px-5 2xl:px-6 min-[2048px]:px-7 py-2 2xl:py-2.5 min-[2048px]:py-3 text-xs xl:text-sm 2xl:text-[15px] min-[2048px]:text-base font-semibold tracking-wide whitespace-nowrap hover:bg-[#E8D09B] transition-colors duration-300 shadow-sm"
+              className="hidden sm:inline-flex items-center gap-2 rounded-lg bg-[#264233] text-[#E8E7E2] border border-[#B5A486]/70 px-4 xl:px-5 2xl:px-6 min-[2048px]:px-7 py-2 2xl:py-2.5 min-[2048px]:py-3 text-xs xl:text-sm 2xl:text-[15px] min-[2048px]:text-base font-semibold tracking-wide whitespace-nowrap hover:bg-[#2F3C35] transition-colors duration-300 shadow-sm"
             >
-              <Calendar className="w-4 h-4 shrink-0" strokeWidth={1.8} />
+              <Calendar className="w-4 h-4 shrink-0 text-[#BCC2A8]" strokeWidth={1.8} />
               <span className="lg:hidden xl:inline">Book Appointment</span>
               <span className="hidden lg:inline xl:hidden">Book Now</span>
             </Link>
@@ -198,7 +202,7 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
-              className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#CFA75C]/40 bg-[#062419] text-[#E8D09B] hover:bg-[#173A2A] transition-colors"
+              className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#B5A486] bg-[#264233] text-[#E8E7E2] hover:bg-[#2F3C35] transition-colors"
               aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileOpen}
             >
@@ -208,7 +212,7 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* In-Flow Desktop Services Filter Bar (Never Overlaps Page Content) */}
+      {/* In-Flow Desktop Services Filter Bar */}
       <AnimatePresence initial={false}>
         {servicesOpen && (
           <motion.div
@@ -216,10 +220,10 @@ export function Navbar() {
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="hidden lg:block overflow-hidden bg-[#062419] border-t border-[#CFA75C]/30"
+            className="hidden lg:block overflow-hidden bg-[#264233] border-t border-[#B5A486]/50"
           >
             <div className="atelier-container py-4 space-y-3">
-              {/* Row 1: Search + Audience Filter For + View Results + Close */}
+              {/* Row 1: Search + Audience Filter For */}
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <form
                   onSubmit={(e) => {
@@ -229,25 +233,25 @@ export function Navbar() {
                   className="flex items-center gap-2 flex-1 min-w-[260px] max-w-md"
                 >
                   <div className="relative flex-1">
-                    <Search className="w-3.5 h-3.5 text-[#CFA75C] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <Search className="w-3.5 h-3.5 text-[#BCC2A8] absolute left-3.5 top-1/2 -translate-y-1/2" />
                     <input
                       type="text"
                       value={quickSearch}
                       onChange={(e) => setQuickSearch(e.target.value)}
                       placeholder="Search fade, beard, facial, blowout..."
-                      className="w-full rounded-full bg-[#121212] border border-[#CFA75C]/35 pl-9 pr-3 py-1.5 text-xs text-[#E8D09B] placeholder:text-[#EAE3D5]/45 focus:outline-none focus:border-[#CFA75C]"
+                      className="w-full rounded-full bg-[#2F3C35] border border-[#B5A486]/60 pl-9 pr-3 py-1.5 text-xs text-[#E8E7E2] placeholder:text-[#BCC2A8]/65 focus:outline-none focus:border-[#B5A486]"
                     />
                   </div>
                   <button
                     type="submit"
-                    className="rounded-full bg-[#CFA75C] text-[#121212] px-4 py-1.5 text-xs font-semibold hover:bg-[#E8D09B] transition-colors shrink-0"
+                    className="rounded-full bg-[#B5A486] text-[#1A1C17] px-4 py-1.5 text-xs font-semibold hover:bg-[#BCC2A8] transition-colors shrink-0"
                   >
                     Search ({quickMatchesCount})
                   </button>
                 </form>
 
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-[10px] uppercase tracking-[0.2em] text-[#CFA75C] font-semibold mr-1">
+                  <span className="text-xs uppercase tracking-[0.18em] text-[#BCC2A8] font-semibold mr-1">
                     Filter For:
                   </span>
                   {AUDIENCE_FILTERS.map((aud) => {
@@ -262,8 +266,8 @@ export function Navbar() {
                         }}
                         className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${
                           active
-                            ? 'bg-[#CFA75C] text-[#121212] border-[#CFA75C]'
-                            : 'bg-[#121212] text-[#E8D09B] border-[#173A2A] hover:border-[#CFA75C]/60'
+                            ? 'bg-[#B5A486] text-[#1A1C17] border-[#B5A486]'
+                            : 'bg-[#2F3C35] text-[#BCC2A8] border-[#B5A486]/35 hover:border-[#B5A486]'
                         }`}
                       >
                         {aud.label}
@@ -276,16 +280,16 @@ export function Navbar() {
                   type="button"
                   onClick={() => setServicesOpen(false)}
                   aria-label="Close services filter bar"
-                  className="w-7 h-7 rounded-full border border-[#CFA75C]/35 text-[#E8D09B] flex items-center justify-center hover:bg-[#173A2A]"
+                  className="w-7 h-7 rounded-full border border-[#B5A486]/60 text-[#BCC2A8] flex items-center justify-center hover:bg-[#2F3C35]"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
               </div>
 
               {/* Row 2: All Ritual Categories + Direct Link */}
-              <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#173A2A]">
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#989F8F]/25">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-[10px] uppercase tracking-[0.2em] text-[#EAE3D5]/60 font-semibold mr-1">
+                  <span className="text-xs uppercase tracking-[0.18em] text-[#989F8F] font-semibold mr-1">
                     Rituals:
                   </span>
                   {SERVICE_CATEGORIES.map((cat) => {
@@ -300,8 +304,8 @@ export function Navbar() {
                         }}
                         className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${
                           active
-                            ? 'bg-[#173A2A] text-[#E8D09B] border-[#CFA75C]'
-                            : 'bg-[#121212]/70 text-[#EAE3D5]/80 border-[#173A2A] hover:text-[#E8D09B] hover:border-[#CFA75C]/45'
+                            ? 'bg-[#E8E7E2] text-[#264233] border-[#B5A486]'
+                            : 'bg-[#2F3C35] text-[#BCC2A8] border-[#B5A486]/35 hover:text-[#E8E7E2] hover:border-[#B5A486]'
                         }`}
                       >
                         {cat.label}
@@ -313,7 +317,7 @@ export function Navbar() {
                 <Link
                   to="/services"
                   onClick={() => setServicesOpen(false)}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#CFA75C] hover:text-[#E8D09B] transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#BCC2A8] hover:text-[#E8E7E2] transition-colors whitespace-nowrap"
                 >
                   <span>Full Service Menu</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -332,7 +336,7 @@ export function Navbar() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:hidden overflow-hidden border-t border-[#CFA75C]/25 bg-[#062419]"
+            className="lg:hidden overflow-hidden border-t border-[#B5A486]/45 bg-[#264233]"
           >
             <div className="px-5 py-5 space-y-2 max-h-[80vh] overflow-y-auto">
               {NAV_LINKS.map((item, idx) => {
@@ -343,16 +347,16 @@ export function Navbar() {
                       initial={{ opacity: 0, x: -16 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: idx * 0.035, duration: 0.3 }}
-                      className="rounded-2xl bg-[#121212]/75 border border-[#173A2A] overflow-hidden"
+                      className="rounded-2xl bg-[#2F3C35] border border-[#B5A486]/40 overflow-hidden"
                     >
                       <button
                         type="button"
                         onClick={() => setMobileServicesOpen((prev) => !prev)}
-                        className="w-full flex items-center justify-between px-4 py-2.5 text-base font-medium text-[#E8D09B]"
+                        className="w-full flex items-center justify-between px-4 py-2.5 text-base font-medium text-[#E8E7E2]"
                       >
                         <span className="font-serif text-xl">{item.label}</span>
                         <ChevronDown
-                          className={`w-4 h-4 text-[#CFA75C] transition-transform ${
+                          className={`w-4 h-4 text-[#BCC2A8] transition-transform ${
                             mobileServicesOpen ? 'rotate-180' : ''
                           }`}
                         />
@@ -364,16 +368,16 @@ export function Navbar() {
                             initial={{ height: 0, opacity: 0 }}
                             animate={{ height: 'auto', opacity: 1 }}
                             exit={{ height: 0, opacity: 0 }}
-                            className="px-4 pb-4 space-y-2.5 border-t border-[#173A2A] pt-3"
+                            className="px-4 pb-4 space-y-2.5 border-t border-[#B5A486]/25 pt-3"
                           >
                             <div className="relative">
-                              <Search className="w-3.5 h-3.5 text-[#CFA75C] absolute left-3 top-1/2 -translate-y-1/2" />
+                              <Search className="w-3.5 h-3.5 text-[#BCC2A8] absolute left-3 top-1/2 -translate-y-1/2" />
                               <input
                                 type="text"
                                 value={quickSearch}
                                 onChange={(e) => setQuickSearch(e.target.value)}
                                 placeholder="Search services..."
-                                className="w-full rounded-full bg-[#062419] border border-[#CFA75C]/30 pl-9 pr-3 py-1.5 text-xs text-[#E8D09B] placeholder:text-[#EAE3D5]/50 focus:outline-none"
+                                className="w-full rounded-full bg-[#264233] border border-[#B5A486]/50 pl-9 pr-3 py-1.5 text-xs text-[#E8E7E2] placeholder:text-[#BCC2A8]/65 focus:outline-none"
                               />
                             </div>
                             <div className="flex flex-wrap gap-1.5">
@@ -382,7 +386,7 @@ export function Navbar() {
                                   key={aud.id}
                                   type="button"
                                   onClick={() => navigateWithFilters(aud.id, 'all', quickSearch)}
-                                  className="px-2.5 py-1 rounded-full text-[11px] bg-[#173A2A] text-[#E8D09B] border border-[#CFA75C]/30"
+                                  className="px-2.5 py-1 rounded-full text-xs bg-[#264233] text-[#BCC2A8] border border-[#B5A486]/50"
                                 >
                                   {aud.label}
                                 </button>
@@ -394,7 +398,7 @@ export function Navbar() {
                                   key={cat.id}
                                   type="button"
                                   onClick={() => navigateWithFilters('all', cat.id, quickSearch)}
-                                  className="px-2.5 py-1 rounded-full text-[11px] bg-[#121212] text-[#EAE3D5]/85 border border-[#CFA75C]/25"
+                                  className="px-2.5 py-1 rounded-full text-xs bg-[#2B362E] text-[#E8E7E2] border border-[#B5A486]/40"
                                 >
                                   {cat.label}
                                 </button>
@@ -420,31 +424,31 @@ export function Navbar() {
                       className={({ isActive }) =>
                         `flex items-center justify-between px-4 py-2.5 rounded-2xl text-base font-medium transition-colors ${
                           isActive
-                            ? 'bg-[#173A2A] text-[#E8D09B] border border-[#CFA75C]/45'
-                            : 'text-[#EAE3D5]/80 hover:bg-[#173A2A]/60 hover:text-[#E8D09B]'
+                            ? 'bg-[#2F3C35] text-[#E8E7E2] border border-[#B5A486]'
+                            : 'text-[#BCC2A8] hover:bg-[#2F3C35]/70 hover:text-[#E8E7E2]'
                         }`
                       }
                     >
                       <span className="font-serif text-xl">{item.label}</span>
-                      <Sparkles className="w-3.5 h-3.5 text-[#CFA75C] opacity-80" />
+                      <Sparkles className="w-3.5 h-3.5 text-[#B5A486] opacity-90" />
                     </NavLink>
                   </motion.div>
                 );
               })}
 
-              <div className="pt-3 mt-3 border-t border-[#173A2A] flex flex-col sm:flex-row gap-2.5">
+              <div className="pt-3 mt-3 border-t border-[#989F8F]/30 flex flex-col sm:flex-row gap-2.5">
                 <Link
                   to="/book"
-                  className="flex-1 inline-flex items-center justify-center gap-2 rounded-lg bg-[#CFA75C] text-[#121212] px-5 py-2.5 text-sm font-semibold hover:bg-[#E8D09B] transition-colors"
+                  className="flex-1 inline-flex items-center justify-center gap-2 rounded-lg bg-[#E8E7E2] text-[#264233] px-5 py-2.5 text-sm font-semibold hover:bg-[#BCC2A8] transition-colors"
                 >
                   <Calendar className="w-4 h-4" />
                   Book Your Ritual
                 </Link>
                 <a
                   href="tel:+919845072190"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#CFA75C]/50 px-5 py-2.5 text-sm font-medium text-[#E8D09B] hover:bg-[#173A2A] transition-colors"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#B5A486] px-5 py-2.5 text-sm font-medium text-[#E8E7E2] hover:bg-[#2F3C35] transition-colors"
                 >
-                  <Phone className="w-4 h-4 text-[#CFA75C]" />
+                  <Phone className="w-4 h-4 text-[#BCC2A8]" />
                   +91 98450 72190
                 </a>
               </div>
