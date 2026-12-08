@@ -1,8 +1,27 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Sparkles } from 'lucide-react';
 
 const SILK_EASE = [0.22, 1, 0.36, 1];
+
+/**
+ * Returns true on laptop and larger viewports (>= 1024px) so mobile/tablet
+ * devices render content immediately without scroll-reveal or curtain delays.
+ */
+export function useIsDesktop() {
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(min-width: 1024px)').matches : true
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const onChange = (e) => setIsDesktop(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  return isDesktop;
+}
 
 /**
  * PageTransition wraps each route page with a dark velvet & gold-rimmed
@@ -10,8 +29,9 @@ const SILK_EASE = [0.22, 1, 0.36, 1];
  */
 export function PageTransition({ children }) {
   const prefersReduced = useReducedMotion();
+  const isDesktop = useIsDesktop();
 
-  if (prefersReduced) {
+  if (prefersReduced || !isDesktop) {
     return <div>{children}</div>;
   }
 
@@ -48,8 +68,9 @@ export function SilkReveal({
   className = '',
 }) {
   const prefersReduced = useReducedMotion();
+  const isDesktop = useIsDesktop();
 
-  if (prefersReduced) {
+  if (prefersReduced || !isDesktop) {
     return <div className={className}>{children}</div>;
   }
 
@@ -79,6 +100,19 @@ export function SilkReveal({
  * Delicate metallic gold hairline divider with animated sparkle motif.
  */
 export function ShimmerDivider({ className = '' }) {
+  const prefersReduced = useReducedMotion();
+  const isDesktop = useIsDesktop();
+
+  if (prefersReduced || !isDesktop) {
+    return (
+      <div className={`flex items-center justify-center gap-4 my-3 ${className}`}>
+        <div className="h-px w-20 sm:w-32 bg-gradient-to-l from-[#CFA75C] to-transparent" />
+        <Sparkles className="w-4 h-4 text-[#E8D09B]" strokeWidth={1.5} />
+        <div className="h-px w-20 sm:w-32 bg-gradient-to-r from-[#CFA75C] to-transparent" />
+      </div>
+    );
+  }
+
   return (
     <div className={`flex items-center justify-center gap-4 my-3 ${className}`}>
       <motion.div

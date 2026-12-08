@@ -9,7 +9,7 @@ import {
   ChevronLeft,
   ChevronRight,
 } from 'lucide-react';
-import { PageTransition } from '../components/common/PageTransition';
+import { PageTransition, useIsDesktop } from '../components/common/PageTransition';
 import { WhyChooseUsSection } from '../components/sections/WhyChooseUsSection';
 import { OurStorySection } from '../components/sections/OurStorySection';
 import { SERVICES } from '../data/salonData';
@@ -23,7 +23,7 @@ const HERO_SLIDES = [
     title: 'Experience Luxury Unisex Beauty & Grooming',
     description:
       'Begin your journey to radiant style with Lumière Atelier—a deep-emerald sanctuary crafted for women and men alike.',
-    image: '/images/hero-lounge.jpg',
+    image: '/images/hero-lounge.webp',
     alt: 'Lumière Atelier deep forest green and gold luxury unisex salon lounge',
     ctaLabel: 'Contact Now',
     ctaTo: '/contact',
@@ -34,7 +34,7 @@ const HERO_SLIDES = [
     title: 'Architectural Cuts, Shaves & Skin Detox',
     description:
       'Experience scissor-over-comb precision, warm eucalyptus straight-razor shaves, and charcoal cedar facials in quiet luxury.',
-    image: '/images/ritual-mens-cut.jpg',
+    image: '/images/ritual-mens-cut.webp',
     alt: 'Master barber tailoring a men’s haircut in dark forest green lounge',
     ctaLabel: "Explore Men's Menu",
     ctaTo: '/services?audience=men',
@@ -45,7 +45,7 @@ const HERO_SLIDES = [
     title: 'Luminous Balayage & Silk Blowout Gloss',
     description:
       'Hand-painted sunlit color, camellia silk blowouts, and Rose Quartz Gua Sha facials designed for effortless movement.',
-    image: '/images/why-team.jpg',
+    image: '/images/why-team.webp',
     alt: 'Stylist finishing luminous wavy hair in front of backlit gold arch mirrors',
     ctaLabel: 'View Before & After',
     ctaTo: '/before-after',
@@ -53,14 +53,15 @@ const HERO_SLIDES = [
 ];
 
 const FEATURED_RITUALS = [
-  { id: 'silk-blowout', image: '/images/why-team.jpg' },
-  { id: 'mens-scissor-tailor', image: '/images/ritual-mens-cut.jpg' },
+  { id: 'silk-blowout', image: '/images/why-team.webp' },
+  { id: 'mens-scissor-tailor', image: '/images/ritual-mens-cut.webp' },
   { id: 'gua-sha-facial', image: '/images/services/gua-sha-facial.webp' },
   { id: 'mens-beard-ritual', image: '/images/services/mens-beard-ritual.webp' },
 ];
 
 export function HomePage() {
   const [slideIdx, setSlideIdx] = useState(0);
+  const isDesktop = useIsDesktop();
   const currentSlide = HERO_SLIDES[slideIdx];
 
   const featuredServices = FEATURED_RITUALS.map((entry) => ({
@@ -76,7 +77,7 @@ export function HomePage() {
       {/* SECTION 1: Hero2.png-Inspired Full-Bleed Split Hero with Ken Burns Zoom */}
       <section className="relative bg-[#121212] border-b border-[#CFA75C]/25 overflow-hidden">
         <div className="relative min-h-[calc(100svh-72px)] lg:min-h-[100svh] min-[2048px]:min-h-[50svh] min-[2048px]:h-[50svh] flex items-center">
-          <AnimatePresence mode="wait">
+          <AnimatePresence initial={false} mode="wait">
             <motion.div
               key={currentSlide.id}
               initial={{ opacity: 0, scale: 1.07 }}
@@ -88,6 +89,8 @@ export function HomePage() {
               <img
                 src={currentSlide.image}
                 alt={currentSlide.alt}
+                fetchPriority="high"
+                decoding="async"
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-[#121212]/65 lg:bg-transparent lg:bg-gradient-to-r lg:from-[#121212]/25 lg:via-[#062419]/50 lg:to-[#121212]/90" />
@@ -189,10 +192,10 @@ export function HomePage() {
         <div className="atelier-container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={isDesktop ? { opacity: 0, y: 20 } : false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 1.0, ease: EASE }}
+              transition={{ duration: isDesktop ? 1.0 : 0, ease: EASE }}
               className="order-1 lg:col-span-6 space-y-5"
             >
               <div className="inline-flex items-center gap-2 rounded-full bg-[#062419] border border-[#CFA75C]/40 px-4 py-1.5 text-xs uppercase tracking-[0.2em] text-[#CFA75C] font-medium">
@@ -210,7 +213,7 @@ export function HomePage() {
               <div className="lg:hidden space-y-3 py-1">
                 <div className="rounded-t-[170px] rounded-b-3xl overflow-hidden border border-[#CFA75C]/45 shadow-[0_20px_50px_rgba(0,0,0,0.65)] aspect-[5/4.6] max-w-md mx-auto bg-[#062419]">
                   <img
-                    src="/images/sanctuary-arch.jpg"
+                    src="/images/sanctuary-arch.webp"
                     alt="Emerald velvet lounge and lush botanical sanctuary"
                     className="w-full h-full object-cover"
                   />
@@ -266,14 +269,14 @@ export function HomePage() {
             {/* Right Arched Image (lg+) */}
             <div className="hidden lg:block order-2 lg:col-span-6">
               <motion.div
-                initial={{ opacity: 0, y: 24, scale: 0.97 }}
+                initial={isDesktop ? { opacity: 0, y: 24, scale: 0.97 } : false}
                 whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 viewport={{ once: true, amount: 0.05 }}
-                transition={{ duration: 1.05, ease: EASE }}
+                transition={{ duration: isDesktop ? 1.05 : 0, ease: EASE }}
                 className="rounded-t-[200px] rounded-b-3xl overflow-hidden border border-[#CFA75C]/45 shadow-[0_20px_50px_rgba(0,0,0,0.65)] aspect-[5/4.4] w-full max-w-xl min-[2048px]:max-w-lg min-[2048px]:max-h-[43svh] mx-auto bg-[#062419]"
               >
                 <img
-                  src="/images/sanctuary-arch.jpg"
+                  src="/images/sanctuary-arch.webp"
                   alt="Emerald velvet lounge and lush botanical sanctuary"
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
                 />
@@ -287,10 +290,10 @@ export function HomePage() {
       <section className="py-10 sm:py-14 lg:py-10 lg:min-h-[100svh] min-[2048px]:min-h-[50svh] min-[2048px]:h-[50svh] min-[2048px]:py-6 flex items-center bg-[#121212] border-t border-[#173A2A]">
         <div className="atelier-container">
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={isDesktop ? { opacity: 0, y: 16 } : false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 1.1, ease: EASE }}
+            transition={{ duration: isDesktop ? 1.1 : 0, ease: EASE }}
             className="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-7 sm:mb-8 min-[2048px]:mb-5"
           >
             <div>
@@ -314,20 +317,20 @@ export function HomePage() {
             {featuredServices.map((service, idx) => (
               <motion.div
                 key={service.id}
-                initial={{ opacity: 0, rotateX: 12, y: 24 }}
+                initial={isDesktop ? { opacity: 0, rotateX: 12, y: 24 } : false}
                 whileInView={{ opacity: 1, rotateX: 0, y: 0 }}
                 viewport={{ once: true, amount: 0.1 }}
-                transition={{ duration: 1.15, delay: idx * 0.14, ease: EASE }}
-                whileHover={{ y: -6 }}
-                style={{ transformPerspective: 900 }}
+                transition={{ duration: isDesktop ? 1.15 : 0, delay: isDesktop ? idx * 0.14 : 0, ease: EASE }}
+                whileHover={isDesktop ? { y: -6 } : undefined}
+                style={isDesktop ? { transformPerspective: 900 } : undefined}
                 className="group h-full flex flex-col rounded-3xl bg-[#062419] border border-[#173A2A] hover:border-[#CFA75C]/65 overflow-hidden hover:shadow-[0_24px_55px_rgba(207,167,92,0.2),0_18px_40px_rgba(0,0,0,0.7)] transition-all duration-300"
               >
                 <div className="aspect-[4/3] overflow-hidden bg-[#121212]">
                   <img
                     src={service.cardImage}
                     alt={service.name}
+                    decoding="async"
                     className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                    loading="lazy"
                   />
                 </div>
                 <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">

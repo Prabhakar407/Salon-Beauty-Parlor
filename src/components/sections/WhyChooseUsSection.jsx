@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
+import { useIsDesktop } from '../common/PageTransition';
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -8,7 +9,7 @@ const REASONS = [
     id: 'team',
     title: 'Professional Team',
     text: 'Our skilled unisex stylists, master barbers, and estheticians are passionate about precision craft.',
-    image: '/images/why-team.jpg',
+    image: '/images/why-team.webp',
     alt: 'Stylist finishing glossy waves in front of backlit gold arch mirrors',
     layout: 'image-top',
     radiusClass: 'rounded-tl-[64px] rounded-tr-2xl rounded-b-2xl',
@@ -18,7 +19,7 @@ const REASONS = [
     id: 'hygiene',
     title: 'Hygienic Place',
     text: 'Cleanliness and hygiene are non-negotiable—medical-grade tool sterilization and fresh linens for every guest.',
-    image: '/images/why-hygiene.jpg',
+    image: '/images/why-hygiene.webp',
     alt: 'Spotless deep forest green and fluted brass luxury salon studio',
     layout: 'text-top',
     radiusClass: 'rounded-2xl',
@@ -28,7 +29,7 @@ const REASONS = [
     id: 'products',
     title: 'Premium Products',
     text: 'We exclusively use clean, botanical, ammonia-free, and dermatologist-tested formulations.',
-    image: '/images/why-products.jpg',
+    image: '/images/why-products.webp',
     alt: 'Luxury botanical salon bottles on dark marble vanity beside gold arch mirror',
     layout: 'image-top',
     radiusClass: 'rounded-2xl',
@@ -38,7 +39,7 @@ const REASONS = [
     id: 'satisfaction',
     title: 'Customer Satisfaction',
     text: 'Our goal is to exceed your expectations—whether for a razor-sharp fade, silk blowout, or facial glow.',
-    image: '/images/why-satisfaction.jpg',
+    image: '/images/why-satisfaction.webp',
     alt: 'Happy salon guest enjoying finished glossy styling',
     layout: 'text-top',
     radiusClass: 'rounded-br-[64px] rounded-tl-2xl rounded-tr-2xl rounded-bl-2xl',
@@ -51,16 +52,18 @@ const WAVE_PATH =
 
 export function WhyChooseUsSection() {
   const prefersReduced = useReducedMotion();
+  const isDesktop = useIsDesktop();
+  const skipMotion = prefersReduced || !isDesktop;
 
   return (
     <section className="relative py-12 sm:py-16 lg:py-10 lg:min-h-[100svh] min-[2048px]:min-h-[50svh] min-[2048px]:h-[50svh] min-[2048px]:py-6 flex items-center bg-[#062419] border-y border-[#CFA75C]/25 overflow-hidden">
       <div className="atelier-container relative">
         {/* Header */}
         <motion.div
-          initial={prefersReduced ? false : { opacity: 0, y: 18 }}
+          initial={skipMotion ? false : { opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.65, ease: EASE }}
+          transition={{ duration: skipMotion ? 0 : 0.65, ease: EASE }}
           className="text-center max-w-xl mx-auto mb-8 sm:mb-10 min-[2048px]:mb-5"
         >
           <p className="text-xs uppercase tracking-[0.26em] text-[#CFA75C] font-medium mb-1.5">
@@ -90,7 +93,7 @@ export function WhyChooseUsSection() {
               strokeOpacity="0.16"
               strokeWidth="8"
               strokeLinecap="round"
-              initial={prefersReduced ? { pathLength: 1 } : { pathLength: 0, opacity: 0.2 }}
+              initial={skipMotion ? { pathLength: 1 } : { pathLength: 0, opacity: 0.2 }}
               whileInView={{ pathLength: 1, opacity: 1 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 1.2, ease: 'easeInOut' }}
@@ -101,7 +104,7 @@ export function WhyChooseUsSection() {
               strokeOpacity="0.55"
               strokeWidth="2.5"
               strokeLinecap="round"
-              initial={prefersReduced ? { pathLength: 1 } : { pathLength: 0 }}
+              initial={skipMotion ? { pathLength: 1 } : { pathLength: 0 }}
               whileInView={{ pathLength: 1 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 1.2, ease: 'easeInOut' }}
@@ -116,7 +119,7 @@ export function WhyChooseUsSection() {
                 <motion.div
                   key={item.id}
                   initial={
-                    prefersReduced
+                    skipMotion
                       ? false
                       : {
                           opacity: 0,
@@ -125,7 +128,7 @@ export function WhyChooseUsSection() {
                         }
                   }
                   whileInView={
-                    prefersReduced
+                    skipMotion
                       ? { opacity: 1 }
                       : {
                           opacity: [0, 0.85, 1],
@@ -135,8 +138,8 @@ export function WhyChooseUsSection() {
                   }
                   viewport={{ once: true, amount: 0.15 }}
                   transition={{
-                    duration: 0.9,
-                    delay: item.waveDelay,
+                    duration: skipMotion ? 0 : 0.9,
+                    delay: skipMotion ? 0 : item.waveDelay,
                     times: [0, 0.65, 1],
                     ease: EASE,
                   }}
@@ -175,6 +178,7 @@ export function WhyChooseUsSection() {
                     <img
                       src={item.image}
                       alt={item.alt}
+                      decoding="async"
                       className="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-105"
                     />
                   </motion.div>

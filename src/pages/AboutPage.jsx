@@ -42,7 +42,7 @@ export function AboutPage() {
               <div className="lg:hidden">
                 <div className="rounded-t-[160px] rounded-b-3xl overflow-hidden border border-[#CFA75C]/45 aspect-[5/4.5] max-w-lg mx-auto shadow-2xl bg-[#062419]">
                   <img
-                    src="/images/story-mirrors.jpg"
+                    src="/images/story-mirrors.webp"
                     alt="Illuminated arched mirrors and styling chairs at Lumière Atelier"
                     className="w-full h-full object-cover"
                   />
@@ -63,7 +63,7 @@ export function AboutPage() {
             <SilkReveal direction="right" className="hidden lg:block lg:col-span-6">
               <div className="rounded-t-[160px] rounded-b-3xl overflow-hidden border border-[#CFA75C]/45 aspect-[5/4.5] max-w-lg mx-auto shadow-2xl bg-[#062419]">
                 <img
-                  src="/images/story-mirrors.jpg"
+                  src="/images/story-mirrors.webp"
                   alt="Illuminated arched mirrors and styling chairs at Lumière Atelier"
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
                 />

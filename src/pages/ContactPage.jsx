@@ -98,7 +98,7 @@ export function ContactPage() {
             <span className="inline-flex items-center">
               <span>L</span>
               <PinLetterO
-                imageSrc="/images/hero-lounge.jpg"
+                imageSrc="/images/hero-lounge.webp"
                 imageAlt="Lumière Atelier salon lounge"
                 delay={0.05}
               />
@@ -110,7 +110,7 @@ export function ContactPage() {
             <span className="inline-flex items-center">
               <span>C</span>
               <PinLetterO
-                imageSrc="/images/story-mirrors.jpg"
+                imageSrc="/images/story-mirrors.webp"
                 imageAlt="Lumière Atelier styling sanctuary"
                 delay={0.22}
               />

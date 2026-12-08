@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useInView } from 'framer-motion';
 import { Sparkles, ArrowRight } from 'lucide-react';
+import { useIsDesktop } from '../common/PageTransition';
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -34,6 +35,7 @@ function AnimatedCounter({ target, suffix = '+' }) {
 }
 
 export function OurStorySection() {
+  const isDesktop = useIsDesktop();
   return (
     <section className="relative py-12 sm:py-16 lg:py-10 lg:min-h-[100svh] min-[2048px]:min-h-0 min-[2048px]:max-h-none min-[2048px]:py-12 flex items-center bg-[#121212] overflow-hidden">
       {/* Decorative Curved Gold Line */}
@@ -49,10 +51,10 @@ export function OurStorySection() {
           stroke="#CFA75C"
           strokeOpacity="0.45"
           strokeWidth="2"
-          initial={{ pathLength: 0 }}
+          initial={isDesktop ? { pathLength: 0 } : { pathLength: 1 }}
           whileInView={{ pathLength: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: 1.8, ease: EASE }}
+          transition={{ duration: isDesktop ? 1.8 : 0, ease: EASE }}
         />
       </svg>
 
@@ -60,10 +62,10 @@ export function OurStorySection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Narrative + About Us + Stats: First on mobile (<lg), Right on lg+ */}
           <motion.div
-            initial={{ opacity: 0, y: 22 }}
+            initial={isDesktop ? { opacity: 0, y: 22 } : false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 1.0, ease: EASE }}
+            transition={{ duration: isDesktop ? 1.0 : 0, ease: EASE }}
             className="order-1 lg:order-2 lg:col-span-6 space-y-5"
           >
             <div>
@@ -77,7 +79,7 @@ export function OurStorySection() {
               <div className="lg:hidden my-4">
                 <div className="overflow-hidden rounded-bl-[120px] rounded-tr-[120px] rounded-tl-3xl rounded-br-3xl border border-[#CFA75C]/40 bg-[#062419] shadow-[0_20px_50px_rgba(0,0,0,0.6)] aspect-[4/3.2]">
                   <img
-                    src="/images/story-mirrors.jpg"
+                    src="/images/story-mirrors.webp"
                     alt="Illuminated arched mirrors and styling chairs at Lumière Atelier"
                     className="w-full h-full object-cover"
                   />
@@ -120,35 +122,35 @@ export function OurStorySection() {
 
               <div className="sm:col-span-7 grid grid-cols-2 gap-3 items-stretch">
                 <motion.div
-                  initial={{ opacity: 0, y: 18 }}
+                  initial={isDesktop ? { opacity: 0, y: 18 } : false}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.9, delay: 0.15, ease: EASE }}
-                  whileHover={{ y: -4 }}
+                  transition={{ duration: isDesktop ? 0.9 : 0, delay: isDesktop ? 0.15 : 0, ease: EASE }}
+                  whileHover={isDesktop ? { y: -4 } : undefined}
                   className="rounded-2xl overflow-hidden border border-[#CFA75C]/40 bg-[#173A2A] aspect-[4/3.6] shadow-lg"
                 >
                   <img
-                    src="/images/mens-apothecary.jpg"
+                    src="/images/mens-apothecary.webp"
                     alt="Grooming apothecary shelf and brass sconce"
+                    decoding="async"
                     className="w-full h-full object-cover"
-                    loading="lazy"
                   />
                 </motion.div>
 
                 <motion.div
-                  initial={{ opacity: 0, y: 18 }}
+                  initial={isDesktop ? { opacity: 0, y: 18 } : false}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.9, delay: 0.28, ease: EASE }}
-                  whileHover={{ y: -4 }}
+                  transition={{ duration: isDesktop ? 0.9 : 0, delay: isDesktop ? 0.28 : 0, ease: EASE }}
+                  whileHover={isDesktop ? { y: -4 } : undefined}
                   className="rounded-2xl overflow-hidden border border-[#CFA75C]/55 bg-[#062419] flex flex-col justify-between shadow-lg"
                 >
                   <div className="aspect-[16/10] w-full overflow-hidden">
                     <img
-                      src="/images/hero-lounge.jpg"
+                      src="/images/hero-lounge.webp"
                       alt="Lumière Atelier Unisex Salon Lounge"
+                      decoding="async"
                       className="w-full h-full object-cover"
-                      loading="lazy"
                     />
                   </div>
                   <div className="px-3 py-2 flex items-center justify-center gap-1.5 border-t border-[#CFA75C]/25">
@@ -169,15 +171,15 @@ export function OurStorySection() {
 
           {/* Left Arched-Corner Studio Mirror Hall Visual (lg+) */}
           <motion.div
-            initial={{ opacity: 0, y: 24, scale: 0.97 }}
+            initial={isDesktop ? { opacity: 0, y: 24, scale: 0.97 } : false}
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={{ once: true, amount: 0.05 }}
-            transition={{ duration: 1.05, ease: EASE }}
+            transition={{ duration: isDesktop ? 1.05 : 0, ease: EASE }}
             className="hidden lg:block order-2 lg:order-1 lg:col-span-6"
           >
             <div className="overflow-hidden rounded-bl-[120px] rounded-tr-[120px] rounded-tl-3xl rounded-br-3xl border border-[#CFA75C]/40 bg-[#062419] shadow-[0_20px_50px_rgba(0,0,0,0.6)] aspect-[4/3.2]">
               <img
-                src="/images/story-mirrors.jpg"
+                src="/images/story-mirrors.webp"
                 alt="Illuminated arched mirrors and styling chairs at Lumière Atelier"
                 className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
               />
