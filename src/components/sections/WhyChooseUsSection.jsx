@@ -75,12 +75,12 @@ export function WhyChooseUsSection() {
               prefersReduced
                 ? false
                 : isDesktop
-                ? { opacity: 0, x: -20 }
-                : { opacity: 1, y: 10, scale: 0.985 }
+                ? { opacity: 0, y: 28 }
+                : { opacity: 0.9, y: 14 }
             }
-            whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
-            viewport={{ once: true, amount: isDesktop ? 0.2 : 0.01, margin: isDesktop ? '0px' : '80px 0px' }}
-            transition={{ duration: prefersReduced ? 0 : isDesktop ? 0.65 : 0.26, ease: EASE }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: prefersReduced ? 0 : isDesktop ? 0.6 : 0.3, ease: EASE }}
             className="lg:col-span-4 space-y-4 min-[2048px]:space-y-6"
           >
             <div>
@@ -122,49 +122,57 @@ export function WhyChooseUsSection() {
           <LayoutGroup id="why-choose-us-grid">
             <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 min-[2048px]:gap-5">
               {orderedReasons.map((item, idx) => (
-                <motion.article
+                <motion.div
                   key={item.id}
                   layout={isDesktop && !prefersReduced ? 'position' : false}
-                  initial={
-                    prefersReduced
-                      ? false
-                      : isDesktop
-                      ? { opacity: 0, y: 18 }
-                      : { opacity: 1, y: 10, scale: 0.985 }
-                  }
-                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                  viewport={{ once: true, amount: isDesktop ? 0.15 : 0.01, margin: isDesktop ? '0px' : '80px 0px' }}
-                  transition={{
-                    duration: prefersReduced ? 0 : isDesktop ? 0.55 : 0.26,
-                    delay: prefersReduced || !isDesktop ? 0 : idx * 0.06,
-                    ease: EASE,
-                    layout: { duration: 0.75, ease: EASE },
-                  }}
-                  whileHover={isDesktop && !prefersReduced ? { y: -4 } : undefined}
-                  className="group rounded-2xl bg-[#264233] border border-[#B5A486]/60 hover:border-[#B5A486] overflow-hidden shadow-lg transition-colors duration-300 flex flex-col"
+                  transition={{ layout: { duration: 0.75, ease: EASE } }}
+                  className="h-full"
                 >
-                  <div className="aspect-[16/8.5] w-full overflow-hidden bg-[#2B362E]">
-                    <img
-                      src={item.image}
-                      alt={item.alt}
-                      decoding="async"
-                      className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                    />
-                  </div>
-                  <div className="p-3.5 sm:p-4 space-y-1 flex-1">
-                    <div className="flex items-center justify-between gap-2">
-                      <h3 className="font-serif text-xl min-[2048px]:text-2xl text-[#E8E7E2] group-hover:text-[#BCC2A8] transition-colors">
-                        {item.title}
-                      </h3>
-                      <span className="font-serif text-sm font-semibold text-[#B5A486]">
-                        {item.num}
-                      </span>
+                  <motion.article
+                    initial={
+                      prefersReduced
+                        ? false
+                        : isDesktop
+                        ? { opacity: 0, y: 28 }
+                        : { opacity: 0.9, y: 14 }
+                    }
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={{
+                      duration: prefersReduced ? 0 : isDesktop ? 0.6 : 0.3,
+                      delay: prefersReduced || !isDesktop ? 0 : idx * 0.08,
+                      ease: EASE,
+                    }}
+                    whileHover={
+                      isDesktop && !prefersReduced
+                        ? { y: -4, transition: { duration: 0.25, ease: EASE } }
+                        : undefined
+                    }
+                    className="group h-full rounded-2xl bg-[#264233] border border-[#B5A486]/60 hover:border-[#B5A486] overflow-hidden shadow-lg transition-colors duration-300 flex flex-col"
+                  >
+                    <div className="aspect-[16/8.5] w-full overflow-hidden bg-[#2B362E]">
+                      <img
+                        src={item.image}
+                        alt={item.alt}
+                        decoding="async"
+                        className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                      />
                     </div>
-                    <p className="text-xs sm:text-[13px] min-[2048px]:text-sm text-[#BCC2A8] leading-snug">
-                      {item.text}
-                    </p>
-                  </div>
-                </motion.article>
+                    <div className="p-3.5 sm:p-4 space-y-1 flex-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <h3 className="font-serif text-xl min-[2048px]:text-2xl text-[#E8E7E2] group-hover:text-[#BCC2A8] transition-colors">
+                          {item.title}
+                        </h3>
+                        <span className="font-serif text-sm font-semibold text-[#B5A486]">
+                          {item.num}
+                        </span>
+                      </div>
+                      <p className="text-xs sm:text-[13px] min-[2048px]:text-sm text-[#BCC2A8] leading-snug">
+                        {item.text}
+                      </p>
+                    </div>
+                  </motion.article>
+                </motion.div>
               ))}
             </div>
           </LayoutGroup>

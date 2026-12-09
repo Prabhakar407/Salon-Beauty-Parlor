@@ -1,6 +1,5 @@
 import React, { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
-import { AnimatePresence } from 'framer-motion';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { HomePage } from './pages/HomePage';
@@ -24,20 +23,18 @@ function ScrollToTop() {
 function AnimatedRoutes() {
   const location = useLocation();
   return (
-    <AnimatePresence initial={false}>
-      <Routes location={location} key={location.pathname}>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/services" element={<ServicesPage />} />
-        <Route path="/packages" element={<PackagesPage />} />
-        <Route path="/before-after" element={<BeforeAfterPage />} />
-        <Route path="/gallery" element={<GalleryPage />} />
-        <Route path="/about" element={<AboutPage />} />
-        <Route path="/why-choose-us" element={<WhyChooseUsPage />} />
-        <Route path="/contact" element={<ContactPage />} />
-        <Route path="/book" element={<BookingPage />} />
-        <Route path="*" element={<HomePage />} />
-      </Routes>
-    </AnimatePresence>
+    <Routes location={location} key={location.pathname}>
+      <Route path="/" element={<HomePage />} />
+      <Route path="/services" element={<ServicesPage />} />
+      <Route path="/packages" element={<PackagesPage />} />
+      <Route path="/before-after" element={<BeforeAfterPage />} />
+      <Route path="/gallery" element={<GalleryPage />} />
+      <Route path="/about" element={<AboutPage />} />
+      <Route path="/why-choose-us" element={<WhyChooseUsPage />} />
+      <Route path="/contact" element={<ContactPage />} />
+      <Route path="/book" element={<BookingPage />} />
+      <Route path="*" element={<HomePage />} />
+    </Routes>
   );
 }
 

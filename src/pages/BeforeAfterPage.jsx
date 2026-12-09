@@ -122,21 +122,23 @@ export function BeforeAfterPage() {
           <motion.div layout className="grid grid-cols-1 lg:grid-cols-2 min-[2048px]:grid-cols-3 gap-6">
             <AnimatePresence mode="popLayout">
               {items.map((item, idx) => (
-                <motion.article
+                <motion.div
                   key={item.id}
                   layout
-                  initial={isDesktop ? { opacity: 0, y: 26 } : { opacity: 1, y: 10, scale: 0.985 }}
-                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                  viewport={{ once: true, amount: isDesktop ? 0.12 : 0.01, margin: isDesktop ? '0px' : '80px 0px' }}
-                  whileHover={isDesktop ? { y: -4 } : undefined}
                   exit={isDesktop ? { opacity: 0, scale: 0.96 } : undefined}
-                  transition={{
-                    duration: isDesktop ? 0.7 : 0.26,
-                    delay: isDesktop ? idx * 0.1 : 0,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  className="rounded-3xl bg-[#264233] border border-[#B5A486]/75 hover:border-[#B5A486] overflow-hidden shadow-[0_14px_34px_rgba(26,28,23,0.14)] transition-colors grid grid-cols-1 sm:grid-cols-12"
+                  transition={{ duration: 0.35, ease: 'easeInOut' }}
                 >
+                  <motion.article
+                    initial={isDesktop ? { opacity: 0, y: 24 } : { opacity: 1, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    whileHover={isDesktop ? { y: -4, transition: { duration: 0.22, ease: 'easeInOut' } } : undefined}
+                    transition={{
+                      duration: isDesktop ? 0.55 : 0.26,
+                      delay: isDesktop ? idx * 0.08 : 0,
+                      ease: 'easeInOut',
+                    }}
+                    className="h-full rounded-3xl bg-[#264233] border border-[#B5A486]/75 hover:border-[#B5A486] overflow-hidden shadow-[0_14px_34px_rgba(26,28,23,0.14)] transition-colors grid grid-cols-1 sm:grid-cols-12"
+                  >
                   <div className="sm:col-span-5 min-[2048px]:col-span-6 aspect-[4/4.8] sm:aspect-auto sm:h-full overflow-hidden bg-[#2F3C35]">
                     {item.image ? (
                       <img
@@ -211,7 +213,8 @@ export function BeforeAfterPage() {
                       <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1.5" />
                     </Link>
                   </div>
-                </motion.article>
+                  </motion.article>
+                </motion.div>
               ))}
             </AnimatePresence>
           </motion.div>

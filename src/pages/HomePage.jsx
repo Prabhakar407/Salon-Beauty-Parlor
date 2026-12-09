@@ -101,7 +101,7 @@ export function HomePage() {
               <img
                 src={currentSlide.image}
                 alt={currentSlide.alt}
-                fetchpriority="high"
+                fetchPriority="high"
                 decoding="async"
                 className="w-full h-full object-cover"
               />
@@ -207,10 +207,10 @@ export function HomePage() {
         <div className="atelier-container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <motion.div
-              initial={isDesktop ? { opacity: 0, y: 20 } : { opacity: 1, y: 10, scale: 0.985 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, amount: isDesktop ? 0.15 : 0.01, margin: isDesktop ? '0px' : '80px 0px' }}
-              transition={{ duration: isDesktop ? 1.0 : 0.26, ease: EASE }}
+              initial={isDesktop ? { opacity: 0, y: 28 } : { opacity: 0.9, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: isDesktop ? 0.6 : 0.3, ease: EASE }}
               className="order-1 lg:col-span-6 space-y-5"
             >
               <div className="inline-flex items-center gap-2 rounded-full bg-[#264233] border border-[#B5A486] px-4 py-1.5 text-xs uppercase tracking-[0.2em] text-[#BCC2A8] font-medium">
@@ -284,10 +284,10 @@ export function HomePage() {
             {/* Right Arched Image (lg+) */}
             <div className="hidden lg:block order-2 lg:col-span-6">
               <motion.div
-                initial={isDesktop ? { opacity: 0, y: 24, scale: 0.97 } : false}
-                whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                viewport={{ once: true, amount: 0.05 }}
-                transition={{ duration: isDesktop ? 1.05 : 0, ease: EASE }}
+                initial={isDesktop ? { opacity: 0, y: 28 } : false}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: isDesktop ? 0.6 : 0, delay: isDesktop ? 0.1 : 0, ease: EASE }}
                 className="rounded-t-[200px] rounded-b-3xl overflow-hidden border-2 border-[#B5A486] shadow-[0_20px_50px_rgba(26,28,23,0.18)] aspect-[5/4.4] w-full max-w-xl min-[2048px]:max-w-lg min-[2048px]:max-h-[43svh] mx-auto bg-[#264233]"
               >
                 <img
@@ -305,10 +305,10 @@ export function HomePage() {
       <section className="py-7 sm:py-9 lg:py-8 lg:min-h-[100svh] min-[2048px]:min-h-0 min-[2048px]:py-10 lg:flex lg:items-center bg-[#E8E7E2] border-y border-[#B5A486]/45">
         <div className="atelier-container">
           <motion.div
-            initial={isDesktop ? { opacity: 0, y: 16 } : { opacity: 1, y: 10, scale: 0.985 }}
-            whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            viewport={{ once: true, amount: isDesktop ? 0.15 : 0.01, margin: isDesktop ? '0px' : '80px 0px' }}
-            transition={{ duration: isDesktop ? 1.1 : 0.26, ease: EASE }}
+            initial={isDesktop ? { opacity: 0, y: 28 } : { opacity: 0.9, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: isDesktop ? 0.6 : 0.3, ease: EASE }}
             className="max-w-5xl xl:max-w-[1120px] min-[2048px]:max-w-[1680px] min-[2400px]:max-w-[1880px] mx-auto flex flex-col md:flex-row md:items-end justify-between gap-3 mb-4 sm:mb-5 min-[2048px]:mb-8 pb-3.5 border-b border-[#B5A486]/45"
           >
             <div>
@@ -329,99 +329,107 @@ export function HomePage() {
           </motion.div>
 
           <div className="max-w-5xl xl:max-w-[1120px] min-[2048px]:max-w-[1680px] min-[2400px]:max-w-[1880px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 min-[2048px]:gap-14 min-[2400px]:gap-20 items-start">
-            {/* Left Column: 4 Compact Interactive Numbered Ritual Planks */}
+            {/* Left Column: 4 Compact Interactive Numbered Ritual Planks (Two-Layer Transition) */}
             <div className="lg:col-span-7 flex flex-col gap-2.5 min-[2048px]:gap-4">
               {featuredServices.map((service, idx) => {
                 const isActive = idx === activeRitualIdx;
                 return (
-                  <motion.button
+                  <motion.div
                     key={service.id}
-                    type="button"
-                    onClick={() => setActiveRitualIdx(idx)}
-                    initial={isDesktop ? { opacity: 0, x: -18 } : { opacity: 1, y: 10, scale: 0.985 }}
-                    whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
-                    viewport={{ once: true, amount: isDesktop ? 0.1 : 0.01, margin: isDesktop ? '0px' : '80px 0px' }}
-                    transition={{ duration: isDesktop ? 0.7 : 0.26, delay: isDesktop ? idx * 0.08 : 0, ease: EASE }}
-                    className={`w-full text-left rounded-2xl p-2.5 sm:p-3 min-[2048px]:p-4 border transition-all duration-300 flex items-center gap-3 sm:gap-3.5 min-[2048px]:gap-5 ${
-                      isActive
-                        ? 'bg-[#264233] border-[#B5A486] shadow-[0_12px_28px_rgba(26,28,23,0.18)]'
-                        : 'bg-[#E8E7E2] border-[#B5A486]/60 hover:border-[#264233] hover:bg-[#BCC2A8]/25'
-                    }`}
+                    initial={isDesktop ? { opacity: 0, y: 28 } : { opacity: 0.9, y: 14 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={{
+                      duration: isDesktop ? 0.6 : 0.3,
+                      delay: isDesktop ? idx * 0.08 : 0,
+                      ease: EASE,
+                    }}
                   >
-                    <span
-                      className={`font-serif text-lg sm:text-xl min-[2048px]:text-2xl font-semibold w-6 shrink-0 ${
-                        isActive ? 'text-[#BCC2A8]' : 'text-[#264233]/65'
+                    <motion.button
+                      type="button"
+                      onClick={() => setActiveRitualIdx(idx)}
+                      whileHover={isDesktop ? { x: 4, transition: { duration: 0.2, ease: EASE } } : undefined}
+                      className={`w-full text-left rounded-2xl p-2.5 sm:p-3 min-[2048px]:p-4 border transition-[background-color,border-color,box-shadow,color] duration-300 flex items-center gap-3 sm:gap-3.5 min-[2048px]:gap-5 ${
+                        isActive
+                          ? 'bg-[#264233] border-[#B5A486] shadow-[0_12px_28px_rgba(26,28,23,0.18)]'
+                          : 'bg-[#E8E7E2] border-[#B5A486]/60 hover:border-[#264233] hover:bg-[#BCC2A8]/25'
                       }`}
                     >
-                      0{idx + 1}
-                    </span>
-
-                    <div className="w-14 h-14 sm:w-16 sm:h-16 min-[2048px]:w-20 min-[2048px]:h-20 rounded-xl overflow-hidden border border-[#B5A486]/60 bg-[#264233] shrink-0">
-                      <img
-                        src={service.cardImage}
-                        alt={service.name}
-                        decoding="async"
-                        className="w-full h-full object-cover object-top"
-                      />
-                    </div>
-
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center flex-nowrap whitespace-nowrap gap-1.5 sm:gap-2 text-xs min-[2048px]:text-sm uppercase tracking-wider mb-0.5 overflow-hidden">
-                        <span className={`truncate ${isActive ? 'text-[#BCC2A8] font-semibold' : 'text-[#264233] font-semibold'}`}>
-                          {service.badge}
-                        </span>
-                        <span className={isActive ? 'text-[#989F8F] shrink-0' : 'text-[#1A1C17]/40 shrink-0'}>·</span>
-                        <span className={`inline-flex items-center gap-1 shrink-0 ${isActive ? 'text-[#BCC2A8]' : 'text-[#1A1C17]/80'}`}>
-                          <Clock className={`w-3 h-3 ${isActive ? 'text-[#B5A486]' : 'text-[#264233]'}`} />
-                          {service.duration}
-                        </span>
-                      </div>
-                      <h3 className={`font-serif text-lg sm:text-xl min-[2048px]:text-2xl font-semibold leading-snug truncate ${isActive ? 'text-[#E8E7E2]' : 'text-[#1A1C17]'}`}>
-                        {service.name}
-                      </h3>
-                      <p className={`text-xs sm:text-sm min-[2048px]:text-base line-clamp-1 ${isActive ? 'text-[#BCC2A8]/90' : 'text-[#1A1C17]/80'}`}>
-                        {service.description}
-                      </p>
-                    </div>
-
-                    <div className="text-right shrink-0 pl-2">
-                      <span className={`font-serif text-base sm:text-lg min-[2048px]:text-2xl font-semibold block ${isActive ? 'text-[#E8E7E2]' : 'text-[#264233]'}`}>
-                        ₹{service.price.toLocaleString('en-IN')}
-                      </span>
                       <span
-                        className={`text-xs uppercase tracking-wider ${
-                          isActive ? 'text-[#BCC2A8]' : 'text-[#1A1C17]/65'
+                        className={`font-serif text-lg sm:text-xl min-[2048px]:text-2xl font-semibold w-6 shrink-0 ${
+                          isActive ? 'text-[#BCC2A8]' : 'text-[#264233]/65'
                         }`}
                       >
-                        {isActive ? 'Selected' : 'Inspect'}
+                        0{idx + 1}
                       </span>
-                    </div>
-                  </motion.button>
+
+                      <div className="w-14 h-14 sm:w-16 sm:h-16 min-[2048px]:w-20 min-[2048px]:h-20 rounded-xl overflow-hidden border border-[#B5A486]/60 bg-[#264233] shrink-0">
+                        <img
+                          src={service.cardImage}
+                          alt={service.name}
+                          decoding="async"
+                          className="w-full h-full object-cover object-top"
+                        />
+                      </div>
+
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center flex-nowrap whitespace-nowrap gap-1.5 sm:gap-2 text-xs min-[2048px]:text-sm uppercase tracking-wider mb-0.5 overflow-hidden">
+                          <span className={`truncate ${isActive ? 'text-[#BCC2A8] font-semibold' : 'text-[#264233] font-semibold'}`}>
+                            {service.badge}
+                          </span>
+                          <span className={isActive ? 'text-[#989F8F] shrink-0' : 'text-[#1A1C17]/40 shrink-0'}>·</span>
+                          <span className={`inline-flex items-center gap-1 shrink-0 ${isActive ? 'text-[#BCC2A8]' : 'text-[#1A1C17]/80'}`}>
+                            <Clock className={`w-3 h-3 ${isActive ? 'text-[#B5A486]' : 'text-[#264233]'}`} />
+                            {service.duration}
+                          </span>
+                        </div>
+                        <h3 className={`font-serif text-lg sm:text-xl min-[2048px]:text-2xl font-semibold leading-snug truncate ${isActive ? 'text-[#E8E7E2]' : 'text-[#1A1C17]'}`}>
+                          {service.name}
+                        </h3>
+                        <p className={`text-xs sm:text-sm min-[2048px]:text-base line-clamp-1 ${isActive ? 'text-[#BCC2A8]/90' : 'text-[#1A1C17]/80'}`}>
+                          {service.description}
+                        </p>
+                      </div>
+
+                      <div className="text-right shrink-0 pl-2">
+                        <span className={`font-serif text-base sm:text-lg min-[2048px]:text-2xl font-semibold block ${isActive ? 'text-[#E8E7E2]' : 'text-[#264233]'}`}>
+                          ₹{service.price.toLocaleString('en-IN')}
+                        </span>
+                        <span
+                          className={`text-xs uppercase tracking-wider ${
+                            isActive ? 'text-[#BCC2A8]' : 'text-[#1A1C17]/65'
+                          }`}
+                        >
+                          {isActive ? 'Selected' : 'Inspect'}
+                        </span>
+                      </div>
+                    </motion.button>
+                  </motion.div>
                 );
               })}
             </div>
 
-            {/* Right Column: Compact Live Framed Showcase Stage */}
+            {/* Right Column: Compact Live Framed Showcase Stage (Outer entrance + Inner swap transition) */}
             {activeRitual && (
               <motion.div
-                initial={isDesktop ? { opacity: 0, x: 18 } : { opacity: 1, y: 10, scale: 0.985 }}
-                whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
-                viewport={{ once: true, amount: isDesktop ? 0.1 : 0.01, margin: isDesktop ? '0px' : '80px 0px' }}
-                transition={{ duration: isDesktop ? 0.8 : 0.26, ease: EASE }}
+                initial={isDesktop ? { opacity: 0, y: 28 } : { opacity: 0.9, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: isDesktop ? 0.6 : 0.3, delay: isDesktop ? 0.12 : 0, ease: EASE }}
                 className="lg:col-span-5 rounded-3xl bg-[#264233] border-2 border-[#B5A486] overflow-hidden shadow-[0_20px_50px_rgba(26,28,23,0.22)] flex flex-col"
               >
-                <div className="h-44 sm:h-52 lg:h-48 min-[2048px]:h-64 w-full overflow-hidden bg-[#2F3C35]">
-                  <AnimatePresence initial={false} mode="wait">
+                <div className="relative h-44 sm:h-52 lg:h-48 min-[2048px]:h-64 w-full overflow-hidden bg-[#2F3C35]">
+                  <AnimatePresence initial={false} mode="sync">
                     <motion.img
                       key={activeRitual.id}
                       src={activeRitual.cardImage}
                       alt={activeRitual.name}
                       decoding="async"
-                      initial={isDesktop ? { opacity: 0, scale: 1.04 } : { opacity: 0.9 }}
+                      initial={{ opacity: 0, scale: isDesktop ? 1.04 : 1 }}
                       animate={{ opacity: 1, scale: 1 }}
-                      exit={isDesktop ? { opacity: 0 } : undefined}
-                      transition={{ duration: isDesktop ? 0.35 : 0.15, ease: EASE }}
-                      className="w-full h-full object-cover object-top"
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: isDesktop ? 0.45 : 0.2, ease: EASE }}
+                      className="absolute inset-0 w-full h-full object-cover object-top"
                     />
                   </AnimatePresence>
                 </div>

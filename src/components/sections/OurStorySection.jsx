@@ -43,10 +43,10 @@ export function OurStorySection() {
         <div className="max-w-5xl xl:max-w-[1120px] min-[2048px]:max-w-[1680px] min-[2400px]:max-w-[1880px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 min-[2048px]:gap-16 min-[2400px]:gap-24 items-center">
           {/* Left Narrative + Compact Milestone Ribbon (Always First on Mobile) */}
           <motion.div
-            initial={isDesktop ? { opacity: 0, y: 20 } : { opacity: 1, y: 10, scale: 0.985 }}
-            whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            viewport={{ once: true, amount: isDesktop ? 0.15 : 0.01, margin: isDesktop ? '0px' : '80px 0px' }}
-            transition={{ duration: isDesktop ? 0.85 : 0.26, ease: EASE }}
+            initial={isDesktop ? { opacity: 0, y: 28 } : { opacity: 0.9, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: isDesktop ? 0.6 : 0.3, ease: EASE }}
             className="lg:col-span-6 space-y-3 sm:space-y-3.5 min-[2048px]:space-y-5"
           >
             <div>
@@ -112,10 +112,10 @@ export function OurStorySection() {
 
           {/* Right Architectural Asymmetric Photo Trio (lg+) */}
           <motion.div
-            initial={isDesktop ? { opacity: 0, y: 20 } : { opacity: 1, y: 10, scale: 0.985 }}
-            whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            viewport={{ once: true, amount: isDesktop ? 0.1 : 0.01, margin: isDesktop ? '0px' : '80px 0px' }}
-            transition={{ duration: isDesktop ? 0.9 : 0.26, ease: EASE }}
+            initial={isDesktop ? { opacity: 0, y: 28 } : false}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: isDesktop ? 0.6 : 0, delay: isDesktop ? 0.1 : 0, ease: EASE }}
             className="hidden lg:grid lg:col-span-6 grid-cols-12 gap-4 min-[2048px]:gap-6 items-center"
           >
             <div className="col-span-7 overflow-hidden rounded-t-[140px] rounded-b-3xl border-2 border-[#B5A486] bg-[#264233] shadow-[0_20px_50px_rgba(26,28,23,0.16)] aspect-[4/4.6]">
