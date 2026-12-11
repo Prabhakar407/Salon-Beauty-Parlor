@@ -26,13 +26,13 @@ export function PackagesPage() {
                 <motion.div
                   whileHover={{ y: -4 }}
                   transition={{ duration: 0.35 }}
-                  className={`h-full grid grid-cols-1 sm:grid-cols-12 rounded-3xl overflow-hidden border transition-all ${
+                  className={`h-full w-full sm:w-[90%] mx-auto grid grid-cols-1 sm:grid-cols-[43fr_57fr] min-[2048px]:grid-cols-[51fr_49fr] rounded-3xl overflow-hidden border transition-all ${
                     pkg.featured
                       ? 'bg-[#264233] text-[#E8E7E2] border-2 border-[#B5A486] shadow-[0_20px_45px_rgba(26,28,23,0.2)]'
                       : 'bg-[#264233] text-[#E8E7E2] border border-[#B5A486]/70 hover:border-[#B5A486] shadow-[0_14px_34px_rgba(26,28,23,0.14)]'
                   }`}
                 >
-                  <div className="sm:col-span-5 min-[2048px]:col-span-6 aspect-[3/4] sm:h-full w-full bg-[#2F3C35] overflow-hidden">
+                  <div className="aspect-[3/4] sm:h-full w-full bg-[#2F3C35] overflow-hidden">
                     {pkg.image ? (
                       <img
                         src={pkg.image}
@@ -44,7 +44,7 @@ export function PackagesPage() {
                     )}
                   </div>
 
-                  <div className="sm:col-span-7 min-[2048px]:col-span-6 p-4 sm:p-5 flex flex-col justify-between">
+                  <div className="p-4 sm:p-5 flex flex-col justify-between">
                     <div>
                       <div className="flex flex-wrap items-center gap-1.5 mb-2">
                         <span className="rounded-full bg-[#2F3C35] border border-[#B5A486]/60 text-[#BCC2A8] px-3 py-0.5 text-xs font-semibold">

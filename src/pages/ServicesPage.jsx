@@ -53,13 +53,10 @@ export function ServicesPage() {
 
   return (
     <PageTransition>
-      <section className="py-8 sm:py-10 lg:py-8 bg-[#E8E7E2]">
+      <section className="pt-4 pb-8 sm:pt-5 sm:pb-10 lg:pt-4 lg:pb-8 bg-[#E8E7E2]">
         <div className="atelier-container">
           {/* Header */}
-          <SilkReveal className="mb-6 lg:mb-3">
-            <p className="text-xs uppercase tracking-[0.22em] text-[#264233] font-semibold mb-2 lg:mb-1">
-              Unisex Service Menu
-            </p>
+          <SilkReveal className="mb-3 lg:mb-2">
             <h1 className="font-serif text-3xl sm:text-4xl lg:text-[42px] xl:text-5xl lg:whitespace-nowrap text-[#2B362E]">
               Hair, Men’s Grooming, Skin &amp; Parlor Rituals
             </h1>
@@ -67,7 +64,7 @@ export function ServicesPage() {
 
           {/* Audience Switcher + Category Filter Bar (Laptop+ only; mobile uses Navbar drawer) */}
           <div className="hidden lg:block">
-            <div className="flex flex-wrap items-center gap-2 mb-5 lg:mb-3">
+            <div className="flex flex-wrap items-center gap-2 mb-2.5 lg:mb-2">
               <span className="text-xs uppercase tracking-widest text-[#264233] font-semibold mr-2">
                 Filter For:
               </span>
@@ -81,7 +78,7 @@ export function ServicesPage() {
                       setAudience(aud.id);
                       updateParams(aud.id, activeCategory, query);
                     }}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors ${
+                    className={`px-3.5 py-1 rounded-full text-xs font-medium border transition-colors ${
                       isActive
                         ? 'bg-[#264233] text-[#E8E7E2] border-[#264233]'
                         : 'bg-[#E8E7E2] text-[#2B362E] border-[#B5A486] hover:bg-[#BCC2A8]/35'
@@ -93,7 +90,7 @@ export function ServicesPage() {
               })}
             </div>
 
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-7 lg:mb-5 pb-4 lg:pb-3 border-b border-[#B5A486]/45">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5 lg:mb-4 pb-2.5 lg:pb-2 border-b border-[#B5A486]/45">
               <div className="flex flex-wrap gap-2">
                 {SERVICE_CATEGORIES.map((cat) => {
                   const isActive = activeCategory === cat.id;
@@ -105,7 +102,7 @@ export function ServicesPage() {
                         setActiveCategory(cat.id);
                         updateParams(audience, cat.id, query);
                       }}
-                      className={`relative px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors border ${
+                      className={`relative px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-colors border ${
                         isActive
                           ? 'text-[#E8E7E2] border-transparent'
                           : 'text-[#1A1C17] hover:text-[#264233] bg-[#E8E7E2] border-[#B5A486]/50'
@@ -142,20 +139,27 @@ export function ServicesPage() {
           </div>
 
           {/* Services Grid */}
-          <motion.div layout className="grid grid-cols-1 md:grid-cols-2 min-[2048px]:grid-cols-3 gap-6 lg:gap-8">
+          <motion.div layout className="w-full md:w-[90%] mx-auto grid grid-cols-1 md:grid-cols-2 min-[2048px]:grid-cols-3 gap-6 lg:gap-8">
             <AnimatePresence mode="popLayout">
-              {filteredServices.map((service) => (
-                <motion.article
+              {filteredServices.map((service, idx) => (
+                <motion.div
                   key={service.id}
                   layout
-                  initial={isDesktop ? { opacity: 0, scale: 0.96 } : { opacity: 1, y: 10, scale: 0.985 }}
-                  animate={isDesktop ? { opacity: 1, scale: 1 } : undefined}
-                  whileInView={isDesktop ? undefined : { opacity: 1, y: 0, scale: 1 }}
-                  viewport={isDesktop ? undefined : { once: true, amount: 0.01, margin: '80px 0px' }}
                   exit={isDesktop ? { opacity: 0, scale: 0.96 } : undefined}
-                  transition={{ duration: isDesktop ? 0.35 : 0.26, ease: [0.22, 1, 0.36, 1] }}
-                  className="group grid grid-cols-1 sm:grid-cols-12 rounded-3xl bg-[#264233] border border-[#B5A486]/70 hover:border-[#B5A486] overflow-hidden shadow-[0_14px_34px_rgba(26,28,23,0.14)] transition-all"
+                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                 >
+                  <motion.article
+                    initial={isDesktop ? { opacity: 0, y: 26 } : { opacity: 1, y: 10, scale: 0.985 }}
+                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                    viewport={isDesktop ? { once: true, amount: 0.12 } : { once: true, amount: 0.01, margin: '80px 0px' }}
+                    whileHover={isDesktop ? { y: -4, transition: { duration: 0.35 } } : undefined}
+                    transition={{
+                      duration: isDesktop ? 0.7 : 0.26,
+                      delay: isDesktop ? (idx % 2) * 0.1 : 0,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="group h-full grid grid-cols-1 sm:grid-cols-12 rounded-3xl bg-[#264233] border border-[#B5A486]/70 hover:border-[#B5A486] overflow-hidden shadow-[0_14px_34px_rgba(26,28,23,0.14)] transition-colors"
+                  >
                   <div className="sm:col-span-5 min-[2048px]:col-span-6 aspect-[4/3.6] sm:aspect-[3/4] sm:h-full bg-[#2F3C35] overflow-hidden">
                     {service.image ? (
                       <img
@@ -219,7 +223,8 @@ export function ServicesPage() {
                       <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover/btn:translate-x-1.5" />
                     </Link>
                   </div>
-                </motion.article>
+                  </motion.article>
+                </motion.div>
               ))}
             </AnimatePresence>
           </motion.div>

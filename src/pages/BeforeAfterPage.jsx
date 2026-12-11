@@ -119,7 +119,7 @@ export function BeforeAfterPage() {
           </div>
 
           {/* Transformations Grid */}
-          <motion.div layout className="grid grid-cols-1 lg:grid-cols-2 min-[2048px]:grid-cols-3 gap-6">
+          <motion.div layout className="w-full sm:w-[90%] mx-auto grid grid-cols-1 lg:grid-cols-2 min-[2048px]:grid-cols-3 gap-6">
             <AnimatePresence mode="popLayout">
               {items.map((item, idx) => (
                 <motion.div
